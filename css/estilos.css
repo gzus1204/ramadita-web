@@ -1121,3 +1121,20 @@ html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
   .hero { padding-top: calc(118px + min(54vw, 245px)); }
   .filtros-envoltura { top: 112px; }
 }
+
+/* Manito de "desliza" en el menú del celular */
+.menu-pista { display: none; }
+@media (max-width: 820px) {
+  .barra { position: fixed; }
+  .menu-pista {
+    display: flex; align-items: center; gap: 4px; position: absolute; right: 12px; bottom: 9px; z-index: 2; pointer-events: none;
+    padding: 4px 9px 4px 7px; border-radius: 999px; background: var(--amarillo); color: var(--negro); font-weight: 800; font-size: .72rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,.4); transition: opacity .35s;
+  }
+  .menu-pista .ico { width: 18px; height: 18px; animation: pistaMano 1.4s ease-in-out infinite; }
+  .menu-pista.oculta { opacity: 0; }
+  @keyframes pistaMano { 0%, 100% { transform: translateX(3px); } 50% { transform: translateX(-6px); } }
+  /* En pantallas táctiles el "hover" se queda pegado: que no parezca seleccionado */
+  .menu a:hover, .barra.solida .menu a:hover { background: rgba(255,255,255,.10); }
+  .menu a.activo, .menu a.activo:hover { background: var(--fucsia); }
+}

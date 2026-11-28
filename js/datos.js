@@ -190,9 +190,9 @@ window.RESTAURANTE = {
       // premios: cantidad (opcional), texto y foto del premio RECORTADA (PNG sin fondo) en img/promociones/.
       // Se muestra sobre un escenario elegante (luz dorada, destellos y base con reflejo).
       premios: [
-        { cantidad: 4, texto: "Bicicletas", foto: "img/promociones/premio-bicicletas.png" },
-        { cantidad: 7, texto: "Canastas navideñas", foto: "img/promociones/premio-canastas.png" },
-        { texto: "¡Y más sorpresas!", foto: "img/promociones/premio-sorpresas.png" },
+        { cantidad: 4, texto: "Bicicletas", foto: "img/promociones/premio-bicicletas.png?v=32" },
+        { cantidad: 7, texto: "Canastas navideñas", foto: "img/promociones/premio-canastas.png?v=32" },
+        { texto: "¡Y más sorpresas!", foto: "img/promociones/premio-sorpresas.png?v=32" },
       ],
       mensajeWhatsApp: "Hola, quisiera información sobre la Gran Rifa Navideña.",
     },

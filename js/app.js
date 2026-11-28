@@ -462,10 +462,31 @@
     $$("a", menu).forEach((a) => a.addEventListener("click", () => { menu.classList.remove("abierto"); ham.setAttribute("aria-expanded", "false"); }));
     // Resalta la sección visible en el menú
     const enlaces = $$("a", menu);
-    const obs = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) enlaces.forEach((a) => a.classList.toggle("activo", a.getAttribute("href") === "#" + e.target.id));
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    enlaces.forEach((a) => { const s = $(a.getAttribute("href")); if (s) obs.observe(s); });
+    // Solo se resalta la sección que de verdad está en pantalla; arriba (en la portada) ninguna.
+    const secciones = enlaces.map((a) => ({ a, s: $(a.getAttribute("href")) })).filter((x) => x.s);
+    let marcado = null;
+    const marcar = () => {
+      const linea = innerHeight * 0.35;
+      const actual = secciones.find((x) => { if (x.s.hidden) return false; const r = x.s.getBoundingClientRect(); return r.top <= linea && r.bottom > linea; });
+      const id = actual ? actual.a : null;
+      if (id === marcado) return;
+      marcado = id;
+      enlaces.forEach((a) => a.classList.toggle("activo", a === id));
+      if (id && menu.scrollWidth > menu.clientWidth) id.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    };
+    let pendienteMarca = false;
+    addEventListener("scroll", () => { if (pendienteMarca) return; pendienteMarca = true; requestAnimationFrame(() => { pendienteMarca = false; marcar(); }); }, { passive: true });
+    marcar();
+
+    // Manito que indica que las secciones se deslizan (celular). Se va cuando la persona desliza el menú.
+    const pista = $("#menu-pista");
+    if (pista) {
+      let vista = false; try { vista = localStorage.getItem("menuDeslizado") === "1"; } catch {}
+      if (vista) pista.remove();
+      else menu.addEventListener("scroll", () => {
+        if (menu.scrollLeft > 20) { pista.classList.add("oculta"); try { localStorage.setItem("menuDeslizado", "1"); } catch {} setTimeout(() => pista.remove(), 400); }
+      }, { passive: true });
+    }
   }
   function iniciarApariciones() {
     if (menosMovimiento || !("IntersectionObserver" in window)) { $$(".revela").forEach((el) => el.classList.add("visible")); return; }
