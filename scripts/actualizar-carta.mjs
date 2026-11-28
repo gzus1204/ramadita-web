@@ -12,13 +12,38 @@ import { leerCarta } from "./leer-carta.mjs";
 const SALIDA = new URL("../data/carta-hoy.json", import.meta.url);
 const fechaLima = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(d);
 
-async function textoDesdeFacebook() {
-  const { FB_PAGE_ID: pagina, FB_PAGE_TOKEN: token } = process.env;
-  if (!pagina || !token) throw new Error("Faltan FB_PAGE_ID o FB_PAGE_TOKEN.");
-  const url = `https://graph.facebook.com/v21.0/${pagina}/posts?fields=message,created_time,permalink_url&limit=10&access_token=${encodeURIComponent(token)}`;
-  const r = await fetch(url);
+const API = "https://graph.facebook.com/v21.0";
+async function graph(ruta, token) {
+  const r = await fetch(`${API}/${ruta}${ruta.includes("?") ? "&" : "?"}access_token=${encodeURIComponent(token)}`);
   const j = await r.json();
-  if (!r.ok || j.error) throw new Error(`Facebook respondió: ${j.error ? j.error.message : r.status}`);
+  if (!r.ok || j.error) throw new Error(j.error ? j.error.message : `HTTP ${r.status}`);
+  return j;
+}
+
+/* Acepta un token de usuario o de página. Con token de usuario busca la página (por nombre o id)
+   en /me/accounts y usa el token propio de la página; con token de página usa /me. */
+async function paginaYToken(token, pista) {
+  try {
+    const cuentas = (await graph("me/accounts?fields=id,name,access_token&limit=50", token)).data || [];
+    if (cuentas.length) {
+      const p = cuentas.find((c) => c.id === pista) || cuentas.find((c) => /ramadita/i.test(c.name)) || cuentas[0];
+      console.log(`Página encontrada: ${p.name}`);
+      return { id: p.id, token: p.access_token };
+    }
+  } catch { /* es un token de página */ }
+  const yo = await graph("me?fields=id,name", token);
+  console.log(`Token de la página: ${yo.name}`);
+  return { id: yo.id, token };
+}
+
+async function textoDesdeFacebook() {
+  const { FB_PAGE_ID: pista, FB_PAGE_TOKEN: tokenGuardado } = process.env;
+  if (!tokenGuardado) throw new Error("Falta FB_PAGE_TOKEN.");
+  let j;
+  try {
+    const { id, token } = await paginaYToken(tokenGuardado, pista);
+    j = await graph(`${id}/posts?fields=message,created_time,permalink_url&limit=10`, token);
+  } catch (e) { throw new Error(`Facebook respondió: ${e.message}`); }
   const post = (j.data || []).find((p) => p.message && leerCarta(p.message).length);
   if (!post) throw new Error("No encontré una publicación reciente con la carta (Entradas / Almuerzos / Platos extra).");
   return { texto: post.message, fecha: fechaLima(new Date(post.created_time)), enlace: post.permalink_url };
