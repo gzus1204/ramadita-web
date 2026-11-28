@@ -1,16 +1,16 @@
 {
-  "fecha": "2026-11-27",
-  "actualizado": "2026-11-28T06:30:51.597Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122179417610696807",
+  "fecha": "2026-11-28",
+  "actualizado": "2026-11-28T17:00:13.896Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122179498142696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Huancaína"
+          "nombre": "Sopa de pollo"
         },
         {
-          "nombre": "Sancochado"
+          "nombre": "Huancaína"
         }
       ]
     },
@@ -18,46 +18,46 @@
       "titulo": "Segundos",
       "platos": [
         {
-          "nombre": "Pollo Broster"
+          "nombre": "Pato en ají"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
+          "nombre": "Picante de cuy"
         },
         {
-          "nombre": "Lorna frita"
+          "nombre": "Pollo broster"
         },
         {
           "nombre": "Chuleta con papa dorada"
         },
         {
-          "nombre": "Tallarín con pollo"
+          "nombre": "Lorna frita"
         },
         {
-          "nombre": "Coliflor saltado"
-        },
-        {
-          "nombre": "Pollo al horno"
-        },
-        {
-          "nombre": "Chanfainita"
+          "nombre": "Tallarin verde con milanesa"
         },
         {
           "nombre": "Pollo pto pato"
         },
         {
-          "nombre": "Bonito frito"
+          "nombre": "Lomo con pollo"
+        },
+        {
+          "nombre": "Ají de gallina"
+        },
+        {
+          "nombre": "Pollo al horno"
         },
         {
           "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Combinado"
-        },
-        {
-          "nombre": "Tortilla de brócoli"
-        },
-        {
           "nombre": "Milanesa con papa dorada"
+        },
+        {
+          "nombre": "Bonito frito"
+        },
+        {
+          "nombre": "Tortilla con brócoli"
         },
         {
           "nombre": "Arroz a la cubana"
@@ -68,19 +68,19 @@
       "titulo": "Platos extra",
       "platos": [
         {
-          "nombre": "Milanesa con papas fritas"
-        },
-        {
-          "nombre": "Chuleta con papas fritas"
+          "nombre": "Milanesa con papa fritas"
         },
         {
           "nombre": "Arroz chaufa"
         },
         {
-          "nombre": "Tallarín saltado"
+          "nombre": "Chuleta con papa fritas"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Tallarin saltado"
+        },
+        {
+          "nombre": "Lomo con pollo"
         }
       ]
     }
