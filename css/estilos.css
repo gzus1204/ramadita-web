@@ -1066,3 +1066,12 @@ body.sin-scroll { overflow: hidden; }
 .premio-foto.escenario figcaption { z-index: 2; }
 .escenario-pendiente { display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,226,140,.7); font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; }
 .escenario-pendiente .ico { width: 42px; height: 42px; }
+
+/* Carta de hoy en escritorio: Segundos ancho (lista en 2 columnas) y Entradas + Platos extra apiladas al lado */
+@media (min-width: 860px) {
+  .pizarra-columnas { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-auto-flow: dense; align-items: start; gap: 22px; }
+  .pizarra-seccion.pz-lateral { grid-column: 1; }
+  .pizarra-seccion.pz-principal { grid-column: 2; grid-row: 1 / span 3; }
+  .pizarra-seccion.pz-principal ul { column-count: 2; column-gap: 34px; }
+  .pizarra-seccion.pz-principal li { break-inside: avoid; }
+}

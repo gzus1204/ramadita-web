@@ -514,7 +514,7 @@
       </div>
       <div class="pizarra-columnas">
         ${c.secciones.map((sec, n) => `
-          <section class="pizarra-seccion" style="--retraso:${n * 0.08}s">
+          <section class="pizarra-seccion pz-${/segundo|almuerzo|fondo/i.test(sec.titulo) ? "principal" : "lateral"}" style="--retraso:${n * 0.08}s">
             <h3><span class="pz-icono">${icono(iconoDe(sec.titulo))}</span>${esc(sec.titulo)}</h3>
             <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
           </section>`).join("")}
