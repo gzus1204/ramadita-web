@@ -741,3 +741,9 @@
   iniciarEfectos();
   setInterval(pintarEstado, 60000);
 })();
+
+/* iOS ignora user-scalable=no: se bloquea el gesto de pellizcar y el doble toque para agrandar */
+document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+let ultimoToque = 0;
+document.addEventListener("touchend", (e) => { const t = Date.now(); if (t - ultimoToque < 300 && !e.target.closest("a, button, input")) e.preventDefault(); ultimoToque = t; }, { passive: false });
