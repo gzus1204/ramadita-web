@@ -1206,3 +1206,11 @@ html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
 .titulo-seccion h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
 
 .hero-diapos { transform: none !important; }
+
+/* Portada en computadora: contenido centrado a lo alto (sin hueco arriba) y alineado con el logo */
+@media (min-width: 821px) {
+  .hero { justify-content: center; height: clamp(640px, 100svh, 860px); }
+  .hero-contenido { padding: 96px 0 70px; }
+  .hero-controles { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; }
+  .hero-logo { top: calc(50% + 34px); transform: translateY(-50%) !important; }
+}
