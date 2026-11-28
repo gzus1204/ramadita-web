@@ -1075,3 +1075,10 @@ body.sin-scroll { overflow: hidden; }
   .pizarra-seccion.pz-principal ul { column-count: 2; column-gap: 34px; }
   .pizarra-seccion.pz-principal li { break-inside: avoid; }
 }
+
+/* Premios con imagen recortada: el premio más grande, el texto abajo sin taparlo */
+.premio-foto.escenario .escenario-producto { inset: 4% 4% 30% 4%; }
+.premio-foto.escenario.premio-0 .escenario-producto { inset: 2% 3% 22% 3%; }
+.premio-foto.escenario .escenario-base { bottom: 26%; }
+.premio-foto.escenario.premio-0 .escenario-base { bottom: 19%; }
+.premio-foto.escenario::after { background: linear-gradient(0deg, rgba(20,2,12,.96) 0%, rgba(20,2,12,.55) 22%, transparent 38%); }
