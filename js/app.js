@@ -768,3 +768,49 @@ document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: 
 document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 let ultimoToque = 0;
 document.addEventListener("touchend", (e) => { const t = Date.now(); if (t - ultimoToque < 300 && !e.target.closest("a, button, input")) e.preventDefault(); ultimoToque = t; }, { passive: false });
+
+
+/* =====================================================================
+   Efecto revista: platos uno por uno, números que cuentan y profundidad en la portada
+   ===================================================================== */
+(function () {
+  "use strict";
+  const menos = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const contar = (el, hasta) => {
+    if (menos) { el.textContent = hasta; return; }
+    const t0 = performance.now(), dur = 1100;
+    const paso = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(hasta * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
+    el.textContent = "0"; requestAnimationFrame(paso);
+  };
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target; obs.unobserve(el);
+    if (el.classList.contains("pizarra")) {
+      el.querySelectorAll(".pizarra-seccion li").forEach((li, i) => { li.style.transitionDelay = Math.min(i, 18) * 45 + "ms"; });
+      el.classList.add("visible");
+    } else {
+      el.classList.add("visible");
+      const n = el.querySelector(".premio-cant");
+      if (n && /^\d+$/.test(n.textContent.trim())) contar(n, +n.textContent.trim());
+    }
+  }), { threshold: 0.2 });
+  const vigilar = () => {
+    document.querySelectorAll(".pizarra:not(.visible), .premio-foto:not(.visible)").forEach((el) => obs.observe(el));
+  };
+  // la carta y los premios se dibujan después de cargar datos: se vigila al rato
+  vigilar(); setTimeout(vigilar, 900); setTimeout(vigilar, 2500);
+
+  // Profundidad: la imagen de fondo de la portada baja más lento que el texto
+  const fondo = document.querySelector(".hero-diapos");
+  if (fondo && !menos) {
+    let pend = false;
+    addEventListener("scroll", () => {
+      if (pend) return; pend = true;
+      requestAnimationFrame(() => {
+        pend = false;
+        const y = scrollY;
+        if (y < innerHeight * 1.2) fondo.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+      });
+    }, { passive: true });
+  }
+})();
