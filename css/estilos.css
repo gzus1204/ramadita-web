@@ -1214,3 +1214,9 @@ html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
   .hero-controles { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; }
   .hero-logo { top: calc(50% + 34px); transform: translateY(-50%) !important; }
 }
+
+/* Franjas del celular (batería y barra de Safari) oscuras: el fondo base de la página es negro;
+   las secciones claras siguen con su propio fondo crema. */
+html, body { background-color: #0b0709 !important; }
+main { background: var(--crema); }
+.hero { background-color: #0b0709; }
