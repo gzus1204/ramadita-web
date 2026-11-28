@@ -1,0 +1,35 @@
+# Lee cada mañana la publicación de Facebook con la carta del día y actualiza data/carta-hoy.json.
+# Se ejecuta a las 7:30, 9:00 y 11:00 a. m. (hora de Lima) por si la publicación sale más tarde,
+# y también se puede lanzar a mano desde la pestaña "Actions" de GitHub.
+name: Carta del día
+
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 7:30 a. m. Lima (UTC-5)
+    - cron: "0 14 * * *"    # 9:00 a. m. Lima
+    - cron: "0 16 * * *"    # 11:00 a. m. Lima
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Leer la carta de Facebook
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node scripts/actualizar-carta.mjs
+      - name: Guardar si cambió
+        run: |
+          git config user.name "carta-del-dia"
+          git config user.email "carta-del-dia@users.noreply.github.com"
+          git add data/carta-hoy.json
+          git diff --cached --quiet || git commit -m "Carta del día $(TZ=America/Lima date +%F)"
+          git push

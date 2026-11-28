@@ -1,0 +1,88 @@
+{
+  "fecha": "2026-11-28",
+  "actualizado": "2026-11-28T06:02:25.013Z",
+  "enlace": "",
+  "secciones": [
+    {
+      "titulo": "Entradas",
+      "platos": [
+        {
+          "nombre": "Huancaína"
+        },
+        {
+          "nombre": "Sancochado"
+        }
+      ]
+    },
+    {
+      "titulo": "Segundos",
+      "platos": [
+        {
+          "nombre": "Pollo Broster"
+        },
+        {
+          "nombre": "Seco a la norteña de cordero"
+        },
+        {
+          "nombre": "Lorna frita"
+        },
+        {
+          "nombre": "Chuleta con papa dorada"
+        },
+        {
+          "nombre": "Tallarín con pollo"
+        },
+        {
+          "nombre": "Coliflor saltado"
+        },
+        {
+          "nombre": "Pollo al horno"
+        },
+        {
+          "nombre": "Chanfainita"
+        },
+        {
+          "nombre": "Pollo pto pato"
+        },
+        {
+          "nombre": "Bonito frito"
+        },
+        {
+          "nombre": "Hígado a la parrilla"
+        },
+        {
+          "nombre": "Combinado"
+        },
+        {
+          "nombre": "Tortilla de brócoli"
+        },
+        {
+          "nombre": "Milanesa con papa dorada"
+        },
+        {
+          "nombre": "Arroz a la cubana"
+        }
+      ]
+    },
+    {
+      "titulo": "Platos extra",
+      "platos": [
+        {
+          "nombre": "Milanesa con papas fritas"
+        },
+        {
+          "nombre": "Chuleta con papas fritas"
+        },
+        {
+          "nombre": "Arroz chaufa"
+        },
+        {
+          "nombre": "Tallarín saltado"
+        },
+        {
+          "nombre": "Lomo de pollo"
+        }
+      ]
+    }
+  ]
+}

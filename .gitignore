@@ -1,0 +1,7 @@
+# Archivos de Windows / editores
+Thumbs.db
+desktop.ini
+.vscode/
+# Nunca subir claves
+.env
+*.token

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Ramadita de Grau · Restaurante y Pollería en Huaral</title>
+  <meta name="description" content="Restaurante y pollería en Huaral: comida criolla, pollo a la brasa, menú del día y zona de juegos para niños. Mira la carta, recorre el local en 360° y escríbenos por WhatsApp." />
+  <meta property="og:title" content="La Ramadita de Grau · Restaurante y Pollería" />
+  <meta property="og:description" content="Comida criolla, pollo a la brasa y zona de juegos en Huaral." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:image" content="img/local/portada-1.jpg" />
+  <meta name="theme-color" content="#0b0709" />
+  <link rel="icon" href="img/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Titan+One&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css" />
+  <link rel="stylesheet" href="css/estilos.css?v=26" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="progreso-lectura" id="progreso" aria-hidden="true"></div>
+
+  <!-- ================= Barra flotante ================= -->
+  <header class="barra" id="barra">
+    <a href="#inicio" class="marca" aria-label="La Ramadita de Grau, ir al inicio">
+      <img class="marca-logo" src="img/logo-chico.png" alt="La Ramadita de Grau" width="105" height="70" />
+    </a>
+    <nav class="menu" id="menu" aria-label="Secciones">
+      <a href="#hoy">Carta de hoy</a>
+      <a href="#promociones" class="menu-promo" id="menu-promo" hidden>Promociones <span class="aviso-vivo" id="aviso-promo"></span></a>
+      <a href="#favoritos">Favoritos</a>
+      <a href="#carta">Carta</a>
+      <a href="#recorrido">Recorrido 360°</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="boton boton-wa boton-chico ocultar-movil" data-wa="Hola, quisiera más información." href="#" target="_blank" rel="noopener">
+      <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg><span>Escríbenos</span>
+    </a>
+    <button class="hamburguesa" id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenido">
+    <!-- ================= Portada en carrusel ================= -->
+    <section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Portada">
+      <div class="hero-diapos" id="hero-diapos"></div>
+      <div class="hero-velo" aria-hidden="true"></div>
+      <svg class="hoja hoja-1" aria-hidden="true"><use href="#i-hoja" /></svg>
+      <svg class="hoja hoja-2" aria-hidden="true"><use href="#i-hoja" /></svg>
+
+      <div class="hero-logo" aria-hidden="true"><img src="img/logo.png" alt="" width="960" height="640" /></div>
+      <div class="hero-contenido contenedor">
+        <div class="hero-insignias">
+          <p class="estado" id="estado-abierto" aria-live="polite"></p>
+          <a class="insignia-promo" id="insignia-promo" href="#promociones" hidden></a>
+          <a class="insignia-google" id="insignia-google" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="hero-textos" id="hero-textos" aria-live="polite"></div>
+        <div class="hero-botones">
+          <a class="boton boton-amarillo" href="#carta">
+            <svg class="ico" aria-hidden="true"><use href="#i-menu" /></svg> Ver la carta
+          </a>
+          <a class="boton boton-vidrio" href="#recorrido">
+            <svg class="ico" aria-hidden="true"><use href="#i-360" /></svg> Recorrer el local
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-controles contenedor">
+        <div class="hero-puntos" id="hero-puntos" role="tablist" aria-label="Diapositivas"></div>
+        <div class="hero-flechas">
+          <button class="flecha" id="hero-ant" type="button" aria-label="Diapositiva anterior"><svg class="ico"><use href="#i-izq" /></svg></button>
+          <button class="flecha" id="hero-pausa" type="button" aria-label="Pausar carrusel"><svg class="ico"><use href="#i-pausa" /></svg></button>
+          <button class="flecha" id="hero-sig" type="button" aria-label="Diapositiva siguiente"><svg class="ico"><use href="#i-der" /></svg></button>
+        </div>
+      </div>
+      <a href="#porque" class="bajar" aria-label="Bajar"><span></span></a>
+    </section>
+
+    <!-- ================= Cinta animada ================= -->
+    <div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
+
+    <!-- ================= Por qué venir (bento) ================= -->
+    <section class="seccion" id="porque">
+      <div class="contenedor">
+        <header class="titulo-seccion">
+          <p class="antetitulo"><svg class="ico"><use href="#i-hoja" /></svg> La Ramadita</p>
+          <h2>Un lugar para volver <em>en familia</em></h2>
+        </header>
+        <div class="bento" id="bento"></div>
+        <div class="cifras" id="cifras"></div>
+      </div>
+    </section>
+
+    <!-- ================= La carta de hoy (carta del día con diseño de carta impresa) ================= -->
+    <section class="seccion seccion-oscura seccion-hoy" id="hoy">
+      <div class="contenedor">
+        <header class="titulo-seccion">
+          <p class="antetitulo antetitulo-claro"><svg class="ico"><use href="#i-calendario" /></svg> <span id="hoy-fecha"></span></p>
+          <h2>La carta <em>de hoy</em></h2>
+          <p>Lo que se cocina hoy en la Ramadita. Escríbenos y te separamos tu plato.</p>
+        </header>
+        <article class="pizarra" id="pizarra" aria-label="Carta del día"></article>
+        <div class="botones-fila centrar hoy-botones">
+          <a class="boton boton-wa" data-wa="Hola, vi la carta de hoy. Quisiera separar: " href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg> Separar mi plato</a>
+          <a class="boton boton-vidrio" id="hoy-facebook" href="#" target="_blank" rel="noopener" hidden><svg class="ico" aria-hidden="true"><use href="#i-facebook" /></svg> También en Facebook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Favoritos (carrusel horizontal) ================= -->
+    <!-- ================= Promociones y recuerdos ================= -->
+    <section class="seccion seccion-promo" id="promociones" hidden>
+      <div class="contenedor">
+        <div id="promo-activa"></div>
+        <div class="recuerdos" id="recuerdos-bloque" hidden>
+          <div class="recuerdos-cabeza">
+            <svg class="ico" aria-hidden="true"><use href="#i-camara" /></svg>
+            <div><h3>Recuerdos</h3><p>Fotos de nuestros sorteos y fechas especiales anteriores.</p></div>
+          </div>
+          <div class="recuerdos-lista" id="recuerdos"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-fucsia" id="favoritos">
+      <div class="contenedor favoritos-cabecera">
+        <header class="titulo-seccion alinear-izq">
+          <p class="antetitulo">Favoritos de la casa</p>
+          <h2>Los que todos <em>piden</em></h2>
+        </header>
+        <div class="carrusel-flechas">
+          <button class="flecha flecha-clara" type="button" data-carrusel="favoritos-pista" data-dir="-1" aria-label="Anterior"><svg class="ico"><use href="#i-izq" /></svg></button>
+          <button class="flecha flecha-clara" type="button" data-carrusel="favoritos-pista" data-dir="1" aria-label="Siguiente"><svg class="ico"><use href="#i-der" /></svg></button>
+        </div>
+      </div>
+      <div class="carrusel" id="favoritos-pista" tabindex="0" aria-label="Platos favoritos, desliza para ver más"></div>
+      <div class="contenedor"><div class="carrusel-barra"><span id="favoritos-progreso"></span></div></div>
+    </section>
+
+    <!-- ================= Carta ================= -->
+    <section class="seccion" id="carta">
+      <div class="contenedor">
+        <header class="titulo-seccion">
+          <p class="antetitulo">Nuestra carta</p>
+          <h2>Tradición que <em>se disfruta</em></h2>
+          <p>Toca un plato para verlo en grande.</p>
+        </header>
+        <div class="filtros-envoltura">
+          <div class="filtros" id="filtros" role="tablist" aria-label="Categorías de la carta"></div>
+        </div>
+        <div class="mosaico" id="platos"></div>
+      </div>
+    </section>
+
+    <!-- ================= Menú del día ================= -->
+    <section class="banda-menu">
+      <div class="contenedor banda-menu-contenido">
+        <svg class="banda-icono" aria-hidden="true"><use href="#i-olla" /></svg>
+        <div>
+          <p class="antetitulo antetitulo-claro">Hoy en la Ramadita</p>
+          <h2>¿Qué hay en el <em>menú del día</em>?</h2>
+          <p>Entrada, segundo y refresco. Cambia todos los días: pregúntanos y te lo contamos.</p>
+        </div>
+        <a class="boton boton-wa" data-wa="Hola, ¿qué tienen hoy en el menú del día?" href="#" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg> Preguntar el menú
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= Recorrido 360 ================= -->
+    <section class="seccion seccion-oscura" id="recorrido">
+      <div class="contenedor">
+        <header class="titulo-seccion">
+          <p class="antetitulo antetitulo-claro"><svg class="ico"><use href="#i-360" /></svg> Recorrido virtual</p>
+          <h2>Entra sin <em>moverte de casa</em></h2>
+          <p>Arrastra para mirar alrededor y toca las flechas para pasar de un ambiente a otro.</p>
+        </header>
+        <div class="recorrido">
+          <div class="visor-marco">
+            <div class="visor-360" id="visor-360" aria-label="Recorrido 360 del restaurante"></div>
+            <div class="visor-pista" id="visor-pista" aria-hidden="true">
+              <svg class="ico"><use href="#i-mano" /></svg><span>Arrastra para mirar</span>
+            </div>
+            <button class="visor-pantalla" id="visor-pantalla" type="button" aria-label="Ver en pantalla completa">
+              <svg class="ico"><use href="#i-expandir" /></svg>
+            </button>
+            <p class="visor-titulo" id="visor-titulo"></p>
+          </div>
+          <div class="escenas" id="escenas" role="tablist" aria-label="Ambientes del local"></div>
+        </div>
+        <p class="aviso-prueba" id="aviso-360" hidden>Vista de prueba: aquí aparecerán las fotos 360° reales del local.</p>
+      </div>
+    </section>
+
+    <!-- ================= Galería ================= -->
+    <section class="seccion" id="galeria-seccion">
+      <div class="contenedor">
+        <header class="titulo-seccion">
+          <p class="antetitulo">El local</p>
+          <h2>Así se vive <em>la Ramadita</em></h2>
+        </header>
+        <div class="galeria" id="galeria"></div>
+      </div>
+    </section>
+
+    <!-- ================= Opiniones ================= -->
+    <section class="seccion seccion-crema" id="opiniones">
+      <div class="contenedor opiniones">
+        <div class="opiniones-puntaje">
+          <p class="puntaje-grande" id="puntaje-grande"></p>
+          <p class="estrellas-grandes" aria-hidden="true"><svg class="ico"><use href="#i-estrella" /></svg><svg class="ico"><use href="#i-estrella" /></svg><svg class="ico"><use href="#i-estrella" /></svg><svg class="ico"><use href="#i-estrella" /></svg><svg class="ico"><use href="#i-estrella" /></svg></p>
+          <p id="puntaje-texto"></p>
+          <a class="boton boton-contorno boton-chico" id="ver-opiniones" target="_blank" rel="noopener">Ver opiniones en Google</a>
+        </div>
+        <div class="opiniones-lista" id="opiniones-lista"></div>
+      </div>
+    </section>
+
+    <!-- ================= Visítanos: horarios y ubicación ================= -->
+    <section class="seccion" id="visitanos">
+      <div class="contenedor">
+        <header class="titulo-seccion">
+          <p class="antetitulo">Visítanos</p>
+          <h2>Te esperamos <em>en Huaral</em></h2>
+        </header>
+        <div class="visita">
+          <article class="tarjeta tarjeta-horario">
+            <div class="tarjeta-cabeza">
+              <svg class="ico ico-grande" aria-hidden="true"><use href="#i-reloj" /></svg>
+              <div>
+                <h3>Horario de atención</h3>
+                <p class="estado estado-claro" id="estado-abierto-2"></p>
+              </div>
+            </div>
+            <ul class="lista-horarios" id="lista-horarios"></ul>
+          </article>
+
+          <article class="tarjeta tarjeta-mapa">
+            <div class="mapa">
+              <iframe id="mapa" title="Mapa de ubicación del restaurante" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <span class="mapa-etiqueta"><svg class="ico" aria-hidden="true"><use href="#i-pin" /></svg> Estamos aquí</span>
+            </div>
+            <div class="ubicacion-ficha">
+              <div class="ubicacion-cabeza">
+                <img src="img/logo-chico.png" alt="" width="96" height="64" loading="lazy" />
+                <div>
+                  <p class="ubicacion-nombre">La Ramadita de Grau</p>
+                  <p class="direccion"><svg class="ico" aria-hidden="true"><use href="#i-pin" /></svg><span id="direccion"></span></p>
+                </div>
+              </div>
+              <div class="ubicacion-botones">
+                <a class="ruta-boton ruta-google" id="como-llegar" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ruta" /></svg><span><b>Google Maps</b><small>Cómo llegar</small></span></a>
+                <a class="ruta-boton ruta-waze" id="ir-waze" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-auto" /></svg><span><b>Waze</b><small>Ir en auto</small></span></a>
+                <a class="ruta-boton" id="street-view" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-calle" /></svg><span><b>Street View</b><small>Ver la fachada</small></span></a>
+                <button class="ruta-boton" id="copiar-direccion" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copiar" /></svg><span><b>Copiar</b><small id="copiar-texto">la dirección</small></span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta tarjeta-consultas">
+            <h3>¿Tienes una consulta?</h3>
+            <p>Escríbenos y te respondemos al toque.</p>
+            <div class="consultas">
+              <a class="consulta" data-wa="Hola, ¿tienen mesa disponible ahora?" href="#" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-mesa" /></svg><span>¿Hay mesa ahora?</span><svg class="ico flechita" aria-hidden="true"><use href="#i-der" /></svg>
+              </a>
+              <a class="consulta" data-wa="Hola, quisiera reservar una mesa para ___ personas el día ___ a las ___." href="#" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-calendario" /></svg><span>Reservar una mesa</span><svg class="ico flechita" aria-hidden="true"><use href="#i-der" /></svg>
+              </a>
+              <a class="consulta" data-wa="Hola, ¿hacen pedidos para llevar?" href="#" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-llevar" /></svg><span>Pedido para llevar</span><svg class="ico flechita" aria-hidden="true"><use href="#i-der" /></svg>
+              </a>
+              <a class="consulta" data-wa="Hola, ¿organizan cumpleaños o eventos en el local?" href="#" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-familia" /></svg><span>Cumpleaños y eventos</span><svg class="ico flechita" aria-hidden="true"><use href="#i-der" /></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Llamado final ================= -->
+    <section class="final">
+      <svg class="hoja hoja-3" aria-hidden="true"><use href="#i-hoja" /></svg>
+      <div class="contenedor final-contenido">
+        <h2>¿Vienes <em>hoy</em>?</h2>
+        <p>Te guardamos la mesa. Escríbenos y llega directo a disfrutar.</p>
+        <div class="botones-fila centrar">
+          <a class="boton boton-wa" data-wa="Hola, quisiera ir hoy. ¿Me pueden guardar una mesa?" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg> Escribir por WhatsApp</a>
+          <a class="boton boton-vidrio" id="como-llegar-2" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ruta" /></svg> Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Pie ================= -->
+  <footer class="pie">
+    <div class="contenedor pie-rejilla">
+      <div class="pie-marca">
+        <img class="pie-logo" src="img/logo-chico.png" alt="La Ramadita de Grau" width="210" height="140" loading="lazy" />
+        <p id="pie-tipo"></p>
+      </div>
+      <div>
+        <p class="pie-titulo">Dirección</p>
+        <p id="pie-direccion"></p>
+      </div>
+      <div>
+        <p class="pie-titulo">Teléfono / WhatsApp</p>
+        <a class="pie-telefono" id="pie-telefono" href="#" target="_blank" rel="noopener"></a>
+        <div class="redes" id="pie-redes"></div>
+      </div>
+    </div>
+    <p class="pie-copy">© <span id="anio"></span> La Ramadita de Grau · Huaral, Perú</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-flotante" data-wa="Hola, quisiera más información." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
+    <span class="wa-burbuja">¿Te ayudamos?</span>
+  </a>
+
+  <!-- Álbum de recuerdos a pantalla completa -->
+  <div class="album" id="album" role="dialog" aria-modal="true" aria-label="Álbum de fotos" hidden>
+    <div class="album-fondo" id="album-fondo"></div>
+    <header class="album-cabeza">
+      <div><p class="album-titulo" id="album-titulo"></p><p class="album-fecha" id="album-fecha"></p></div>
+      <span class="album-contador" id="album-contador"></span>
+      <button class="album-cerrar" id="album-cerrar" type="button" aria-label="Cerrar álbum"><svg class="ico"><use href="#i-x" /></svg></button>
+    </header>
+    <div class="album-escena">
+      <button class="album-flecha" id="album-ant" type="button" aria-label="Foto anterior"><svg class="ico"><use href="#i-izq" /></svg></button>
+      <figure class="album-marco" id="album-marco"></figure>
+      <button class="album-flecha" id="album-sig" type="button" aria-label="Foto siguiente"><svg class="ico"><use href="#i-der" /></svg></button>
+    </div>
+    <div class="album-tira" id="album-tira" role="tablist" aria-label="Todas las fotos"></div>
+  </div>
+
+  <!-- Visor de platos y fotos (ventana) -->
+  <dialog class="visor-foto" id="visor-foto" aria-label="Foto ampliada">
+    <button class="visor-cerrar" type="button" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-x" /></svg></button>
+    <button class="flecha visor-ant" type="button" id="visor-ant" aria-label="Anterior"><svg class="ico"><use href="#i-izq" /></svg></button>
+    <figure class="visor-figura">
+      <div class="visor-imagen" id="visor-imagen"></div>
+      <figcaption class="visor-texto" id="visor-texto"></figcaption>
+    </figure>
+    <button class="flecha visor-sig" type="button" id="visor-sig" aria-label="Siguiente"><svg class="ico"><use href="#i-der" /></svg></button>
+  </dialog>
+
+  <!-- ================= Íconos propios (trazo de 1.8, esquinas redondeadas) ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.1c-.24.68-1.42 1.3-1.95 1.36-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48l-.43.5c-.14.15-.3.31-.13.6.17.29.75 1.24 1.6 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></symbol>
+      <symbol id="i-hoja" viewBox="0 0 64 64"><g fill="currentColor"><path d="M32 60c1-14 1-26-2-38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M30 22C22 12 10 12 3 18c10-2 18 0 27 4z"/><path d="M30 22c-4-10-1-17 5-21-2 9-2 14-5 21z"/><path d="M30 22c9-8 21-8 29-2-11 0-18 1-29 2z"/><path d="M30 22c7-1 15 3 19 12-6-6-12-9-19-12z"/><path d="M30 22c-8 0-15 6-17 14 5-6 11-10 17-14z"/></g></symbol>
+      <symbol id="i-juegos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-4 4 4v12"/><path d="M4 13h8"/><path d="M12 11c3 0 4 2 5 5s2 5 4 5"/><circle cx="8" cy="9.5" r="1"/><path d="M15 4v5M19 4v5M15 9h4"/></g></symbol>
+      <symbol id="i-olla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5"/><path d="M1.5 12.5H3M21 12.5h1.5"/><path d="M9 3c-.8 1 .8 2 0 3M12 2.5c-.8 1 .8 2 0 3M15 3c-.8 1 .8 2 0 3"/><path d="M10 8.5h4"/></g></symbol>
+      <symbol id="i-brasa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15.5c-2-1.5-3-3.8-2.2-6.2C6.4 6 9.5 4.5 12.6 5.2c3.4.8 5.2 4 4.3 7.2-.6 2.1-2.4 3.6-4.5 4"/><path d="M12.4 16.4 9 19.8"/><circle cx="8" cy="20.5" r="1.5"/><path d="M15 8.5c.5.5.8 1.3.7 2"/></g></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/><path d="M5 18h14"/></g></symbol>
+      <symbol id="i-pisos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M5 13h14"/><path d="M10 21v-4h4v4"/><path d="M8 9.5h2M14 9.5h2"/></g></symbol>
+      <symbol id="i-familia" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2"/><circle cx="17" cy="5.5" r="2"/><circle cx="12" cy="11" r="1.6"/><path d="M4 21v-6a3 3 0 0 1 6 0v6"/><path d="M14 21v-6a3 3 0 0 1 6 0v6"/><path d="M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21"/></g></symbol>
+      <symbol id="i-llevar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+      <symbol id="i-ruta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></g></symbol>
+      <symbol id="i-calle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 21v-6l-1-1v-3a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3l-1 1v6"/><path d="M5 17c-1.3.5-2 1.1-2 1.8 0 1.8 4 3.2 9 3.2s9-1.4 9-3.2c0-.7-.7-1.3-2-1.8"/></g></symbol>
+      <symbol id="i-360" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><path d="M12 7.5c-2.2 0-4 2-4 4.5s1.8 4.5 4 4.5"/><path d="m16 15 2 1.5-2 2"/></g></symbol>
+      <symbol id="i-mano" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15.6a1.5 1.5 0 0 1 2.4-1.8L9 16"/><path d="M3 4 1 6l2 2M21 4l2 2-2 2"/></g></symbol>
+      <symbol id="i-expandir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></g></symbol>
+      <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-estrella" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/></symbol>
+      <symbol id="i-comillas" viewBox="0 0 24 24"><path fill="currentColor" d="M9.6 6C6.3 7.3 4 10.3 4 14.2 4 16.8 5.6 18 7.3 18c1.8 0 3.1-1.3 3.1-3 0-1.6-1.2-2.8-2.7-2.8-.3 0-.6 0-.8.1.3-1.7 1.8-3.3 3.6-4.2Zm9 0c-3.3 1.3-5.6 4.3-5.6 8.2 0 2.6 1.6 3.8 3.3 3.8 1.8 0 3.1-1.3 3.1-3 0-1.6-1.2-2.8-2.7-2.8-.3 0-.6 0-.8.1.3-1.7 1.8-3.3 3.6-4.2Z"/></symbol>
+      <symbol id="i-vaso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.6 15.2A2 2 0 0 1 14.4 21H9.6a2 2 0 0 1-2-1.8Z"/><path d="M6.6 9.5h10.8"/><path d="M14 2.5 12.5 9.5"/></g></symbol>
+      <symbol id="i-sopa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/><path d="M7 20.5h10"/></g></symbol>
+      <symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3.5 16h17v3h-17z"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/><path d="M5 11h14"/></g></symbol>
+      <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+      <symbol id="i-regalo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M12 9v12"/><path d="M12 9c-1.5-3-5-4-5-1.5S10 9 12 9Zm0 0c1.5-3 5-4 5-1.5S14 9 12 9Z"/></g></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2"/></g></symbol>
+      <symbol id="i-camara" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+      <!-- Ilustraciones de premios (a color) -->
+      <symbol id="il-bici" viewBox="0 0 120 80">
+        <defs><linearGradient id="gbici" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fb5"/><stop offset="1" stop-color="#d6127f"/></linearGradient></defs>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="28" cy="56" r="18" stroke="#2a1419" stroke-width="5"/><circle cx="28" cy="56" r="18" stroke="#ffd21f" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <circle cx="92" cy="56" r="18" stroke="#2a1419" stroke-width="5"/><circle cx="92" cy="56" r="18" stroke="#ffd21f" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <path d="M28 56 48 30h34L92 56M48 30l14 26h16L82 30M62 56 48 30" stroke="url(#gbici)" stroke-width="6"/>
+          <path d="M44 22h14M82 30l-4-12h12" stroke="#2a1419" stroke-width="5"/>
+          <circle cx="62" cy="56" r="4" fill="#ffd21f" stroke="none"/>
+        </g>
+        <path d="M76 10c6 0 10 3 10 6H72c0-3 2-6 4-6Z" fill="#2a1419"/>
+      </symbol>
+      <symbol id="il-canasta" viewBox="0 0 120 90">
+        <path d="M30 34c2-16 16-26 30-26s28 10 30 26" fill="none" stroke="#a8641e" stroke-width="5" stroke-linecap="round"/>
+        <rect x="40" y="16" width="14" height="24" rx="3" fill="#2f7a45"/><rect x="43" y="10" width="8" height="8" rx="2" fill="#1f5a33"/>
+        <rect x="58" y="20" width="22" height="20" rx="3" fill="#ffd21f"/><path d="M58 28h22" stroke="#d6127f" stroke-width="3"/>
+        <circle cx="86" cy="32" r="9" fill="#d6127f"/><circle cx="34" cy="34" r="7" fill="#ff8a3d"/>
+        <path d="M18 36h84l-8 42a6 6 0 0 1-6 5H32a6 6 0 0 1-6-5Z" fill="#c98a3a"/>
+        <path d="M22 50h76M24 64h72M40 36l-3 46M60 36v47M80 36l3 46" stroke="#8a5a20" stroke-width="2.5"/>
+        <path d="M18 36h84" stroke="#8a5a20" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 44c-8-8-18-4-14 2 3 4 14 0 14-2Zm0 0c8-8 18-4 14 2-3 4-14 0-14-2Z" fill="#d6127f"/><circle cx="50" cy="45" r="3.5" fill="#a10d61"/>
+      </symbol>
+      <symbol id="il-regalo" viewBox="0 0 120 90">
+        <rect x="24" y="38" width="72" height="46" rx="6" fill="#d6127f"/><rect x="18" y="26" width="84" height="16" rx="5" fill="#ff4f9e"/>
+        <rect x="53" y="26" width="14" height="58" fill="#ffd21f"/>
+        <path d="M60 26c-10-16-28-16-26-6 2 7 18 7 26 6Zm0 0c10-16 28-16 26-6-2 7-18 7-26 6Z" fill="#ffd21f" stroke="#e0a800" stroke-width="2"/>
+        <circle cx="96" cy="16" r="3" fill="#ffd21f"/><circle cx="16" cy="58" r="2.5" fill="#ffd21f"/><path d="M104 40l3 3m0-3-3 3" stroke="#ffd21f" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-copo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></g></symbol>
+      <symbol id="i-mesa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18"/><path d="M6 9v11M18 9v11"/><path d="M6 14h12"/><path d="M9 5.5c0-1 1.3-1.5 3-1.5s3 .5 3 1.5"/></g></symbol>
+      <symbol id="i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></g></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2h-3.3C10.4 2 9.6 4.7 9.6 6.4v2.1H7.5v3.9h2.1V22H14v-9.6h2.9l.4-3.9Z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></g></symbol>
+      <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.6 3h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V10.3a6.1 6.1 0 1 0 5.3 6V9.6a7.6 7.6 0 0 0 4.4 1.4V7.7a4.3 4.3 0 0 1-3.4-1.9Z"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+  <script src="js/datos.js?v=26"></script>
+  <script src="js/app.js?v=26"></script>
+</body>
+</html>
