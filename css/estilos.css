@@ -1204,3 +1204,5 @@ html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
 
 .hero-titulo { font-size: clamp(2.2rem, 4.4vw, 3.9rem) !important; max-width: 15ch !important; }
 .titulo-seccion h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+
+.hero-diapos { transform: none !important; }

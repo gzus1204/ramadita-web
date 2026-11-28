@@ -800,17 +800,5 @@ document.addEventListener("touchend", (e) => { const t = Date.now(); if (t - ult
   // la carta y los premios se dibujan después de cargar datos: se vigila al rato
   vigilar(); setTimeout(vigilar, 900); setTimeout(vigilar, 2500);
 
-  // Profundidad: la imagen de fondo de la portada baja más lento que el texto
-  const fondo = document.querySelector(".hero-diapos");
-  if (fondo && !menos) {
-    let pend = false;
-    addEventListener("scroll", () => {
-      if (pend) return; pend = true;
-      requestAnimationFrame(() => {
-        pend = false;
-        const y = scrollY;
-        if (y < innerHeight * 1.2) fondo.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
-      });
-    }, { passive: true });
-  }
+  // (sin efecto de profundidad: movía el carrusel de la portada)
 })();
