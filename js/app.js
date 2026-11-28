@@ -716,7 +716,7 @@
   function iniciarEfectos() {
     // Cinta en movimiento solo mientras se ve
     const vis = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("en-pantalla", e.isIntersecting)), { rootMargin: "120px 0px" });
-    $$(".cinta").forEach((x) => vis.observe(x));
+    $$(".cinta, #promociones").forEach((x) => vis.observe(x));
     if (menosMovimiento || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const objetivos = ".bloque, .tarjeta-plato, .mosaico-item, .galeria-item, .tarjeta, .opinion";
     let ultimo = null, esperando = false;

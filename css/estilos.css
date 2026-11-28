@@ -1138,3 +1138,28 @@ html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
   .menu a:hover, .barra.solida .menu a:hover { background: rgba(255,255,255,.10); }
   .menu a.activo, .menu a.activo:hover { background: var(--fucsia); }
 }
+
+
+/* =====================================================================
+   FLUIDEZ (2): animaciones baratas y que se detienen
+   ===================================================================== */
+/* Barra del celular: transparente SIN desenfoque (el desenfoque era muy costoso al bajar en iPhone) */
+@media (max-width: 820px) {
+  .barra, .barra.solida { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .barra { background: rgba(18, 8, 14, .58); }
+  .barra.solida { background: rgba(18, 8, 14, .78); }
+}
+/* Latidos: solo con transform/opacidad (no repintan la pantalla) */
+.estado.abierto::before, .punto-vivo { animation: none !important; box-shadow: 0 0 0 3px rgba(74,222,128,.28); }
+.aviso-vivo { animation: avisoSuave 1.8s ease-in-out infinite !important; box-shadow: none !important; will-change: transform; }
+@keyframes avisoSuave { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.insignia-promo { animation: none !important; box-shadow: 0 0 0 3px rgba(255,79,158,.35); }
+.wa-flotante::before { animation: onda2 2.6s ease-out 4 !important; }
+@keyframes onda2 { from { transform: scale(1); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
+.pnlm-hotspot.pnlm-scene { animation: none !important; }
+.hoja-1, .hero-logo { animation: none !important; }
+.titulo-seccion em, .seccion-oscura em, .seccion-fucsia em, .final em, .banda-menu em, .hoy-texto em { animation: none !important; }
+/* Copos de nieve: menos y solo mientras se ve la rifa */
+.rifa-copos i { animation-play-state: paused; will-change: transform; }
+.rifa-copos i:nth-child(n+9) { display: none; }
+.en-pantalla .rifa-copos i { animation-play-state: running; }
