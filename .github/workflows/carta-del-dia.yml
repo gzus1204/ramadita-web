@@ -2,16 +2,15 @@
 #  - Forma simple: pega el texto de tu publicación de Facebook en carta-de-hoy.txt (desde github.com)
 #    y guarda ("Commit changes"). Este proceso lo convierte en data/carta-hoy.json.
 #  - Forma automática (opcional): si algún día se configuran los secretos FB_PAGE_ID y FB_PAGE_TOKEN,
-#    también lo lee solo de Facebook a las 7:30, 9:00 y 11:00 a. m.
+#    también lo lee solo de Facebook cada 30 minutos de 7:00 a. m. a 1:30 p. m.
 name: Carta del día
 
 on:
   push:
     paths: ["carta-de-hoy.txt"]
   schedule:
-    - cron: "30 12 * * *"
-    - cron: "0 14 * * *"
-    - cron: "0 16 * * *"
+    # cada 30 min de 7:00 a. m. a 1:30 p. m. (hora de Lima); si GitHub se salta una, la siguiente la recoge
+    - cron: "*/30 12-18 * * *"
   workflow_dispatch:
 
 permissions:
