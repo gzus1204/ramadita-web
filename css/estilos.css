@@ -1220,3 +1220,13 @@ html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
 html, body { background-color: #0b0709 !important; }
 main { background: var(--crema); }
 .hero { background-color: #0b0709; }
+
+/* =====================================================================
+   APP EN PANTALLA DE INICIO (iPhone): la barra baja debajo de la hora/notch
+   ===================================================================== */
+.barra { padding-top: calc(env(safe-area-inset-top, 0px) + var(--barra-pad, 0px)); }
+@media (display-mode: standalone) {
+  .barra { --barra-pad: 6px; }
+  .hero { padding-top: env(safe-area-inset-top, 0px); }
+  .wa-flotante { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+}
