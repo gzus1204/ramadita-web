@@ -216,3 +216,10 @@ Probar sin Facebook: `node scripts/actualizar-carta.mjs --texto scripts/ejemplo-
 5. Pestaña **Actions** → *Carta del día* → **Run workflow** para probar.
 
 ⚠️ El token es como una contraseña: nunca lo pegues en `datos.js`, en la web ni en un chat.
+
+### Forma simple (sin Facebook para desarrolladores) — la que usamos
+1. Copia el texto de tu publicación del día en Facebook.
+2. Abre (guárdalo en favoritos del celular):
+   https://github.com/gzus1204/ramadita-web/edit/main/carta-de-hoy.txt
+3. Borra todo, pega el texto nuevo y toca **Commit changes** (dos veces).
+4. En 1–2 minutos la web muestra la carta nueva.

@@ -1,13 +1,17 @@
-# Lee cada mañana la publicación de Facebook con la carta del día y actualiza data/carta-hoy.json.
-# Se ejecuta a las 7:30, 9:00 y 11:00 a. m. (hora de Lima) por si la publicación sale más tarde,
-# y también se puede lanzar a mano desde la pestaña "Actions" de GitHub.
+# Actualiza "La carta de hoy" de la web.
+#  - Forma simple: pega el texto de tu publicación de Facebook en carta-de-hoy.txt (desde github.com)
+#    y guarda ("Commit changes"). Este proceso lo convierte en data/carta-hoy.json.
+#  - Forma automática (opcional): si algún día se configuran los secretos FB_PAGE_ID y FB_PAGE_TOKEN,
+#    también lo lee solo de Facebook a las 7:30, 9:00 y 11:00 a. m.
 name: Carta del día
 
 on:
+  push:
+    paths: ["carta-de-hoy.txt"]
   schedule:
-    - cron: "30 12 * * *"   # 7:30 a. m. Lima (UTC-5)
-    - cron: "0 14 * * *"    # 9:00 a. m. Lima
-    - cron: "0 16 * * *"    # 11:00 a. m. Lima
+    - cron: "30 12 * * *"
+    - cron: "0 14 * * *"
+    - cron: "0 16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,11 +25,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Leer la carta de Facebook
+      - name: Desde el texto pegado
+        if: github.event_name == 'push'
+        run: node scripts/actualizar-carta.mjs --texto carta-de-hoy.txt
+      - name: Desde Facebook (solo si hay secretos)
+        if: github.event_name != 'push'
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: node scripts/actualizar-carta.mjs
+        run: |
+          if [ -z "$FB_PAGE_TOKEN" ]; then echo "Sin token de Facebook: se usa carta-de-hoy.txt"; exit 0; fi
+          node scripts/actualizar-carta.mjs
       - name: Guardar si cambió
         run: |
           git config user.name "carta-del-dia"
