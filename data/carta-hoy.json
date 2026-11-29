@@ -1,16 +1,19 @@
 {
-  "fecha": "2026-11-28",
-  "actualizado": "2026-11-28T22:43:11.004Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122179498142696807",
+  "fecha": "2026-11-29",
+  "actualizado": "2026-11-29T14:56:31.957Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122179566740696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Sopa de pollo"
+          "nombre": "Huancaína"
         },
         {
-          "nombre": "Huancaína"
+          "nombre": "Ceviche"
+        },
+        {
+          "nombre": "Sopa de morón"
         }
       ]
     },
@@ -27,34 +30,34 @@
           "nombre": "Pollo broster"
         },
         {
-          "nombre": "Chuleta con papa dorada"
-        },
-        {
           "nombre": "Lorna frita"
         },
         {
-          "nombre": "Tallarin verde con milanesa"
+          "nombre": "Seco la norteña con cordero"
+        },
+        {
+          "nombre": "Chuleta con papa dorada"
+        },
+        {
+          "nombre": "Lomo de pollo"
+        },
+        {
+          "nombre": "Arroz con pollo"
         },
         {
           "nombre": "Pollo pto pato"
         },
         {
-          "nombre": "Lomo con pollo"
+          "nombre": "Pollo al horno con frejoles"
         },
         {
-          "nombre": "Ají de gallina"
-        },
-        {
-          "nombre": "Pollo al horno"
-        },
-        {
-          "nombre": "Hígado a la parrilla"
+          "nombre": "Bonito frito"
         },
         {
           "nombre": "Milanesa con papa dorada"
         },
         {
-          "nombre": "Bonito frito"
+          "nombre": "Hígado a la parrilla"
         },
         {
           "nombre": "Tortilla con brócoli"
@@ -68,19 +71,19 @@
       "titulo": "Platos extra",
       "platos": [
         {
-          "nombre": "Milanesa con papa fritas"
+          "nombre": "Chuleta con papas fritas"
         },
         {
           "nombre": "Arroz chaufa"
         },
         {
-          "nombre": "Chuleta con papa fritas"
+          "nombre": "Milanesa con papa fritas"
         },
         {
-          "nombre": "Tallarin saltado"
+          "nombre": "Lomo o pollo"
         },
         {
-          "nombre": "Lomo con pollo"
+          "nombre": "Tallarín saltado"
         }
       ]
     }
