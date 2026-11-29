@@ -223,3 +223,14 @@ Probar sin Facebook: `node scripts/actualizar-carta.mjs --texto scripts/ejemplo-
    https://github.com/gzus1204/ramadita-web/edit/main/carta-de-hoy.txt
 3. Borra todo, pega el texto nuevo y toca **Commit changes** (dos veces).
 4. En 1–2 minutos la web muestra la carta nueva.
+
+### Aviso instantáneo (Cloudflare Worker) — lo que está activo ahora
+Cuando publicas en la página de Facebook, Facebook avisa al instante a un pequeño programa en
+Cloudflare (`carta-ramadita`, código en `aviso-facebook/worker.js`). Este avisa a GitHub, que
+ejecuta *Carta del día* y guarda la carta en `data/carta-hoy.json`. **En 1–2 minutos aparece en la web.**
+
+- App de Meta: **Carta Ramadita Web** (publicada, con la política `privacidad.html`).
+- Secretos en Cloudflare: `GITHUB_TOKEN`, `FB_APP_SECRET` y `VERIFY_TOKEN`. En GitHub: `FB_PAGE_TOKEN`.
+- Respaldo: GitHub revisa sola cada 30 min de 7:00 a 13:30 (a veces con retraso).
+- Si la carta no cambia: *Actions → Carta del día → Run workflow*, o usa la forma simple de arriba.
+- Si cambias tu contraseña de Facebook, el token vence: hay que generar uno nuevo y ponerlo en `FB_PAGE_TOKEN`.
