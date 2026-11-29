@@ -1,4 +1,4 @@
-# Revision manual 29-11
+# Revision manual 29-11 (2)
 # Actualiza "La carta de hoy" de la web.
 #  - Forma simple: pega el texto de tu publicación de Facebook en carta-de-hoy.txt (desde github.com)
 #    y guarda ("Commit changes"). Este proceso lo convierte en data/carta-hoy.json.
