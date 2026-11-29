@@ -44,6 +44,10 @@ async function textoDesdeFacebook() {
     const { id, token } = await paginaYToken(tokenGuardado, pista);
     j = await graph(`${id}/posts?fields=message,created_time,permalink_url&limit=10`, token);
   } catch (e) { throw new Error(`Facebook respondió: ${e.message}`); }
+  const vistos = (j.data || []).map((p) => ({ hora: p.created_time, texto: (p.message || "(sin texto)").slice(0, 80), carta: !!(p.message && leerCarta(p.message).length) }));
+  await mkdir(new URL("../data/", import.meta.url), { recursive: true });
+  await writeFile(new URL("../data/carta-revision.json", import.meta.url), JSON.stringify({ revisado: new Date().toISOString(), publicaciones: vistos }, null, 2) + "
+", "utf8");
   const post = (j.data || []).find((p) => p.message && leerCarta(p.message).length);
   if (!post) throw new Error("No encontré una publicación reciente con la carta (Entradas / Almuerzos / Platos extra).");
   return { texto: post.message, fecha: fechaLima(new Date(post.created_time)), enlace: post.permalink_url };

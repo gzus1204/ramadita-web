@@ -40,6 +40,6 @@ jobs:
         run: |
           git config user.name "carta-del-dia"
           git config user.email "carta-del-dia@users.noreply.github.com"
-          git add data/carta-hoy.json
+          git add data/carta-hoy.json data/carta-revision.json 2>/dev/null || git add data/carta-hoy.json
           git diff --cached --quiet || git commit -m "Carta del día $(TZ=America/Lima date +%F)"
           git push
