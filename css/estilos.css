@@ -1261,3 +1261,6 @@ main { background: var(--crema); }
 .guia-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--fucsia); display: grid; place-items: center; font-weight: 800; }
 .guia-ios { width: 20px; height: 20px; color: #4aa3ff; vertical-align: -4px; }
 .accesos.saluda .acceso-burbuja { opacity: 1; transform: none; }
+/* Accesos: estilo negro neón (como el letrero del logo) */
+.acceso-compartir, .acceso-app { background: var(--negro); color: #fff; border: 2px solid var(--fucsia-vivo); box-shadow: 0 0 12px rgba(255,46,159,.55), 0 10px 22px -8px rgba(0,0,0,.6); }
+.acceso:hover, .acceso:focus-visible { box-shadow: 0 0 18px rgba(255,46,159,.85), 0 10px 22px -8px rgba(0,0,0,.6); }
