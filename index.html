@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Titan+One&family=Kaushan+Script&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css" />
-  <link rel="stylesheet" href="css/estilos.css?v=39" />
+  <link rel="stylesheet" href="css/estilos.css?v=40" />
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -328,7 +328,7 @@
         <div class="redes" id="pie-redes"></div>
       </div>
     </div>
-    <p class="pie-copy">© <span id="anio"></span> La Ramadita de Grau · Huaral, Perú</p>
+    <p class="pie-copy"><button class="pie-compartir" type="button" data-compartir>Comparte la página con tus amigos</button><br />© <span id="anio"></span> La Ramadita de Grau · Huaral, Perú</p>
   </footer>
 
   <!-- Botón flotante de WhatsApp -->
@@ -336,6 +336,32 @@
     <svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg>
     <span class="wa-burbuja">¿Te ayudamos?</span>
   </a>
+
+  <!-- Accesos rápidos: compartir y tener la web como app (encima del de WhatsApp) -->
+  <div class="accesos" id="accesos">
+    <button class="acceso acceso-app" id="btn-app" type="button" aria-label="Tener La Ramadita en tu pantalla de inicio" hidden>
+      <svg class="ico" aria-hidden="true"><use href="#i-app" /></svg>
+      <span class="acceso-burbuja">Tenla en tu celular</span>
+    </button>
+    <button class="acceso acceso-compartir" id="btn-compartir" type="button" aria-label="Compartir la página">
+      <svg class="ico" aria-hidden="true"><use href="#i-compartir" /></svg>
+      <span class="acceso-burbuja">Compártela</span>
+    </button>
+  </div>
+  <div class="acceso-aviso" id="acceso-aviso" role="status" aria-live="polite"></div>
+
+  <!-- Guía para iPhone: Apple no deja instalar con un botón -->
+  <dialog class="guia-app" id="guia-app" aria-label="Cómo tener La Ramadita en tu iPhone">
+    <button class="visor-cerrar" type="button" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-x" /></svg></button>
+    <img src="img/app-180.png" alt="" width="72" height="72" class="guia-app-logo" />
+    <h2>La Ramadita en tu inicio</h2>
+    <p>Así la abres con un toque, como una app:</p>
+    <ol>
+      <li><span class="guia-num">1</span> <span>Toca <b>Compartir</b> <svg class="ico guia-ios" aria-hidden="true"><use href="#i-ios-compartir" /></svg> en Safari.</span></li>
+      <li><span class="guia-num">2</span> <span>Elige <b>Agregar a inicio</b>.</span></li>
+      <li><span class="guia-num">3</span> <span>Toca <b>Agregar</b>. ¡Listo!</span></li>
+    </ol>
+  </dialog>
 
   <!-- Álbum de recuerdos a pantalla completa -->
   <div class="album" id="album" role="dialog" aria-modal="true" aria-label="Álbum de fotos" hidden>
@@ -397,6 +423,11 @@
       <symbol id="i-regalo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M12 9v12"/><path d="M12 9c-1.5-3-5-4-5-1.5S10 9 12 9Zm0 0c1.5-3 5-4 5-1.5S14 9 12 9Z"/></g></symbol>
       <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2"/></g></symbol>
       <symbol id="i-camara" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+      <!-- Celular con la hojita de palmera de la marca y su flechita de "guardar" -->
+      <symbol id="i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 5h3"/><path d="M12 15.5c.2-2.2.1-3.7-.4-5"/><path d="M11.6 10.5c-1.3-1.6-3.2-1.6-4.2-.6 1.6-.2 2.8.1 4.2.6Zm0 0c1.4-1.3 3.3-1.2 4.3-.2-1.7 0-2.8.1-4.3.2Zm0 0c-.5-1.5-.2-2.7.7-3.3-.3 1.4-.3 2.2-.7 3.3Z" fill="currentColor" stroke-width="1"/><path d="m10 17.3 2 1.6 2-1.6"/></g></symbol>
+      <!-- Plato tapado (campana) del que sale una flecha hacia un amigo -->
+      <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5h12"/><path d="M3.8 16.5a4.7 4.7 0 0 1 9.4 0"/><path d="M8.5 11.8v-1.3"/><path d="M4 20h9"/><path d="M13.5 10.5c2-4 5-5.8 8-5.8"/><path d="m18.8 2.4 2.7 2.3-2 2.8"/></g></symbol>
+      <symbol id="i-ios-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5a1 1 0 0 0-1 1v9.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H16"/><path d="M12 14V3M8.5 6.5 12 3l3.5 3.5"/></g></symbol>
       <!-- Ilustraciones de premios (a color) -->
       <symbol id="il-bici" viewBox="0 0 120 80">
         <defs><linearGradient id="gbici" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fb5"/><stop offset="1" stop-color="#d6127f"/></linearGradient></defs>
@@ -437,5 +468,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
   <script src="js/datos.js?v=39"></script>
   <script src="js/app.js?v=39"></script>
+  <script src="js/accesos.js?v=40"></script>
 </body>
 </html>

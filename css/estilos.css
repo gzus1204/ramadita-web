@@ -1227,3 +1227,36 @@ main { background: var(--crema); }
 .barra { top: calc(14px + env(safe-area-inset-top, 0px)); }
 @media (max-width: 820px) { .barra { top: calc(8px + env(safe-area-inset-top, 0px)); } }
 .wa-flotante { margin-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* =====================================================================
+   ACCESOS RÁPIDOS: compartir y tener la web en el inicio (sobre el de WhatsApp)
+   ===================================================================== */
+.accesos { position: fixed; right: 25px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: var(--z-flotante); display: flex; flex-direction: column; gap: 10px; }
+.acceso { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 10px 22px -8px rgba(0,0,0,.55); transition: transform .25s var(--sale); -webkit-tap-highlight-color: transparent; }
+.acceso[hidden] { display: none; }
+.acceso .ico { width: 26px; height: 26px; }
+.acceso-compartir { background: var(--fucsia); color: #fff; }
+.acceso-app { background: var(--amarillo); color: var(--negro); }
+.acceso:hover, .acceso:focus-visible { transform: scale(1.08); }
+.acceso:active { transform: scale(.94); }
+.acceso-burbuja { position: absolute; right: 60px; white-space: nowrap; background: #fff; color: var(--texto); font-weight: 800; font-size: .85rem; padding: 7px 12px; border-radius: 12px 12px 4px 12px; box-shadow: var(--sombra-chica); opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s var(--sale); pointer-events: none; }
+.acceso:hover .acceso-burbuja, .acceso:focus-visible .acceso-burbuja { opacity: 1; transform: none; }
+@media (max-width: 820px) {
+  .accesos { right: 24px; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  .acceso { width: 44px; height: 44px; }
+  .acceso .ico { width: 24px; height: 24px; }
+}
+.acceso-aviso { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); z-index: var(--z-visor); background: var(--negro); color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(255,46,159,.5), 0 12px 30px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s var(--sale); white-space: nowrap; }
+.acceso-aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+.pie-compartir { background: none; border: 0; padding: 0; margin-bottom: 6px; color: var(--amarillo); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.guia-app { width: min(100% - 32px, 380px); border: 0; border-radius: 24px; padding: 28px 22px 22px; background: var(--negro); color: #fff; text-align: center; box-shadow: 0 0 0 1px rgba(255,46,159,.4), 0 30px 80px rgba(0,0,0,.6); }
+.guia-app::backdrop { background: rgba(20,3,10,.8); backdrop-filter: blur(4px); }
+.guia-app[open] { animation: abrir .35s var(--sale); }
+.guia-app .visor-cerrar { position: absolute; top: 10px; right: 10px; }
+.guia-app-logo { border-radius: 18px; }
+.guia-app h2 { font-family: var(--titulo); font-size: 1.5rem; margin: .4em 0 .2em; }
+.guia-app p { margin: 0 0 1em; color: #e9d9df; }
+.guia-app ol { list-style: none; padding: 0; margin: 0; text-align: left; display: grid; gap: 10px; }
+.guia-app li { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.06); padding: 10px 12px; border-radius: 14px; }
+.guia-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--fucsia); display: grid; place-items: center; font-weight: 800; }
+.guia-ios { width: 20px; height: 20px; color: #4aa3ff; vertical-align: -4px; }
