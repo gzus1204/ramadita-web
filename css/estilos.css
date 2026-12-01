@@ -1264,3 +1264,5 @@ main { background: var(--crema); }
 /* Accesos: estilo negro neón (como el letrero del logo) */
 .acceso-compartir, .acceso-app { background: var(--negro); color: #fff; border: 2px solid var(--fucsia-vivo); box-shadow: 0 0 12px rgba(255,46,159,.55), 0 10px 22px -8px rgba(0,0,0,.6); }
 .acceso:hover, .acceso:focus-visible { box-shadow: 0 0 18px rgba(255,46,159,.85), 0 10px 22px -8px rgba(0,0,0,.6); }
+/* Accesos: negro semitransparente con fondo borroso (se ve lo de atrás, pero el ícono no se pierde) */
+.acceso-compartir, .acceso-app { background: rgba(11,7,9,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
