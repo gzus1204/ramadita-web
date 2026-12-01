@@ -48,6 +48,10 @@
   });
   guia.addEventListener("click", (e) => { if (e.target === guia || e.target.closest("[data-cerrar]")) guia.close(); });
 
+  // Al entrar, los letreros "Instalar app" y "Compartir" se muestran un momento (en celular no hay "pasar el mouse")
+  const accesos = document.getElementById("accesos");
+  setTimeout(() => { accesos.classList.add("saluda"); setTimeout(() => accesos.classList.remove("saluda"), 4500); }, 3500);
+
   // Necesario para que Android ofrezca instalarla
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

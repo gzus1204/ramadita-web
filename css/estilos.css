@@ -1260,3 +1260,4 @@ main { background: var(--crema); }
 .guia-app li { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.06); padding: 10px 12px; border-radius: 14px; }
 .guia-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--fucsia); display: grid; place-items: center; font-weight: 800; }
 .guia-ios { width: 20px; height: 20px; color: #4aa3ff; vertical-align: -4px; }
+.accesos.saluda .acceso-burbuja { opacity: 1; transform: none; }
