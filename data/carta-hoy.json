@@ -1,16 +1,16 @@
 {
-  "fecha": "2026-11-30",
-  "actualizado": "2026-12-01T03:09:47.092Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122179630508696807",
+  "fecha": "2026-12-01",
+  "actualizado": "2026-12-01T13:53:18.610Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122179709006696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Ceviche"
+          "nombre": "Huancaína"
         },
         {
-          "nombre": "Sopa de pollo"
+          "nombre": "Caldo de gallina"
         }
       ]
     },
@@ -21,43 +21,43 @@
           "nombre": "Pollo broster"
         },
         {
-          "nombre": "Seco a la norteña cordero"
+          "nombre": "Seco de cordero con frejoles"
         },
         {
           "nombre": "Chuleta con papa dorada"
         },
         {
-          "nombre": "Bonito frito con menestra"
+          "nombre": "Escabeche de bonito"
+        },
+        {
+          "nombre": "Lorna frita"
+        },
+        {
+          "nombre": "Lomo de pollo"
+        },
+        {
+          "nombre": "Bonito frito"
         },
         {
           "nombre": "Pollo frito con papa dorada"
         },
         {
-          "nombre": "Lorna frita con lentejas"
+          "nombre": "Arroz con pollo"
         },
         {
-          "nombre": "Tallarin con pollo"
+          "nombre": "Ají de gallina"
         },
         {
-          "nombre": "Lechón al horno"
+          "nombre": "Pollo al horno con rusa"
         },
         {
-          "nombre": "Olluquito de carne"
+          "nombre": "Caigua saltada"
         },
         {
-          "nombre": "Cau-cau"
+          "nombre": "Seco de pollo"
         },
         {
-          "nombre": "Combinado"
-        },
-        {
-          "nombre": "Pollo al horno con puré"
-        },
-        {
-          "nombre": "Hígado a la parrilla"
-        },
-        {
-          "nombre": "Pollo pto pato"
+          "nombre": "Higado a la parrilla"
         },
         {
           "nombre": "Tortilla de brócoli"
@@ -74,19 +74,19 @@
       "titulo": "Platos extra",
       "platos": [
         {
-          "nombre": "Milanesa con papas fritas"
+          "nombre": "Chuleta con papas fritas"
         },
         {
-          "nombre": "Chuleta con papas fritas"
+          "nombre": "Milanesa con papas fritas"
         },
         {
           "nombre": "Arroz chaufa"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Tallarín saltado"
         },
         {
-          "nombre": "Tallarin saltado"
+          "nombre": "Lomo de pollo"
         }
       ]
     }
