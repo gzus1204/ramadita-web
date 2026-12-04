@@ -522,6 +522,9 @@
     } catch { /* sin archivo: se usa datos.js */ }
     c = c || R.cartaHoy;
     if (!c || !c.secciones || !c.secciones.length) { $("#hoy").hidden = true; return; }
+    // para la imagen descargable de la carta (js/carta-imagen.js)
+    window.cartaHoyActual = { secciones: c.secciones, fechaTexto: $("#hoy-fecha").textContent };
+    document.dispatchEvent(new Event("carta-lista"));
     const iconoDe = (t) => /entrada|sopa/i.test(t) ? "sopa" : /refresco|bebida/i.test(t) ? "vaso" : /extra/i.test(t) ? "brasa" : /postre/i.test(t) ? "estrella" : "olla";
     $("#pizarra").innerHTML = `
       <span class="pizarra-cinta">Hoy</span>

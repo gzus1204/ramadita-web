@@ -27,9 +27,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Titan+One&family=Kaushan+Script&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Titan+One&family=Kaushan+Script&family=Karla:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css" />
-  <link rel="stylesheet" href="css/estilos.css?v=43" />
+  <link rel="stylesheet" href="css/estilos.css?v=46" />
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -117,6 +117,10 @@
           <h2>La carta <em>de hoy</em></h2>
           <p>Lo que se cocina hoy en la Ramadita. Escríbenos y te separamos tu plato.</p>
         </header>
+        <div class="carta-acciones" id="carta-acciones" hidden>
+          <button class="carta-accion" type="button" id="carta-descargar"><svg class="ico" aria-hidden="true"><use href="#i-descargar" /></svg><span>Descargar</span></button>
+          <button class="carta-accion" type="button" id="carta-compartir"><svg class="ico" aria-hidden="true"><use href="#i-compartir" /></svg><span>Compartir</span></button>
+        </div>
         <article class="pizarra" id="pizarra" aria-label="Carta del día"></article>
         <div class="botones-fila centrar hoy-botones">
           <a class="boton boton-wa" data-wa="Hola, vi la carta de hoy. Quisiera separar: " href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg> Separar mi plato</a>
@@ -427,6 +431,7 @@
       <symbol id="i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-13a2 2 0 0 0-2-2H15"/><path d="M12 2v10.5"/><path d="m8.5 9 3.5 3.5L15.5 9"/><path d="M10.5 17.5h3"/></g></symbol>
       <!-- Compartir: el símbolo de compartir que todos conocen (tres puntos unidos) -->
       <symbol id="i-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/></g></symbol>
+      <symbol id="i-descargar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></g></symbol>
       <symbol id="i-ios-compartir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5a1 1 0 0 0-1 1v9.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H16"/><path d="M12 14V3M8.5 6.5 12 3l3.5 3.5"/></g></symbol>
       <!-- Ilustraciones de premios (a color) -->
       <symbol id="il-bici" viewBox="0 0 120 80">
@@ -467,7 +472,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
   <script src="js/datos.js?v=39"></script>
-  <script src="js/app.js?v=39"></script>
+  <script src="js/app.js?v=44"></script>
   <script src="js/accesos.js?v=41"></script>
+  <script src="js/carta-imagen.js?v=46"></script>
 </body>
 </html>

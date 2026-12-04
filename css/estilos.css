@@ -1266,3 +1266,16 @@ main { background: var(--crema); }
 .acceso:hover, .acceso:focus-visible { box-shadow: 0 0 18px rgba(255,46,159,.85), 0 10px 22px -8px rgba(0,0,0,.6); }
 /* Accesos: negro semitransparente con fondo borroso (se ve lo de atrás, pero el ícono no se pierde) */
 .acceso-compartir, .acceso-app { background: rgba(11,7,9,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* =====================================================================
+   CARTA DE HOY: descargar y compartir como imagen (esquina derecha, sobre la pizarra)
+   ===================================================================== */
+.carta-acciones { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 12px; }
+.carta-acciones[hidden] { display: none; }
+.carta-accion { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid rgba(255,46,159,.7); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s var(--sale), box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+.carta-accion .ico { width: 18px; height: 18px; }
+.carta-accion:hover, .carta-accion:focus-visible { background: rgba(255,46,159,.18); box-shadow: 0 0 14px rgba(255,46,159,.45); }
+.carta-accion:active { transform: scale(.96); }
+.carta-accion[aria-busy="true"] { opacity: .6; pointer-events: none; }
+/* los botones alineados con el borde derecho de la carta (no del contenedor) */
+.carta-acciones { max-width: 980px; margin: 0 auto 12px; }
