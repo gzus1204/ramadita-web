@@ -1,16 +1,16 @@
 {
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04T20:33:08.911Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122179927952696807",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05T13:57:57.352Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122180008172696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Huancaína"
+          "nombre": "Tequeños"
         },
         {
-          "nombre": "Sancochado"
+          "nombre": "Sopa de pollo"
         }
       ]
     },
@@ -18,58 +18,55 @@
       "titulo": "Segundos",
       "platos": [
         {
-          "nombre": "Pollo broster"
+          "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
+          "nombre": "Pato en ají"
+        },
+        {
+          "nombre": "Picante de cuy"
+        },
+        {
+          "nombre": "Chancho a la caja china"
+        },
+        {
+          "nombre": "Chuleta con papa doradas"
         },
         {
           "nombre": "Lorna frita"
         },
         {
-          "nombre": "Chuleta con papa dorada"
-        },
-        {
-          "nombre": "Escabeche de bonito"
-        },
-        {
           "nombre": "Bonito frito"
         },
         {
-          "nombre": "Pollo frito con papa dorada"
+          "nombre": "Lomo de pollo"
         },
         {
-          "nombre": "Tallarín con pollo"
+          "nombre": "Tallarín verde con milanesa"
         },
         {
-          "nombre": "Adobo de lechón"
+          "nombre": "Pollo punto pato"
         },
         {
-          "nombre": "Pollo al horno con puré"
+          "nombre": "Ají de gallina"
         },
         {
-          "nombre": "Chanfaína"
-        },
-        {
-          "nombre": "Pollo pto pato"
-        },
-        {
-          "nombre": "Brócoli saltado"
-        },
-        {
-          "nombre": "Milanesa con papa dorada"
+          "nombre": "Pollo al horno con rusa"
         },
         {
           "nombre": "Hígado a la parrilla"
-        },
-        {
-          "nombre": "Combinado"
         },
         {
           "nombre": "Tortilla de brócoli"
         },
         {
           "nombre": "Arroz a la cubana"
+        },
+        {
+          "nombre": "Milanesa con papa dorada"
+        },
+        {
+          "nombre": "Pollo al horno con ensalada rusa"
         }
       ]
     },
@@ -80,7 +77,7 @@
           "nombre": "Chuleta con papas fritas"
         },
         {
-          "nombre": "Milanesa con papas fritas"
+          "nombre": "Pollo a la parrilla con papas fritas"
         },
         {
           "nombre": "Arroz chaufa"
