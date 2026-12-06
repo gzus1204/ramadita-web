@@ -86,17 +86,17 @@ window.RESTAURANTE = {
     { texto: "La comida espectacular, muy buen precio y atención de calidad.", autor: "Victor S.", estrellas: 5 },
   ],
 
-  /* ------------------------- HORARIOS  [CONFIRMAR] -------------------------
+  /* ------------------------- HORARIOS (confirmados: 7:00 a 5:00 p. m.) -------------------------
      dia: 0 = domingo, 1 = lunes ... 6 = sábado.
      turnos: lista de horarios en formato 24 h ("07:00"). Si un día cierra, deja turnos: [].   */
   horarios: [
-    { dia: 1, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "10:30" }, { nombre: "Almuerzo", desde: "12:00", hasta: "16:30" }] },
-    { dia: 2, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "10:30" }, { nombre: "Almuerzo", desde: "12:00", hasta: "16:30" }] },
-    { dia: 3, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "10:30" }, { nombre: "Almuerzo", desde: "12:00", hasta: "16:30" }] },
-    { dia: 4, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "10:30" }, { nombre: "Almuerzo", desde: "12:00", hasta: "16:30" }] },
-    { dia: 5, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "10:30" }, { nombre: "Almuerzo", desde: "12:00", hasta: "16:30" }] },
-    { dia: 6, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "10:30" }, { nombre: "Almuerzo", desde: "12:00", hasta: "16:30" }] },
-    { dia: 0, turnos: [{ nombre: "Almuerzo", desde: "12:00", hasta: "16:30" }] },
+    { dia: 1, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
+    { dia: 2, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
+    { dia: 3, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
+    { dia: 4, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
+    { dia: 5, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
+    { dia: 6, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
+    { dia: 0, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
   ],
 
   /* ------------------------- LO QUE NOS HACE ESPECIALES ------------------------- */
