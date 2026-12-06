@@ -1,16 +1,16 @@
 {
-  "fecha": "2026-12-05",
-  "actualizado": "2026-12-06T03:25:26.829Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122180008172696807",
+  "fecha": "2026-12-06",
+  "actualizado": "2026-12-06T16:12:54.835Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122180092424696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Tequeños"
+          "nombre": "Ceviche"
         },
         {
-          "nombre": "Sopa de pollo"
+          "nombre": "Sopa de morón"
         }
       ]
     },
@@ -21,16 +21,16 @@
           "nombre": "Pollo broaster"
         },
         {
+          "nombre": "Seco a la norteña de cordero"
+        },
+        {
           "nombre": "Pato en ají"
         },
         {
           "nombre": "Picante de cuy"
         },
         {
-          "nombre": "Chancho a la caja china"
-        },
-        {
-          "nombre": "Chuleta con papa doradas"
+          "nombre": "Chuleta con papa dorada"
         },
         {
           "nombre": "Lorna frita"
@@ -42,16 +42,13 @@
           "nombre": "Lomo de pollo"
         },
         {
-          "nombre": "Tallarín verde con milanesa"
-        },
-        {
           "nombre": "Pollo punto pato"
         },
         {
-          "nombre": "Ají de gallina"
+          "nombre": "Pollo al horno"
         },
         {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Pollo a la parrilla"
         },
         {
           "nombre": "Hígado a la parrilla"
@@ -66,7 +63,7 @@
           "nombre": "Milanesa con papa dorada"
         },
         {
-          "nombre": "Pollo al horno con ensalada rusa"
+          "nombre": "Arroz con Pollo"
         }
       ]
     },
