@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-12-08",
-  "actualizado": "2026-12-08T23:21:55.446Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122180256560696807",
+  "fecha": "2026-12-09",
+  "actualizado": "2026-12-09T13:30:14.843Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122180349458696807",
   "secciones": [
     {
       "titulo": "Entradas",
@@ -10,7 +10,10 @@
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Caldo de gallina"
+          "nombre": "Ceviche"
+        },
+        {
+          "nombre": "Sopa de morón"
         }
       ]
     },
@@ -21,52 +24,46 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco de cordero con frejoles"
+          "nombre": "Seco a la norteña de cordero"
         },
         {
-          "nombre": "Chuleta con papas doradas"
-        },
-        {
-          "nombre": "Lomo de pollo"
-        },
-        {
-          "nombre": "Pollo a la parrilla"
-        },
-        {
-          "nombre": "Arroz con pollo"
-        },
-        {
-          "nombre": "Ají de gallina"
+          "nombre": "Chuleta con papa dorada"
         },
         {
           "nombre": "Lorna frita"
         },
         {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Adobo de lechón"
+          "nombre": "Tallarín con pollo"
+        },
+        {
+          "nombre": "Pollo punto pato"
+        },
+        {
+          "nombre": "Cau cau"
+        },
+        {
+          "nombre": "Pollo al horno con puré"
         },
         {
           "nombre": "Bonito frito"
         },
         {
-          "nombre": "Sudado de pescado"
+          "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Seco de pollo"
+          "nombre": "Caigua saltada"
+        },
+        {
+          "nombre": "Milanesa con papa dorada"
         },
         {
           "nombre": "Tortilla de brócoli"
         },
         {
-          "nombre": "Hígado a la parrilla"
-        },
-        {
           "nombre": "Arroz a la cubana"
-        },
-        {
-          "nombre": "Milanesa con papa dorada"
         }
       ]
     },
@@ -84,6 +81,9 @@
         },
         {
           "nombre": "Tallarín saltado"
+        },
+        {
+          "nombre": "Lomo de pollo"
         }
       ]
     }
