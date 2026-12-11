@@ -1,19 +1,16 @@
 {
-  "fecha": "2026-12-10",
-  "actualizado": "2026-12-11T05:36:15.875Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122180424212696807",
+  "fecha": "2026-12-11",
+  "actualizado": "2026-12-11T14:17:15.485Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122180509016696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Tequeños"
-        },
-        {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sopa de pollo"
+          "nombre": "Sancochado"
         }
       ]
     },
@@ -24,43 +21,40 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Estofado de cordero"
-        },
-        {
-          "nombre": "Lomo de pollo"
+          "nombre": "Lorna frita"
         },
         {
           "nombre": "Chuleta con papa dorada"
         },
         {
-          "nombre": "Lorna frita"
-        },
-        {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín verde con milanesa"
+          "nombre": "Tallarín con pollo"
         },
         {
-          "nombre": "Pollo punto pato"
+          "nombre": "Olluquito con carne"
         },
         {
-          "nombre": "Ají de gallina"
+          "nombre": "Pollo al horno con puré"
         },
         {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Picante de cordero"
+        },
+        {
+          "nombre": "Pollo punto cuy"
+        },
+        {
+          "nombre": "Sudado de pescado"
         },
         {
           "nombre": "Bonito frito"
         },
         {
-          "nombre": "Brócoli saltado"
-        },
-        {
           "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Estofado de pollo"
+          "nombre": "Tortilla de brócoli"
         },
         {
           "nombre": "Arroz a la cubana"
@@ -69,7 +63,10 @@
           "nombre": "Milanesa con papa dorada"
         },
         {
-          "nombre": "Tortilla de brócoli"
+          "nombre": "Combinado"
+        },
+        {
+          "nombre": "Seco a la norteña de cordero"
         }
       ]
     },
@@ -87,6 +84,9 @@
         },
         {
           "nombre": "Tallarín saltado"
+        },
+        {
+          "nombre": "Lomo de pollo"
         }
       ]
     }
