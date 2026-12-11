@@ -1,19 +1,19 @@
 {
-  "fecha": "2026-12-09",
-  "actualizado": "2026-12-10T02:42:52.064Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122180349458696807",
+  "fecha": "2026-12-10",
+  "actualizado": "2026-12-11T05:36:15.875Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122180424212696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
+          "nombre": "Tequeños"
+        },
+        {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Ceviche"
-        },
-        {
-          "nombre": "Sopa de morón"
+          "nombre": "Sopa de pollo"
         }
       ]
     },
@@ -24,7 +24,10 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
+          "nombre": "Estofado de cordero"
+        },
+        {
+          "nombre": "Lomo de pollo"
         },
         {
           "nombre": "Chuleta con papa dorada"
@@ -36,34 +39,37 @@
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín con pollo"
+          "nombre": "Tallarín verde con milanesa"
         },
         {
           "nombre": "Pollo punto pato"
         },
         {
-          "nombre": "Cau cau"
+          "nombre": "Ají de gallina"
         },
         {
-          "nombre": "Pollo al horno con puré"
+          "nombre": "Pollo al horno con rusa"
         },
         {
           "nombre": "Bonito frito"
         },
         {
+          "nombre": "Brócoli saltado"
+        },
+        {
           "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Caigua saltada"
+          "nombre": "Estofado de pollo"
+        },
+        {
+          "nombre": "Arroz a la cubana"
         },
         {
           "nombre": "Milanesa con papa dorada"
         },
         {
           "nombre": "Tortilla de brócoli"
-        },
-        {
-          "nombre": "Arroz a la cubana"
         }
       ]
     },
@@ -81,9 +87,6 @@
         },
         {
           "nombre": "Tallarín saltado"
-        },
-        {
-          "nombre": "Lomo de pollo"
         }
       ]
     }
