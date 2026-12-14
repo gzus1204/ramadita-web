@@ -1,22 +1,19 @@
 {
-  "fecha": "2026-12-13",
-  "actualizado": "2026-12-14T03:34:12.615Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122180676680696807",
+  "fecha": "2026-12-14",
+  "actualizado": "2026-12-14T13:48:21.614Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122180767940696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Ensalada de palta"
+          "nombre": "Ensalada de Palta"
         },
         {
           "nombre": "Huancaína"
         },
         {
           "nombre": "Ceviche"
-        },
-        {
-          "nombre": "Sopa de morón"
         }
       ]
     },
@@ -24,22 +21,13 @@
       "titulo": "Segundos",
       "platos": [
         {
-          "nombre": "Picante de cuy"
-        },
-        {
-          "nombre": "Pato en ají"
-        },
-        {
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Seco a la norteña de cordero"
         },
         {
           "nombre": "Lorna frita"
-        },
-        {
-          "nombre": "Seco a la norteña de cordero"
         },
         {
           "nombre": "Chuleta con papa dorada"
@@ -48,13 +36,22 @@
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Arroz con pollo"
+          "nombre": "Tallarín con pollo"
+        },
+        {
+          "nombre": "Cau Cau"
+        },
+        {
+          "nombre": "Pollo al horno con puré"
+        },
+        {
+          "nombre": "Olluquito"
+        },
+        {
+          "nombre": "Lechón al horno"
         },
         {
           "nombre": "Pollo punto pato"
-        },
-        {
-          "nombre": "Pollo al horno"
         },
         {
           "nombre": "Bonito frito"
@@ -69,7 +66,7 @@
           "nombre": "Arroz a la cubana"
         },
         {
-          "nombre": "Milanesa con papas doradas"
+          "nombre": "Milanesa con papa dorada"
         }
       ]
     },
@@ -86,10 +83,10 @@
           "nombre": "Arroz chaufa"
         },
         {
-          "nombre": "Tallarín saltado"
+          "nombre": "Lomo de pollo"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Tallarín saltado"
         }
       ]
     }
