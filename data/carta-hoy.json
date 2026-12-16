@@ -1,11 +1,14 @@
 {
-  "fecha": "2026-12-15",
-  "actualizado": "2026-12-16T05:45:34.583Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122180882360696807",
+  "fecha": "2026-12-16",
+  "actualizado": "2026-12-16T13:14:12.357Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122180981480696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
+        {
+          "nombre": "Sopa de morón"
+        },
         {
           "nombre": "Ensalada de palta"
         },
@@ -13,7 +16,7 @@
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Caldo de gallina"
+          "nombre": "Ceviche"
         }
       ]
     },
@@ -24,52 +27,52 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco de cordero con frejoles"
+          "nombre": "Seco a la norteña de cordero"
+        },
+        {
+          "nombre": "Mondonguito a la italiana"
         },
         {
           "nombre": "Lorna frita"
         },
         {
-          "nombre": "Lomo de pollo"
-        },
-        {
-          "nombre": "Chuleta con papa dorada"
+          "nombre": "Chuleta con papa o yuca dorada"
         },
         {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Arroz con pollo"
+          "nombre": "Tallarín verde con milanesa"
         },
         {
-          "nombre": "Ají de gallina"
-        },
-        {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Pollo punto pato"
         },
         {
           "nombre": "Bonito frito"
         },
         {
-          "nombre": "Brócoli saltado"
+          "nombre": "Pollo al horno con puré"
         },
         {
-          "nombre": "Seco de pollo"
+          "nombre": "Lechón al horno con camote"
+        },
+        {
+          "nombre": "Olluquito con carne"
         },
         {
           "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Milanesa con papa dorada"
+          "nombre": "Tortilla de brócoli"
         },
         {
-          "nombre": "Tortilla de brócoli"
+          "nombre": "Milanesa con yuca frita"
         },
         {
           "nombre": "Arroz a la cubana"
         },
         {
-          "nombre": "Sudado de pescado"
+          "nombre": "Arroz chaufa"
         }
       ]
     },
