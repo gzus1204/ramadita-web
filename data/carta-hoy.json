@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-12-16",
-  "actualizado": "2026-12-16T20:54:48.053Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122180981480696807",
+  "fecha": "2026-12-17",
+  "actualizado": "2026-12-17T13:57:57.350Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122181093212696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Sopa de morón"
+          "nombre": "Tequeños"
         },
         {
-          "nombre": "Ensalada de palta"
+          "nombre": "Ensalada palta"
         },
         {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Ceviche"
+          "nombre": "Sopa de pollo"
         }
       ]
     },
@@ -27,37 +27,37 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
-        },
-        {
-          "nombre": "Mondonguito a la italiana"
+          "nombre": "Seco de cordero con frejoles"
         },
         {
           "nombre": "Lorna frita"
         },
         {
-          "nombre": "Chuleta con papa o yuca dorada"
+          "nombre": "Chuleta con yuca frita"
+        },
+        {
+          "nombre": "Tallarín saltado"
         },
         {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín verde con milanesa"
+          "nombre": "Arroz con pollo"
         },
         {
-          "nombre": "Pollo punto pato"
+          "nombre": "Adobo de lechón"
+        },
+        {
+          "nombre": "Pollo al horno con rusa"
+        },
+        {
+          "nombre": "Caigua saltada"
+        },
+        {
+          "nombre": "Seco de pollo"
         },
         {
           "nombre": "Bonito frito"
-        },
-        {
-          "nombre": "Pollo al horno con puré"
-        },
-        {
-          "nombre": "Lechón al horno con camote"
-        },
-        {
-          "nombre": "Olluquito con carne"
         },
         {
           "nombre": "Hígado a la parrilla"
@@ -66,13 +66,13 @@
           "nombre": "Tortilla de brócoli"
         },
         {
-          "nombre": "Milanesa con yuca frita"
-        },
-        {
           "nombre": "Arroz a la cubana"
         },
         {
-          "nombre": "Arroz chaufa"
+          "nombre": "Milanesa con yuca frita"
+        },
+        {
+          "nombre": "Aji de Gallina"
         }
       ]
     },
@@ -92,7 +92,7 @@
           "nombre": "Tallarín saltado"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Lomo Saltado"
         }
       ]
     }
