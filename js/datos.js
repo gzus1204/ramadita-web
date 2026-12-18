@@ -19,7 +19,7 @@ window.RESTAURANTE = {
   whatsapp: "51999145324",
   telefono: "999 145 324",
 
-  direccion: "Miguel Grau 554, Huaral, Lima",
+  direccion: "Miguel Grau 565, Huaral, Lima",
   // Coordenadas del local (de Google Maps).
   ubicacion: { lat: -11.4888661, lng: -77.2068448 },
   enlaceGoogleMaps: "https://maps.app.goo.gl/bSiG7LZcqcbCUJ9Q6",

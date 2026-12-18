@@ -5,3 +5,7 @@ desktop.ini
 # Nunca subir claves
 .env
 *.token
+
+# Herramientas internas (vales con codigo): no se publican en la web
+herramientas/
+.claude/
