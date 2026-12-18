@@ -1,22 +1,19 @@
 {
-  "fecha": "2026-12-17",
-  "actualizado": "2026-12-18T13:05:27.354Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122181093212696807",
+  "fecha": "2026-12-18",
+  "actualizado": "2026-12-18T13:15:45.385Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122181195308696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Tequeños"
-        },
-        {
-          "nombre": "Ensalada palta"
+          "nombre": "Ensalada de palta"
         },
         {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sopa de pollo"
+          "nombre": "Sancochado"
         }
       ]
     },
@@ -27,34 +24,31 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco de cordero con frejoles"
+          "nombre": "Seco a la norteña de cordero"
         },
         {
           "nombre": "Lorna frita"
         },
         {
-          "nombre": "Chuleta con yuca frita"
-        },
-        {
-          "nombre": "Tallarín saltado"
+          "nombre": "Chuleta con papa dorada"
         },
         {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Arroz con pollo"
+          "nombre": "Tallarín con pollo"
         },
         {
-          "nombre": "Adobo de lechón"
+          "nombre": "Olluquito con carne"
         },
         {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Pollo punto pato"
         },
         {
-          "nombre": "Caigua saltada"
+          "nombre": "Chanfainita"
         },
         {
-          "nombre": "Seco de pollo"
+          "nombre": "Pollo al horno con puré"
         },
         {
           "nombre": "Bonito frito"
@@ -69,10 +63,7 @@
           "nombre": "Arroz a la cubana"
         },
         {
-          "nombre": "Milanesa con yuca frita"
-        },
-        {
-          "nombre": "Aji de Gallina"
+          "nombre": "Milanesa con papa dorada"
         }
       ]
     },
@@ -92,7 +83,7 @@
           "nombre": "Tallarín saltado"
         },
         {
-          "nombre": "Lomo Saltado"
+          "nombre": "Lomo de pollo"
         }
       ]
     }
