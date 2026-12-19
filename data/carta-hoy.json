@@ -1,19 +1,19 @@
 {
-  "fecha": "2026-12-18",
-  "actualizado": "2026-12-18T21:44:40.024Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122181195308696807",
+  "fecha": "2026-12-19",
+  "actualizado": "2026-12-19T13:59:37.065Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122181310652696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Ensalada de palta"
+          "nombre": "Tequeños"
         },
         {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sancochado"
+          "nombre": "Sopa de pollo"
         }
       ]
     },
@@ -24,46 +24,49 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
+          "nombre": "Pato en ají"
         },
         {
-          "nombre": "Lorna frita"
+          "nombre": "Picante de cuy"
         },
         {
           "nombre": "Chuleta con papa dorada"
         },
         {
+          "nombre": "Lomo de pollo"
+        },
+        {
+          "nombre": "Lorna frita"
+        },
+        {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín con pollo"
+          "nombre": "Tallarín verde con milanesa"
         },
         {
-          "nombre": "Olluquito con carne"
+          "nombre": "Ají de gallina"
         },
         {
-          "nombre": "Pollo punto pato"
-        },
-        {
-          "nombre": "Chanfainita"
-        },
-        {
-          "nombre": "Pollo al horno con puré"
+          "nombre": "Pollo al horno con rusa"
         },
         {
           "nombre": "Bonito frito"
         },
         {
+          "nombre": "Pollo punto pato"
+        },
+        {
           "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Tortilla de brócoli"
+          "nombre": "Milanesa con papa dorada"
         },
         {
           "nombre": "Arroz a la cubana"
         },
         {
-          "nombre": "Milanesa con papa dorada"
+          "nombre": "Tortilla de brócoli"
         }
       ]
     },
