@@ -1,19 +1,19 @@
 {
-  "fecha": "2026-12-19",
-  "actualizado": "2026-12-20T17:03:21.849Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122181310652696807",
+  "fecha": "2026-12-20",
+  "actualizado": "2026-12-20T17:12:12.272Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122181436622696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Tequeños"
+          "nombre": "Ceviche"
         },
         {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sopa de pollo"
+          "nombre": "Sopa de morón"
         }
       ]
     },
@@ -33,28 +33,19 @@
           "nombre": "Chuleta con papa dorada"
         },
         {
-          "nombre": "Lomo de pollo"
-        },
-        {
-          "nombre": "Lorna frita"
-        },
-        {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín verde con milanesa"
+          "nombre": "Arroz con pollo"
         },
         {
-          "nombre": "Ají de gallina"
+          "nombre": "Pollo punto pato con frejoles"
         },
         {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Pollo al horno con frejoles"
         },
         {
           "nombre": "Bonito frito"
-        },
-        {
-          "nombre": "Pollo punto pato"
         },
         {
           "nombre": "Hígado a la parrilla"
@@ -63,10 +54,10 @@
           "nombre": "Milanesa con papa dorada"
         },
         {
-          "nombre": "Arroz a la cubana"
+          "nombre": "Tortilla de brócoli"
         },
         {
-          "nombre": "Tortilla de brócoli"
+          "nombre": "Arroz a la cubana"
         }
       ]
     },
@@ -74,10 +65,10 @@
       "titulo": "Platos extra",
       "platos": [
         {
-          "nombre": "Chuleta con papas fritas"
+          "nombre": "Chuleta con papa fritas"
         },
         {
-          "nombre": "Milanesa con papas fritas"
+          "nombre": "Milanesa con papa fritas"
         },
         {
           "nombre": "Arroz chaufa"
