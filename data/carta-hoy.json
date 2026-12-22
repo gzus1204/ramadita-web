@@ -1,22 +1,19 @@
 {
-  "fecha": "2026-12-21",
-  "actualizado": "2026-12-21T20:56:20.244Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122181536696696807",
+  "fecha": "2026-12-22",
+  "actualizado": "2026-12-22T13:52:09.078Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122181654308696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Ceviche"
+          "nombre": "Huancaína"
         },
         {
           "nombre": "Ensalada de palta"
         },
         {
-          "nombre": "Huancaína"
-        },
-        {
-          "nombre": "Sustancia de pollo"
+          "nombre": "Caldo de gallina"
         }
       ]
     },
@@ -27,34 +24,37 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
-        },
-        {
-          "nombre": "Lorna frita"
+          "nombre": "Seco de cordero con frejoles"
         },
         {
           "nombre": "Chuleta con papa dorada"
         },
         {
+          "nombre": "Lorna frita"
+        },
+        {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín con pollo"
+          "nombre": "Lomo de pollo"
         },
         {
-          "nombre": "Olluquito con carne"
+          "nombre": "Arroz con pollo"
         },
         {
-          "nombre": "Pollo punto pato"
+          "nombre": "Ají de gallina"
         },
         {
-          "nombre": "Cau cau"
-        },
-        {
-          "nombre": "Pollo al horno con puré"
+          "nombre": "Pollo al horno con rusa"
         },
         {
           "nombre": "Bonito frito"
+        },
+        {
+          "nombre": "Seco de pollo"
+        },
+        {
+          "nombre": "Adobo de lechón"
         },
         {
           "nombre": "Hígado a la parrilla"
@@ -67,9 +67,6 @@
         },
         {
           "nombre": "Milanesa con papa dorada"
-        },
-        {
-          "nombre": "Lechón al horno"
         }
       ]
     },
@@ -77,10 +74,10 @@
       "titulo": "Platos extra",
       "platos": [
         {
-          "nombre": "Milanesa con papas fritas"
+          "nombre": "Chuleta con papas fritas"
         },
         {
-          "nombre": "Chuleta con papas fritas"
+          "nombre": "Milanesa con papas fritas"
         },
         {
           "nombre": "Arroz chaufa"
@@ -89,7 +86,7 @@
           "nombre": "Tallarín saltado"
         },
         {
-          "nombre": "Lomo Saltado"
+          "nombre": "Lomo de pollo"
         }
       ]
     }
