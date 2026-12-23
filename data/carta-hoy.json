@@ -1,19 +1,22 @@
 {
-  "fecha": "2026-12-22",
-  "actualizado": "2026-12-22T18:58:36.854Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122181654308696807",
+  "fecha": "2026-12-23",
+  "actualizado": "2026-12-23T12:59:58.622Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122181771794696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Huancaína"
+          "nombre": "Ceviche"
         },
         {
           "nombre": "Ensalada de palta"
         },
         {
-          "nombre": "Caldo de gallina"
+          "nombre": "Huancaína"
+        },
+        {
+          "nombre": "Sopa de pollo"
         }
       ]
     },
@@ -24,7 +27,7 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco de cordero con frejoles"
+          "nombre": "Seco a la norteña de cordero"
         },
         {
           "nombre": "Chuleta con papa dorada"
@@ -36,37 +39,40 @@
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Tallarín con pollo"
         },
         {
-          "nombre": "Arroz con pollo"
+          "nombre": "Olluquito con carne"
         },
         {
-          "nombre": "Ají de gallina"
+          "nombre": "Pollo punto pato"
         },
         {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Escabeche de bonito"
         },
         {
-          "nombre": "Bonito frito"
-        },
-        {
-          "nombre": "Seco de pollo"
-        },
-        {
-          "nombre": "Adobo de lechón"
+          "nombre": "Pollo al horno con puré"
         },
         {
           "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Tortilla de brócoli"
+          "nombre": "Picante de cordero"
+        },
+        {
+          "nombre": "Bonito frito"
+        },
+        {
+          "nombre": "Combinado"
+        },
+        {
+          "nombre": "Milanesa con papa dorada"
         },
         {
           "nombre": "Arroz a la cubana"
         },
         {
-          "nombre": "Milanesa con papa dorada"
+          "nombre": "Tortilla de brócoli"
         }
       ]
     },
