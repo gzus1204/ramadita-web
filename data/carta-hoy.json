@@ -1,16 +1,19 @@
 {
-  "fecha": "2026-12-24",
-  "actualizado": "2026-12-25T18:32:30.452Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122181910202696807",
+  "fecha": "2026-12-26",
+  "actualizado": "2026-12-26T13:29:41.829Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122182180748696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
+          "nombre": "Tequeños"
+        },
+        {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sancochado"
+          "nombre": "Sopa de pollo"
         }
       ]
     },
@@ -21,16 +24,19 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco de cordero con frejoles"
+          "nombre": "Pato en ají"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Picante de cuy"
+        },
+        {
+          "nombre": "Chuleta con papa dorada"
         },
         {
           "nombre": "Lorna frita"
         },
         {
-          "nombre": "Chuleta con papa dorada"
+          "nombre": "Lomo de pollo"
         },
         {
           "nombre": "Pollo a la parrilla"
@@ -39,19 +45,13 @@
           "nombre": "Tallarín verde con milanesa"
         },
         {
-          "nombre": "Ají de gallina"
-        },
-        {
           "nombre": "Pollo al horno con rusa"
         },
         {
           "nombre": "Bonito frito"
         },
         {
-          "nombre": "Pollo punto Pato"
-        },
-        {
-          "nombre": "Vainita saltada"
+          "nombre": "Pollo punto pato"
         },
         {
           "nombre": "Hígado a la parrilla"
@@ -83,7 +83,7 @@
           "nombre": "Tallarín saltado"
         },
         {
-          "nombre": "Lomo de Pollo"
+          "nombre": "Lomo saltado"
         }
       ]
     }
