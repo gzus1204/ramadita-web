@@ -1,19 +1,16 @@
 {
-  "fecha": "2026-12-28",
-  "actualizado": "2026-12-28T22:11:23.758Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122182443920696807",
+  "fecha": "2026-12-29",
+  "actualizado": "2026-12-29T13:03:40.473Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122182547576696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Ceviche"
-        },
-        {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sustancia de pollo"
+          "nombre": "Caldo de gallina"
         }
       ]
     },
@@ -24,7 +21,7 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
+          "nombre": "Seco de cordero con frejoles"
         },
         {
           "nombre": "Chuleta con papa dorada"
@@ -36,34 +33,34 @@
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín con pollo"
+          "nombre": "Lomo de pollo"
         },
         {
-          "nombre": "Olluquito con carne"
+          "nombre": "Arroz con pollo"
         },
         {
-          "nombre": "Pollo punto pato"
+          "nombre": "Ají de gallina"
+        },
+        {
+          "nombre": "Pollo al horno con rusa"
         },
         {
           "nombre": "Bonito frito"
         },
         {
-          "nombre": "Pollo al horno con puré"
+          "nombre": "Vainita saltada"
+        },
+        {
+          "nombre": "Seco de pollo"
+        },
+        {
+          "nombre": "Tortilla de brócoli"
         },
         {
           "nombre": "Hígado a la parrilla"
         },
         {
-          "nombre": "Lechón al horno"
-        },
-        {
           "nombre": "Milanesa con papa dorada"
-        },
-        {
-          "nombre": "Cau cau"
-        },
-        {
-          "nombre": "Tortilla de brócoli"
         },
         {
           "nombre": "Arroz a la cubana"
@@ -86,7 +83,7 @@
           "nombre": "Tallarín saltado"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Lomo saltado"
         }
       ]
     }
