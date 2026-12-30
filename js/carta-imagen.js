@@ -29,7 +29,6 @@
     return cargar("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
   }
   // Mismo estilo que la carta de la página: tapa con el plato de hoy a la izquierda, platos y fotos a la derecha
-  const PINCEL = "M6 20C2 14 10 8 26 9L70 5l60 1 44-4c14 0 22 5 20 12l4 9c2 9-8 13-24 13l-40 5-62-1-42 3C14 43 2 40 5 33L1 27z";
   async function dibujar() {
     const carta = window.cartaHoyActual, ORO = "#dcb35c", MARFIL = "#f4efe6", T = 390; // T = ancho de la tapa
     await Promise.all(["40px Marcellus", "40px Sacramento", "500 30px Cabin", "600 30px Cabin"].map((f) => document.fonts.load(f).catch(() => {})));
@@ -74,11 +73,11 @@
     texto(fecha ? fecha.charAt(0).toUpperCase() + fecha.slice(1) : "Hoy", cx, 536, "500 26px Cabin", ORO, "center");
     if (estrella) {
       ctx.drawImage(fundida(estrella, T, 320, .14, .14), 0, 580);
-      ctx.save(); ctx.translate(cx, 940); ctx.rotate(-.07);
-      ctx.save(); ctx.translate(-130, -34); ctx.scale(1.3, 1.4); ctx.fillStyle = "#c99b45"; ctx.fill(new Path2D(PINCEL)); ctx.restore();
-      texto("Hoy tenemos", 0, 12, "46px Sacramento", "#1b1512", "center"); ctx.restore();
+      texto("HOY TENEMOS", cx, 946, "29px Marcellus", ORO, "center");
+      const hw = ctx.measureText("HOY TENEMOS").width / 2 + 14;
+      linea(cx - hw - 50, 935, 50, "rgba(220,179,92,0)", "rgba(220,179,92,.5)", ORO); linea(cx + hw, 935, 50, ORO, "rgba(220,179,92,.5)", "rgba(220,179,92,0)");
       ctx.font = "600 34px Cabin";
-      lineas(ctx, carta.fotos[0].nombre, T - 50).slice(0, 2).forEach((l, k) => texto(l, cx, 1024 + k * 38, "600 34px Cabin", MARFIL, "center"));
+      lineas(ctx, carta.fotos[0].nombre, T - 50).slice(0, 2).forEach((l, k) => texto(l, cx, 1000 + k * 38, "600 34px Cabin", MARFIL, "center"));
     }
     linea(cx - 90, 1118, 180);
     texto("SEPARA TU PLATO", cx, 1168, "24px Marcellus", ORO, "center");
@@ -89,13 +88,18 @@
     texto(WEB, cx, 1298, "500 20px Cabin", "rgba(244,239,230,.65)", "center");
 
     // Interior: secciones una debajo de otra; si hay muchos platos, las largas van en dos columnas
-    const x0 = T + 46, y0 = 60, alto = H - 60 - 74;
+    const y0 = 60, alto = H - 60 - 74;
+    const caja = (cols) => cols === 1 && lado.length ? [T + 14, 404] : [T + 40, W - T - 80]; // [inicio, ancho] de la columna de platos
     const intento = (f, aire, cols, pintar) => {
-      const ancho = cols > 1 ? W - x0 - 40 : lado.length ? 440 : W - x0 - 40; let y = y0;
+      const [x0, ancho] = caja(cols); let y = y0;
       carta.secciones.forEach((sec, i) => {
         if (i) y += f * (.8 + aire);
         const ft = f * 1.25, titulo = sec.titulo.toUpperCase();
-        if (pintar) { texto(titulo, x0, y + ft * .8, `${ft}px Marcellus`, ORO); const w = ctx.measureText(titulo).width; linea(x0 + w + 18, y + ft * .46, 110, ORO, "rgba(220,179,92,.5)", "rgba(220,179,92,0)"); }
+        if (pintar) {
+          const xm = x0 + ancho / 2; texto(titulo, xm, y + ft * .8, `${ft}px Marcellus`, ORO, "center");
+          const w = ctx.measureText(titulo).width / 2 + 16, r = Math.min(80, ancho / 2 - w), yl = y + ft * .46;
+          if (r > 10) { linea(xm - w - r, yl, r, "rgba(220,179,92,0)", "rgba(220,179,92,.5)", ORO); linea(xm + w, yl, r, ORO, "rgba(220,179,92,.5)", "rgba(220,179,92,0)"); }
+        }
         y += ft * 1.3;
         const n = cols > 1 && sec.platos.length > 5 ? 2 : 1, cw = ancho / n, por = Math.ceil(sec.platos.length / n); let fin = y;
         for (let c = 0; c < n; c++) {
@@ -103,7 +107,7 @@
           sec.platos.slice(c * por, (c + 1) * por).forEach((p) => {
             ctx.font = `500 ${f}px Cabin`;
             const ls = lineas(ctx, p.nombre, cw - 14);
-            if (pintar) ls.forEach((l, k) => texto(l, x0 + c * cw, yc + f * .95 + k * f * 1.12, `500 ${f}px Cabin`, MARFIL));
+            if (pintar) ls.forEach((l, k) => texto(l, x0 + (c + .5) * cw, yc + f * .95 + k * f * 1.12, `500 ${f}px Cabin`, MARFIL, "center"));
             yc += ls.length * f * 1.12 + f * (.22 + aire);
           });
           fin = Math.max(fin, yc);
@@ -116,13 +120,13 @@
     let cols = 1, f = medida(1);
     if (f < 25) { const g = medida(2); if (g > f + 2) { cols = 2; f = g; } }
     let aire = 0; while (aire < .9 && intento(f, aire + .02, cols, false) <= alto) aire += .02;
-    // fotos al borde derecho (se cortan un poco, como en una carta impresa)
+    // fotos en su propia columna a la derecha: del mismo tamaño, con margen y sin tocar los nombres
     if (cols === 1 && lado.length) {
-      const zona = (H - 80) / lado.length;
-      lado.forEach((im, k) => { const h = Math.min(250, zona - 24); ctx.drawImage(fundida(im, 270, h, .36, 0), W - 270, 40 + zona * k + (zona - h) / 2); });
+      const w = 238, zona = (H - 110) / lado.length;
+      lado.forEach((im, k) => { const h = Math.min(205, zona - 40); ctx.drawImage(fundida(im, w, h, .1, .1), W - 20 - w, 40 + zona * k + (zona - h) / 2); });
     }
     ctx.save(); ctx.translate(0, Math.max(0, (alto - intento(f, aire, cols, false)) / 2.4)); intento(f, aire, cols, true); ctx.restore();
-    texto("Sujeto a disponibilidad del día" + (estrella ? " · Fotos referenciales" : ""), x0, H - 36, "500 20px Cabin", "rgba(244,239,230,.6)");
+    texto("Sujeto a disponibilidad del día" + (estrella ? " · Fotos referenciales" : ""), T + (W - T) / 2, H - 36, "500 20px Cabin", "rgba(244,239,230,.6)", "center");
 
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.92));
   }

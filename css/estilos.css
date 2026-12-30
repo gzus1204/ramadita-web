@@ -1337,15 +1337,20 @@ main { background: var(--crema); }
   .ch-menu::before { width: 80px; }
   .ch-estrella { width: calc(100% + 16px); margin: 22px -8px 0; }
   .ch-estrella img { height: clamp(200px, 58vw, 340px); }
-  .ch-pincel { padding: 7px 16px 6px; font-size: clamp(1.25rem, 5.6vw, 1.9rem); }
+  /* solo en celular: "Hoy tenemos" sin fondo, con la letra de los títulos, y los platos centrados */
+  .ch-pincel { margin-top: 10px; padding: 0; transform: none; font-family: "Marcellus", serif; font-size: clamp(.84rem, 3.6vw, 1.3rem); line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: #dcb35c; }
+  .ch-pincel svg { display: none; }
   .ch-estrella-nombre { padding: 0 6px; font-size: clamp(1.02rem, 4.4vw, 1.35rem); line-height: 1.2; }
   .ch-contacto p { font-size: clamp(.82rem, 3.5vw, 1.1rem); letter-spacing: .02em; }
   .ch-contacto p::before { width: 80px; }
   .ch-contacto a { gap: 5px; font-size: clamp(1rem, 4.6vw, 1.5rem); }
   .ch-contacto span { font-size: clamp(.8rem, 3.3vw, 1rem); }
-  .ch-interior { padding: 26px 8px 22px 14px; align-content: start; }
+  .ch-interior { padding: 26px 8px 22px; align-content: start; text-align: center; }
   .ch-seccion + .ch-seccion { margin-top: 22px; }
   .ch-seccion h3 { gap: 10px; margin-bottom: 5px; font-size: clamp(1.3rem, 6vw, 1.9rem); letter-spacing: .03em; }
+  .ch-seccion h3 { justify-content: center; }
+  .ch-seccion h3::before, .ch-seccion h3::after { content: ""; flex: 1; max-width: 90px; height: 1px; background: linear-gradient(90deg, transparent, #dcb35c); }
+  .ch-seccion h3::after { transform: scaleX(-1); }
   .ch-larga ul { columns: 1; }
   .ch-seccion li { padding: 4.5px 0; font-size: clamp(1.02rem, 4.55vw, 1.4rem); line-height: 1.22; }
   .ch-pie { margin-top: 18px; font-size: .76rem; }
