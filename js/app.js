@@ -669,6 +669,7 @@
     const marco = $("#album-marco");
     const img = new Image(); img.alt = `${r.titulo}, foto ${album.i + 1}`; img.className = "album-foto entrando"; img.decoding = "async";
     img.onload = () => {
+      if (img.naturalWidth < 700) img.classList.add("chica"); // foto pequeña: no se estira a toda la pantalla
       $$(".album-foto", marco).forEach((v) => { v.classList.add("saliendo"); setTimeout(() => v.remove(), 450); });
       marco.appendChild(img);
       requestAnimationFrame(() => img.classList.remove("entrando"));

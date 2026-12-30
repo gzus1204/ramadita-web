@@ -182,7 +182,7 @@ window.RESTAURANTE = {
       bajada: "¡Llegó la Gran Rifa! Esta Navidad en La Ramadita de Grau, tú puedes ganar. Ven con tu familia, disfruta de nuestra sazón y participa por increíbles premios.",
       aviso: "Entrega de tickets desde el domingo 15 de noviembre",
       desde: "2026-11-15",
-      hasta: "2026-12-24",          // [CONFIRMAR] último día de la rifa (después desaparece sola)
+      hasta: "2026-12-19",          // la rifa ya se realizó (19 de diciembre)
       fechaSorteo: "",              // [CONFIRMAR] ej. "2026-12-20T16:00" para mostrar la cuenta regresiva
       imagen: "img/promociones/rifa-navidena-2026.webp",
       sello: ["1 menú", "1 ticket"],   // el sello dorado: arriba = abajo
@@ -202,6 +202,16 @@ window.RESTAURANTE = {
      Cada recuerdo es un álbum pequeño. Pon las fotos en img/recuerdos/<carpeta>/ y lístalas aquí.
      portada: la foto que se ve en la tarjetita (si no se pone, se usa la primera).              */
   recuerdos: [
+    { titulo: "Gran Rifa Navideña 2026", fecha: "Sábado 19 de diciembre de 2026",
+      portada: "img/recuerdos/navidad-2026/1.jpg",
+      fotos: [
+        "img/recuerdos/navidad-2026/1.jpg", "img/recuerdos/navidad-2026/2.jpg", "img/recuerdos/navidad-2026/3.jpg",
+        "img/recuerdos/navidad-2026/4.jpg", "img/recuerdos/navidad-2026/5.jpg", "img/recuerdos/navidad-2026/6.jpg",
+        "img/recuerdos/navidad-2026/7.jpg", "img/recuerdos/navidad-2026/8.jpg", "img/recuerdos/navidad-2026/9.jpg",
+        "img/recuerdos/navidad-2026/10.jpg", "img/recuerdos/navidad-2026/11.jpg", "img/recuerdos/navidad-2026/12.jpg",
+        "img/recuerdos/navidad-2026/13.jpg", "img/recuerdos/navidad-2026/14.jpg", "img/recuerdos/navidad-2026/15.jpg",
+        "img/recuerdos/navidad-2026/16.jpg", "img/recuerdos/navidad-2026/17.jpg",
+      ] },
     { titulo: "Gran Rifa Navideña 2025", fecha: "Sábado 20 de diciembre de 2025",
       portada: "img/recuerdos/navidad-2025/12.jpg",
       fotos: [
