@@ -1,16 +1,22 @@
 {
-  "fecha": "2026-12-29",
-  "actualizado": "2026-12-30T00:52:27.830Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122182547576696807",
+  "fecha": "2026-12-30",
+  "actualizado": "2026-12-30T13:15:09.312Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122182634144696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
+          "nombre": "Tequeños"
+        },
+        {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Caldo de gallina"
+          "nombre": "Sopa de casa"
+        },
+        {
+          "nombre": "Ceviche"
         }
       ]
     },
@@ -21,7 +27,7 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco de cordero con frejoles"
+          "nombre": "Seco a la norteña de cordero"
         },
         {
           "nombre": "Chuleta con papa dorada"
@@ -33,16 +39,22 @@
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Tallarín con pollo"
         },
         {
-          "nombre": "Arroz con pollo"
+          "nombre": "Cau-cau"
         },
         {
-          "nombre": "Ají de gallina"
+          "nombre": "Pollo al horno con puré"
         },
         {
-          "nombre": "Pollo al horno con rusa"
+          "nombre": "Combinado"
+        },
+        {
+          "nombre": "Pavita al horno"
+        },
+        {
+          "nombre": "Pollo punto pato"
         },
         {
           "nombre": "Bonito frito"
@@ -51,13 +63,10 @@
           "nombre": "Vainita saltada"
         },
         {
-          "nombre": "Seco de pollo"
+          "nombre": "Hígado a la parrilla"
         },
         {
           "nombre": "Tortilla de brócoli"
-        },
-        {
-          "nombre": "Hígado a la parrilla"
         },
         {
           "nombre": "Milanesa con papa dorada"
@@ -80,34 +89,34 @@
           "nombre": "Arroz chaufa"
         },
         {
-          "nombre": "Tallarín saltado"
+          "nombre": "Lomo de pollo"
         },
         {
-          "nombre": "Lomo saltado"
+          "nombre": "Tallarín saltado"
         }
       ]
     }
   ],
   "fotos": [
     {
-      "nombre": "Seco de cordero con frejoles",
-      "foto": "img/carta-hoy/1.webp?v=my9f7j6i"
+      "nombre": "Seco a la norteña de cordero",
+      "foto": "img/carta-hoy/1.webp?v=mya5qnhb"
     },
     {
-      "nombre": "Ají de gallina",
-      "foto": "img/carta-hoy/2.webp?v=my9f7j6i"
+      "nombre": "Cau-cau",
+      "foto": "img/carta-hoy/2.webp?v=mya5qnhb"
     },
     {
-      "nombre": "Seco de pollo",
-      "foto": "img/carta-hoy/3.webp?v=my9f7j6i"
+      "nombre": "Tallarín con pollo",
+      "foto": "img/carta-hoy/3.webp?v=mya5qnhb"
     },
     {
-      "nombre": "Arroz con pollo",
-      "foto": "img/carta-hoy/4.webp?v=my9f7j6i"
+      "nombre": "Pavita al horno",
+      "foto": "img/carta-hoy/4.webp?v=mya5qnhb"
     },
     {
-      "nombre": "Vainita saltada",
-      "foto": "img/carta-hoy/5.webp?v=my9f7j6i"
+      "nombre": "Pollo al horno con puré",
+      "foto": "img/carta-hoy/5.webp?v=mya5qnhb"
     }
   ]
 }
