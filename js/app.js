@@ -550,12 +550,20 @@
     // para la imagen descargable de la carta (js/carta-imagen.js)
     window.cartaHoyActual = { secciones: c.secciones, fechaTexto: $("#hoy-fecha").textContent, fotos };
     document.dispatchEvent(new Event("carta-lista"));
-    const seccion = (sec) => `
-      <section class="ch-seccion${sec.platos.length > 8 ? " ch-larga" : ""}">
-        <h3>${esc(sec.titulo)}</h3>
-        <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
+    // La primera foto va en la tapa; otras dos, junto a las secciones cortas (solo se ven en PC, css)
+    const [estrella, ...otras] = fotos;
+    const conFoto = new Map(c.secciones.filter((x) => x.platos.length <= 8).slice(0, 2).map((x, k) => [x, otras[k]]));
+    const seccion = (sec) => {
+      const f = conFoto.get(sec);
+      return `
+      <section class="ch-seccion${sec.platos.length > 8 ? " ch-larga" : ""}${f ? " ch-con-foto" : ""}">
+        <div>
+          <h3>${esc(sec.titulo)}</h3>
+          <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
+        </div>
+        ${f ? `<img class="ch-foto" src="${f.foto}" alt="${esc(f.nombre)}" loading="lazy" />` : ""}
       </section>`;
-    const [estrella, ...otras] = fotos, lado = otras.slice(0, 4); // las de "lado" solo se ven en PC (css)
+    };
     $("#cartahoy").innerHTML = `
       <div class="ch-tapa">
         <img src="${R.logo || "img/logo.png"}" alt="" width="960" height="640" />
@@ -572,9 +580,8 @@
           <span>${esc((R.direccion || "").replace(/,\s*Lima$/, ""))}</span>
         </div>
       </div>
-      <div class="ch-interior${lado.length ? " ch-con-fotos" : ""}">
+      <div class="ch-interior">
         <div>${c.secciones.map(seccion).join("")}</div>
-        ${lado.length ? `<div class="ch-fotos">${lado.map((x) => `<img src="${x.foto}" alt="${esc(x.nombre)}" loading="lazy" />`).join("")}</div>` : ""}
         <p class="ch-pie">Sujeto a disponibilidad del día${fotos.length ? " · Fotos referenciales" : ""}</p>
       </div>`;
   }

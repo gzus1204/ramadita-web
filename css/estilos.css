@@ -1308,21 +1308,18 @@ main { background: var(--crema); }
 .ch-larga ul { columns: 2; column-gap: 26px; }
 .ch-seccion li { break-inside: avoid; padding: 7px 0; font-size: 1.36rem; font-weight: 500; line-height: 1.25; }
 .ch-pie { margin: 26px 0 0; font-size: .88rem; color: rgba(244,239,230,.6); }
-/* fotos de los platos al costado: solo en PC, en celular no hay espacio */
-.ch-fotos { display: none; }
+/* dos fotos completas, junto a las secciones cortas: solo en PC, en celular no hay espacio */
+.ch-foto { display: none; }
 @media (min-width: 861px) {
-  .ch-con-fotos { grid-template-columns: minmax(0, 1fr) 250px; gap: 0 14px; padding-right: 0; }
-  .ch-con-fotos .ch-seccion li { font-size: 1.24rem; }
-  .ch-con-fotos .ch-larga ul { column-gap: 18px; }
-  .ch-con-fotos .ch-pie { grid-column: 1 / -1; }
-  .ch-fotos { display: flex; flex-direction: column; justify-content: space-around; gap: 16px; }
-  .ch-fotos img { display: block; width: 100%; height: 165px; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
+  .ch-con-foto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 390px); gap: 24px; align-items: center; }
+  .ch-foto { display: block; width: 100%; height: auto; max-height: 200px; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-composite: intersect; }
 }
 @media (min-width: 861px) and (max-width: 1180px) {
   .cartahoy { grid-template-columns: 300px 1fr; }
   .ch-frase { font-size: 2.8rem; }
-  .ch-con-fotos { grid-template-columns: minmax(0, 1fr) 200px; padding-left: 34px; }
-  .ch-con-fotos .ch-larga ul { columns: 1; }
+  .ch-interior { padding: 36px 26px 28px 32px; }
+  .ch-con-foto { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 12px; }
+  .ch-seccion li { font-size: 1.14rem; }
 }
 /* celular: igual que la imagen descargable, tapa angosta a la izquierda y platos a la derecha, a todo el ancho */
 @media (max-width: 860px) {
