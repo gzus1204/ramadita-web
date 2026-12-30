@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-29",
-  "actualizado": "2026-12-29T19:46:48.401Z",
+  "actualizado": "2026-12-30T00:52:27.830Z",
   "enlace": "https://www.facebook.com/122179478108696807/posts/122182547576696807",
   "secciones": [
     {
@@ -86,6 +86,28 @@
           "nombre": "Lomo saltado"
         }
       ]
+    }
+  ],
+  "fotos": [
+    {
+      "nombre": "Seco de cordero con frejoles",
+      "foto": "img/carta-hoy/1.webp?v=my9f7j6i"
+    },
+    {
+      "nombre": "Ají de gallina",
+      "foto": "img/carta-hoy/2.webp?v=my9f7j6i"
+    },
+    {
+      "nombre": "Seco de pollo",
+      "foto": "img/carta-hoy/3.webp?v=my9f7j6i"
+    },
+    {
+      "nombre": "Arroz con pollo",
+      "foto": "img/carta-hoy/4.webp?v=my9f7j6i"
+    },
+    {
+      "nombre": "Vainita saltada",
+      "foto": "img/carta-hoy/5.webp?v=my9f7j6i"
     }
   ]
 }
