@@ -597,9 +597,9 @@
         <p class="ch-frase"><b>Sazón criolla,</b><span>sabor de casa</span></p>
         <p class="ch-menu">Menú del día</p>
         ${estrella ? `<div class="ch-estrella">
-          <img src="${estrella.foto}" alt="" />
-          <span class="ch-pincel"><svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#c99b45" d="M6 20C2 14 10 8 26 9L70 5l60 1 44-4c14 0 22 5 20 12l4 9c2 9-8 13-24 13l-40 5-62-1-42 3C14 43 2 40 5 33L1 27z"/></svg>Hoy tenemos</span>
-          <p class="ch-estrella-nombre">${esc(estrella.nombre)}</p>
+          <img src="${estrella.foto}" alt="${esc(estrella.nombre)}" />
+          <p class="ch-hoy">Hoy tenemos</p>
+          ${otras[2] ? `<img class="ch-otra" src="${otras[2].foto}" alt="${esc(otras[2].nombre)}" loading="lazy" />` : ""}
         </div>` : ""}
         <div class="ch-contacto">
           <p>Separa tu plato</p>

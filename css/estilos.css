@@ -1294,9 +1294,10 @@ main { background: var(--crema); }
 .ch-menu::before { content: ""; position: absolute; top: 0; left: 50%; width: 130px; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #dcb35c, transparent); }
 .ch-estrella { width: calc(100% + 56px); margin: 26px -28px 0; }
 .ch-estrella img { display: block; width: 100%; height: 250px; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
-.ch-pincel { position: relative; display: inline-block; margin-top: -8px; padding: 9px 34px 8px; font-family: "Sacramento", cursive; font-size: 1.9rem; line-height: 1; color: #1b1512; transform: rotate(-4deg); isolation: isolate; }
-.ch-pincel svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.ch-estrella-nombre { margin: 10px 0 0; font-size: 1.35rem; font-weight: 600; }
+.ch-hoy { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 0; font-family: "Marcellus", serif; font-size: 1.3rem; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: #dcb35c; }
+.ch-hoy::before, .ch-hoy::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, #dcb35c); }
+.ch-hoy::after { transform: scaleX(-1); }
+.ch-estrella .ch-otra { display: none; }
 .ch-contacto { margin-top: auto; padding-top: 28px; }
 .ch-contacto p { margin: 0; padding-top: 18px; position: relative; font-family: "Marcellus", serif; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase; color: #dcb35c; }
 .ch-contacto p::before { content: ""; position: absolute; top: 0; left: 50%; width: 110px; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #dcb35c, transparent); }
@@ -1337,10 +1338,10 @@ main { background: var(--crema); }
   .ch-menu::before { width: 80px; }
   .ch-estrella { width: calc(100% + 16px); margin: 22px -8px 0; }
   .ch-estrella img { height: clamp(200px, 58vw, 340px); }
-  /* solo en celular: "Hoy tenemos" sin fondo, con la letra de los títulos, y los platos centrados */
-  .ch-pincel { margin-top: 10px; padding: 0; transform: none; font-family: "Marcellus", serif; font-size: clamp(.84rem, 3.6vw, 1.3rem); line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: #dcb35c; }
-  .ch-pincel svg { display: none; }
-  .ch-estrella-nombre { padding: 0 6px; font-size: clamp(1.02rem, 4.4vw, 1.35rem); line-height: 1.2; }
+  .ch-hoy { margin-top: 12px; font-size: clamp(.88rem, 3.9vw, 1.4rem); letter-spacing: .04em; }
+  .ch-hoy::before, .ch-hoy::after { display: none; }
+  /* segunda foto, más chica, en el espacio que queda bajo "Hoy tenemos" */
+  .ch-estrella .ch-otra { display: block; height: clamp(120px, 34vw, 220px); margin-top: 14px; }
   .ch-contacto p { font-size: clamp(.82rem, 3.5vw, 1.1rem); letter-spacing: .02em; }
   .ch-contacto p::before { width: 80px; }
   .ch-contacto a { gap: 5px; font-size: clamp(1rem, 4.6vw, 1.5rem); }

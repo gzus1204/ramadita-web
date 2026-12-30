@@ -72,12 +72,10 @@
     const fecha = (carta.fechaTexto || "").replace(/^Hoy,\s*/i, "").replace(/^Última carta publicada:\s*/i, "");
     texto(fecha ? fecha.charAt(0).toUpperCase() + fecha.slice(1) : "Hoy", cx, 536, "500 26px Cabin", ORO, "center");
     if (estrella) {
-      ctx.drawImage(fundida(estrella, T, 320, .14, .14), 0, 580);
-      texto("HOY TENEMOS", cx, 946, "29px Marcellus", ORO, "center");
+      ctx.drawImage(fundida(estrella, T, 400, .14, .14), 0, 580);
+      texto("HOY TENEMOS", cx, 1036, "32px Marcellus", ORO, "center");
       const hw = ctx.measureText("HOY TENEMOS").width / 2 + 14;
-      linea(cx - hw - 50, 935, 50, "rgba(220,179,92,0)", "rgba(220,179,92,.5)", ORO); linea(cx + hw, 935, 50, ORO, "rgba(220,179,92,.5)", "rgba(220,179,92,0)");
-      ctx.font = "600 34px Cabin";
-      lineas(ctx, carta.fotos[0].nombre, T - 50).slice(0, 2).forEach((l, k) => texto(l, cx, 1000 + k * 38, "600 34px Cabin", MARFIL, "center"));
+      linea(cx - hw - 46, 1025, 46, "rgba(220,179,92,0)", "rgba(220,179,92,.5)", ORO); linea(cx + hw, 1025, 46, ORO, "rgba(220,179,92,.5)", "rgba(220,179,92,0)");
     }
     linea(cx - 90, 1118, 180);
     texto("SEPARA TU PLATO", cx, 1168, "24px Marcellus", ORO, "center");
