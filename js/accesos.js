@@ -3,6 +3,8 @@
   const URL_WEB = "https://gzus1204.github.io/ramadita-web/";
   const TEXTO = "Mira la carta de hoy de La Ramadita de Grau en Huaral 🍗🌴";
   const btnApp = document.getElementById("btn-app");
+  const pieApp = document.getElementById("pie-instalar"); // en celular, "instalar" va en el pie
+  const verApp = (si) => { btnApp.hidden = !si; pieApp.hidden = !si; };
   const guia = document.getElementById("guia-app");
   const aviso = document.getElementById("acceso-aviso");
 
@@ -31,16 +33,17 @@
   let pedido = null; // aviso de instalación de Android/Chrome
 
   if (!yaEsApp) {
-    if (esIOS) btnApp.hidden = false;
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedido = e; btnApp.hidden = false; });
+    if (esIOS) verApp(true);
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedido = e; verApp(true); });
   }
-  window.addEventListener("appinstalled", () => { btnApp.hidden = true; avisar("¡Listo! Ya está en tu pantalla de inicio"); });
+  window.addEventListener("appinstalled", () => { verApp(false); avisar("¡Listo! Ya está en tu pantalla de inicio"); });
 
+  pieApp.addEventListener("click", () => btnApp.click());
   btnApp.addEventListener("click", async () => {
     if (pedido) {
       pedido.prompt();
       const { outcome } = await pedido.userChoice;
-      if (outcome === "accepted") btnApp.hidden = true;
+      if (outcome === "accepted") verApp(false);
       pedido = null;
     } else if (guia.showModal) {
       guia.showModal();

@@ -27,9 +27,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Titan+One&family=Kaushan+Script&family=Karla:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Titan+One&family=Kaushan+Script&family=Fredoka:wght@500;600&family=Karla:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css" />
-  <link rel="stylesheet" href="css/estilos.css?v=49" />
+  <link rel="stylesheet" href="css/estilos.css?v=50" />
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -91,23 +91,11 @@
           <button class="flecha" id="hero-sig" type="button" aria-label="Diapositiva siguiente"><svg class="ico"><use href="#i-der" /></svg></button>
         </div>
       </div>
-      <a href="#porque" class="bajar" aria-label="Bajar"><span></span></a>
+      <a href="#hoy" class="bajar" aria-label="Bajar"><span></span></a>
     </section>
 
     <!-- ================= Cinta animada ================= -->
     <div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
-
-    <!-- ================= Por qué venir (bento) ================= -->
-    <section class="seccion" id="porque">
-      <div class="contenedor">
-        <header class="titulo-seccion">
-          <p class="antetitulo"><svg class="ico"><use href="#i-hoja" /></svg> La Ramadita</p>
-          <h2>Un lugar para volver <em>en familia</em></h2>
-        </header>
-        <div class="bento" id="bento"></div>
-        <div class="cifras" id="cifras"></div>
-      </div>
-    </section>
 
     <!-- ================= La carta de hoy (carta del día con diseño de carta impresa) ================= -->
     <section class="seccion seccion-oscura seccion-hoy" id="hoy">
@@ -121,11 +109,23 @@
           <button class="carta-accion" type="button" id="carta-descargar"><svg class="ico" aria-hidden="true"><use href="#i-descargar" /></svg><span>Descargar</span></button>
           <button class="carta-accion" type="button" id="carta-compartir"><svg class="ico" aria-hidden="true"><use href="#i-compartir" /></svg><span>Compartir</span></button>
         </div>
-        <article class="pizarra" id="pizarra" aria-label="Carta del día"></article>
+        <article class="cartahoy" id="cartahoy" aria-label="Carta del día"></article>
         <div class="botones-fila centrar hoy-botones">
           <a class="boton boton-wa" data-wa="Hola, vi la carta de hoy. Quisiera separar: " href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa" /></svg> Separar mi plato</a>
           <a class="boton boton-vidrio" id="hoy-facebook" href="#" target="_blank" rel="noopener" hidden><svg class="ico" aria-hidden="true"><use href="#i-facebook" /></svg> También en Facebook</a>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= Por qué venir (bento) ================= -->
+    <section class="seccion" id="porque">
+      <div class="contenedor">
+        <header class="titulo-seccion">
+          <p class="antetitulo"><svg class="ico"><use href="#i-hoja" /></svg> La Ramadita</p>
+          <h2>Un lugar para volver <em>en familia</em></h2>
+        </header>
+        <div class="bento" id="bento"></div>
+        <div class="cifras" id="cifras"></div>
       </div>
     </section>
 
@@ -247,13 +247,10 @@
         </header>
         <div class="visita">
           <article class="tarjeta tarjeta-horario">
-            <div class="tarjeta-cabeza">
-              <svg class="ico ico-grande" aria-hidden="true"><use href="#i-reloj" /></svg>
-              <div>
-                <h3>Horario de atención</h3>
-                <p class="estado estado-claro" id="estado-abierto-2"></p>
-              </div>
-            </div>
+            <p class="estado estado-claro" id="estado-abierto-2"></p>
+            <h3>Horario de atención</h3>
+            <p class="horario-dias" id="horario-dias"></p>
+            <div class="jornada" id="jornada"></div>
             <ul class="lista-horarios" id="lista-horarios"></ul>
           </article>
 
@@ -280,8 +277,10 @@
           </article>
 
           <article class="tarjeta tarjeta-consultas">
-            <h3>¿Tienes una consulta?</h3>
-            <p>Escríbenos y te respondemos al toque.</p>
+            <div class="consultas-cabeza">
+              <h3>¿Tienes una consulta?</h3>
+              <p>Elige una y te respondemos por WhatsApp al toque.</p>
+            </div>
             <div class="consultas">
               <a class="consulta" data-wa="Hola, ¿tienen mesa disponible ahora?" href="#" target="_blank" rel="noopener">
                 <svg class="ico" aria-hidden="true"><use href="#i-mesa" /></svg><span>¿Hay mesa ahora?</span><svg class="ico flechita" aria-hidden="true"><use href="#i-der" /></svg>
@@ -332,7 +331,7 @@
         <div class="redes" id="pie-redes"></div>
       </div>
     </div>
-    <p class="pie-copy"><button class="pie-compartir" type="button" data-compartir>Comparte la página con tus amigos</button><br />© <span id="anio"></span> La Ramadita de Grau · Huaral, Perú · <a href="creditos-fotos.html">Créditos de fotos</a></p>
+    <p class="pie-copy"><button class="pie-compartir" type="button" data-compartir>Comparte la página con tus amigos</button><br /><button class="pie-compartir" type="button" id="pie-instalar" hidden>Instala nuestra app en tu celular</button><br />© <span id="anio"></span> La Ramadita de Grau · Huaral, Perú · <a href="creditos-fotos.html">Créditos de fotos</a></p>
   </footer>
 
   <!-- Botón flotante de WhatsApp -->
@@ -400,6 +399,7 @@
       <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.1c-.24.68-1.42 1.3-1.95 1.36-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48l-.43.5c-.14.15-.3.31-.13.6.17.29.75 1.24 1.6 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></symbol>
       <symbol id="i-hoja" viewBox="0 0 64 64"><g fill="currentColor"><path d="M32 60c1-14 1-26-2-38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M30 22C22 12 10 12 3 18c10-2 18 0 27 4z"/><path d="M30 22c-4-10-1-17 5-21-2 9-2 14-5 21z"/><path d="M30 22c9-8 21-8 29-2-11 0-18 1-29 2z"/><path d="M30 22c7-1 15 3 19 12-6-6-12-9-19-12z"/><path d="M30 22c-8 0-15 6-17 14 5-6 11-10 17-14z"/></g></symbol>
       <symbol id="i-juegos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-4 4 4v12"/><path d="M4 13h8"/><path d="M12 11c3 0 4 2 5 5s2 5 4 5"/><circle cx="8" cy="9.5" r="1"/><path d="M15 4v5M19 4v5M15 9h4"/></g></symbol>
+      <symbol id="i-taza" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.8 1 .8 2 0 3.2M12.5 3.5c-.8 1 .8 2 0 3.2"/></g></symbol>
       <symbol id="i-olla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5"/><path d="M1.5 12.5H3M21 12.5h1.5"/><path d="M9 3c-.8 1 .8 2 0 3M12 2.5c-.8 1 .8 2 0 3M15 3c-.8 1 .8 2 0 3"/><path d="M10 8.5h4"/></g></symbol>
       <symbol id="i-brasa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15.5c-2-1.5-3-3.8-2.2-6.2C6.4 6 9.5 4.5 12.6 5.2c3.4.8 5.2 4 4.3 7.2-.6 2.1-2.4 3.6-4.5 4"/><path d="M12.4 16.4 9 19.8"/><circle cx="8" cy="20.5" r="1.5"/><path d="M15 8.5c.5.5.8 1.3.7 2"/></g></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/><path d="M5 18h14"/></g></symbol>
@@ -472,8 +472,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
   <script src="js/datos.js?v=49"></script>
-  <script src="js/app.js?v=49"></script>
-  <script src="js/accesos.js?v=41"></script>
+  <script src="js/app.js?v=50"></script>
+  <script src="js/accesos.js?v=50"></script>
   <script src="js/carta-imagen.js?v=46"></script>
 </body>
 </html>

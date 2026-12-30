@@ -60,9 +60,28 @@
     for (let i = 1; i <= 7; i++) { const d = (dia + i) % 7; const p = turnosDe(d)[0]; if (p) return { abierto: false, texto: `Cerrado · abre ${i === 1 ? "mañana" : "el " + DIAS[d].toLowerCase()} a las ${hora12(p.desde)}` }; }
     return { abierto: false, texto: "Cerrado" };
   }
+  // Línea del día en "Visítanos": los turnos de hoy y la hora actual
+  function pintarJornada() {
+    const cont = $("#jornada"), { dia, hhmm } = ahoraLima(), turnos = turnosDe(dia), ahora = aMin(hhmm);
+    cont.hidden = !turnos.length;
+    if (!turnos.length) return;
+    const ini = aMin(turnos[0].desde), fin = aMin(turnos[turnos.length - 1].hasta), pct = (m) => ((m - ini) / (fin - ini)) * 100;
+    const corta = (h) => hora12(h).replace(":00", "");
+    cont.innerHTML = `
+      <div class="jor-barra" aria-hidden="true">
+        ${turnos.map((t, i) => `<span class="jor-tramo t${i % 2}" style="left:${pct(aMin(t.desde))}%;width:${pct(aMin(t.hasta)) - pct(aMin(t.desde))}%"></span>`).join("")}
+        ${ahora >= ini && ahora <= fin ? `<b class="jor-ahora" style="left:${pct(ahora)}%"></b>` : ""}
+      </div>
+      <div class="jor-turnos">
+        ${turnos.map((t, i) => `<div class="jor-turno t${i % 2}${ahora >= aMin(t.desde) && ahora < aMin(t.hasta) ? " ahora" : ""}">
+          ${icono(/desayuno/i.test(t.nombre) ? "taza" : "olla")}
+          <p><b>${esc(t.nombre)}</b><span>${corta(t.desde)} – ${corta(t.hasta)}</span></p></div>`).join("")}
+      </div>`;
+  }
   function pintarEstado() {
     const e = estadoAbierto();
     ["#estado-abierto", "#estado-abierto-2"].forEach((s) => { const el = $(s); el.textContent = e.texto; el.classList.toggle("abierto", e.abierto); });
+    pintarJornada();
   }
 
   /* ---------- Logo ---------- */
@@ -417,6 +436,9 @@
   /* ---------- Horarios y ubicación ---------- */
   function pintarVisita() {
     const { dia } = ahoraLima();
+    // si todos los días tienen el mismo horario, basta una línea: "Todos los días"
+    const iguales = ORDEN_DIAS.every((d) => JSON.stringify(turnosDe(d)) === JSON.stringify(turnosDe(ORDEN_DIAS[0])));
+    $("#lista-horarios").hidden = iguales; $("#horario-dias").textContent = iguales ? "Todos los días, de lunes a domingo" : "Horario de hoy";
     $("#lista-horarios").innerHTML = ORDEN_DIAS.map((d) => {
       const t = turnosDe(d);
       const turnos = t.length ? t.map((x) => `<span><small>${esc(x.nombre)}</small>${hora12(x.desde)} – ${hora12(x.hasta)}</span>`).join("") : "<span>Cerrado</span>";
@@ -433,7 +455,8 @@
       const t = $("#copiar-texto");
       try { await navigator.clipboard.writeText(`${R.nombre} - ${R.direccion}`); t.textContent = "¡Copiada!"; }
       catch { t.textContent = R.direccion; }
-      setTimeout(() => { t.textContent = "la dirección"; }, 2200);
+      t.classList.add("ver");
+      setTimeout(() => { t.textContent = "la dirección"; t.classList.remove("ver"); }, 2200);
     };
     $("#direccion").textContent = R.direccion;
   }
@@ -526,24 +549,26 @@
     window.cartaHoyActual = { secciones: c.secciones, fechaTexto: $("#hoy-fecha").textContent };
     document.dispatchEvent(new Event("carta-lista"));
     const iconoDe = (t) => /entrada|sopa/i.test(t) ? "sopa" : /refresco|bebida/i.test(t) ? "vaso" : /extra/i.test(t) ? "brasa" : /postre/i.test(t) ? "estrella" : "olla";
-    $("#pizarra").innerHTML = `
-      <span class="pizarra-cinta">Hoy</span>
-      <svg class="pizarra-palma" aria-hidden="true"><use href="#i-hoja"/></svg>
-      <div class="pizarra-cabeza">
-        <img src="${R.logoChico || "img/logo-chico.png"}" alt="" width="150" height="100" />
-        <div>
-          <p class="pizarra-titulo">Menú del día</p>
-          ${c.nota ? `<p class="pizarra-nota">${esc(c.nota)}</p>` : ""}
-        </div>
+    const esPrincipal = (t) => /segundo|almuerzo|fondo/i.test(t);
+    const seccion = (sec) => `
+      <section class="ch-seccion${esPrincipal(sec.titulo) ? " ch-principal" : ""}">
+        <h3><span class="ch-icono">${icono(iconoDe(sec.titulo))}</span>${esc(sec.titulo)}</h3>
+        <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
+      </section>`;
+    const lado = c.secciones.filter((x) => !esPrincipal(x.titulo)), centro = c.secciones.filter((x) => esPrincipal(x.titulo));
+    $("#cartahoy").innerHTML = `
+      <svg class="ch-palma ch-palma-1" aria-hidden="true"><use href="#i-hoja"/></svg>
+      <svg class="ch-palma ch-palma-2" aria-hidden="true"><use href="#i-hoja"/></svg>
+      <header class="ch-cabeza">
+        <img src="${R.logo || "img/logo.png"}" alt="" width="960" height="640" />
+        <p class="ch-titulo">Menú del día</p>
+        ${c.nota ? `<p class="ch-nota">${esc(c.nota)}</p>` : ""}
+      </header>
+      <div class="ch-columnas${lado.length && centro.length ? "" : " ch-una"}">
+        ${lado.length ? `<div class="ch-lado">${lado.map(seccion).join("")}</div>` : ""}
+        ${centro.length ? `<div class="ch-centro">${centro.map(seccion).join("")}</div>` : ""}
       </div>
-      <div class="pizarra-columnas">
-        ${c.secciones.map((sec, n) => `
-          <section class="pizarra-seccion pz-${/segundo|almuerzo|fondo/i.test(sec.titulo) ? "principal" : "lateral"}" style="--retraso:${n * 0.08}s">
-            <h3><span class="pz-icono">${icono(iconoDe(sec.titulo))}</span>${esc(sec.titulo)}</h3>
-            <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
-          </section>`).join("")}
-      </div>
-      <p class="pizarra-pie">Sujeto a disponibilidad del día</p>`;
+      <p class="ch-pie">Sujeto a disponibilidad del día</p>`;
   }
 
   /* ---------- Promociones (solo las vigentes) y recuerdos ---------- */
@@ -789,19 +814,14 @@ document.addEventListener("touchend", (e) => { const t = Date.now(); if (t - ult
   const obs = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     const el = e.target; obs.unobserve(el);
-    if (el.classList.contains("pizarra")) {
-      el.querySelectorAll(".pizarra-seccion li").forEach((li, i) => { li.style.transitionDelay = Math.min(i, 18) * 45 + "ms"; });
-      el.classList.add("visible");
-    } else {
-      el.classList.add("visible");
-      const n = el.querySelector(".premio-cant");
-      if (n && /^\d+$/.test(n.textContent.trim())) contar(n, +n.textContent.trim());
-    }
+    el.classList.add("visible");
+    const n = el.querySelector(".premio-cant");
+    if (n && /^\d+$/.test(n.textContent.trim())) contar(n, +n.textContent.trim());
   }), { threshold: 0.2 });
   const vigilar = () => {
-    document.querySelectorAll(".pizarra:not(.visible), .premio-foto:not(.visible)").forEach((el) => obs.observe(el));
+    document.querySelectorAll(".premio-foto:not(.visible)").forEach((el) => obs.observe(el));
   };
-  // la carta y los premios se dibujan después de cargar datos: se vigila al rato
+  // los premios se dibujan después de cargar datos: se vigila al rato
   vigilar(); setTimeout(vigilar, 900); setTimeout(vigilar, 2500);
 
   // (sin efecto de profundidad: movía el carrusel de la portada)
