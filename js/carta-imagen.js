@@ -55,19 +55,21 @@
     // Fondo y doblez entre la tapa y el interior
     ctx.fillStyle = "#161314"; ctx.fillRect(0, 0, W, H);
     if (cuero) ctx.drawImage(cuero, 0, 0, W, H);
-    ctx.fillStyle = "rgba(0,0,0,.42)"; ctx.fillRect(0, 0, W, H);
-    // Acabado de vidrio: brillo fucsia y dorado en las esquinas y reflejos en diagonal (igual que en la página)
-    [[0, 0, "214,18,127", .15], [W, H, "220,179,92", .2]].forEach(([x, y, c, a]) => {
-      const g = ctx.createRadialGradient(x, y, 0, x, y, 760); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
+    const tinte = ctx.createLinearGradient(0, 0, W * .5, H);
+    tinte.addColorStop(0, "rgba(20,4,14,.8)"); tinte.addColorStop(.45, "rgba(2,1,3,.8)"); tinte.addColorStop(1, "rgba(14,8,2,.8)");
+    ctx.fillStyle = tinte; ctx.fillRect(0, 0, W, H);
+    // Vidrio negro limpio (igual que en la página): brillo de color en dos esquinas y reflejos que terminan en un filo nítido
+    [[0, 0, "214,18,127", .22], [W, H, "255,180,60", .16]].forEach(([x, y, c, a]) => {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 560); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     });
-    [[0, 480, .085, .05], [600, 150, .07, .025], [1290, 380, .025, .08]].forEach(([x, w, a, b]) => { // [inicio arriba, ancho, brillo inicial, final]
+    [[230, 215, "255,120,200", .17, "255,225,242", .4], [470, 36, "255,190,225", .13], [1080, 250, "255,196,90", .13, "255,236,190", .24]].forEach(([x, w, c, a, filo, b]) => {
       ctx.save(); ctx.transform(1, 0, -.53, 1, 0, 0);
-      const g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, `rgba(255,255,255,${b})`);
-      ctx.fillStyle = g; ctx.fillRect(x, 0, w, H); ctx.restore();
+      const g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(1, `rgba(${c},${a})`);
+      ctx.fillStyle = g; ctx.fillRect(x, 0, w, H);
+      if (filo) { ctx.fillStyle = `rgba(${filo},${b})`; ctx.fillRect(x + w, 0, 2.5, H); }
+      ctx.restore();
     });
-    const brillo = ctx.createLinearGradient(0, 0, 0, 110); brillo.addColorStop(0, "rgba(255,255,255,.07)"); brillo.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = brillo; ctx.fillRect(0, 0, W, 110);
     const doblez = ctx.createLinearGradient(T - 46, 0, T, 0);
     doblez.addColorStop(0, "rgba(0,0,0,0)"); doblez.addColorStop(1, "rgba(0,0,0,.6)");
     ctx.fillStyle = doblez; ctx.fillRect(T - 46, 0, 46, H);

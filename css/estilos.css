@@ -1283,15 +1283,14 @@ main { background: var(--crema); }
    LA CARTA DE HOY: carta de noche (negro, vino y dorado) con fotos de los platos
    ===================================================================== */
 .cartahoy { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 370px 1fr; border-radius: 8px; overflow: hidden; color: #f4efe6; text-align: left; font-family: "Cabin", var(--fuente);
-  background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), url("../img/cuero.jpg?v=2") center / cover #0d0b0c; box-shadow: 0 30px 70px rgba(0,0,0,.65), inset 0 0 0 1px rgba(217,178,90,.35); }
-/* acabado de vidrio oscuro sobre la textura: reflejos en diagonal, brillo arriba y un toque fucsia y dorado */
+  background: linear-gradient(160deg, rgba(20,4,14,.8), rgba(2,1,3,.8) 45%, rgba(14,8,2,.8)), url("../img/cuero.jpg?v=2") center / cover #0d0b0c; box-shadow: 0 30px 70px rgba(0,0,0,.65), inset 0 0 0 1px rgba(217,178,90,.35); }
+/* vidrio negro limpio: sin velo gris; cada reflejo crece y termina en un filo nítido, y el borde se ilumina */
 .cartahoy::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(118deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.05) 21%, transparent 21.2%, transparent 27%, rgba(255,255,255,.07) 27.2%, rgba(255,255,255,.025) 33%, transparent 33.2%, transparent 66%, rgba(255,255,255,.025) 66.2%, rgba(255,255,255,.08) 84%, transparent 84.2%),
-    linear-gradient(rgba(255,255,255,.07), transparent 90px),
-    radial-gradient(75% 45% at 0% 0%, rgba(214,18,127,.15), transparent 70%),
-    radial-gradient(75% 45% at 100% 100%, rgba(220,179,92,.20), transparent 70%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 1px 0 0 rgba(255,255,255,.12), inset 0 0 44px rgba(255,255,255,.05); }
+    linear-gradient(118deg, transparent 13%, rgba(255,120,200,.17) 24.8%, rgba(255,225,242,.4) 25%, transparent 25.15%, transparent 26.4%, rgba(255,190,225,.13) 28.4%, transparent 28.55%, transparent 60%, rgba(255,196,90,.13) 73.8%, rgba(255,236,190,.24) 74%, transparent 74.15%),
+    radial-gradient(60% 30% at 0% 0%, rgba(214,18,127,.22), transparent 75%),
+    radial-gradient(60% 30% at 100% 100%, rgba(255,180,60,.16), transparent 75%);
+  box-shadow: inset 0 1px 0 rgba(255,225,242,.6), inset 0 0 26px rgba(214,18,127,.22); }
 /* tapa: logo, frase, plato de hoy */
 .ch-tapa { position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 28px 34px; text-align: center; background: linear-gradient(90deg, transparent 88%, rgba(0,0,0,.5)); border-right: 1px solid rgba(217,178,90,.25); }
 .ch-tapa > img { width: 205px; height: auto; }
