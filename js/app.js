@@ -555,7 +555,7 @@
         <h3>${esc(sec.titulo)}</h3>
         <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
       </section>`;
-    const [estrella, ...otras] = fotos, lado = otras.slice(0, 4);
+    const estrella = fotos[0];
     $("#cartahoy").innerHTML = `
       <div class="ch-tapa">
         <img src="${R.logo || "img/logo.png"}" alt="" width="960" height="640" />
@@ -566,11 +566,14 @@
           <span class="ch-pincel"><svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#c99b45" d="M6 20C2 14 10 8 26 9L70 5l60 1 44-4c14 0 22 5 20 12l4 9c2 9-8 13-24 13l-40 5-62-1-42 3C14 43 2 40 5 33L1 27z"/></svg>Hoy tenemos</span>
           <p class="ch-estrella-nombre">${esc(estrella.nombre)}</p>
         </div>` : ""}
-        ${c.nota ? `<p class="ch-nota">${esc(c.nota)}</p>` : ""}
+        <div class="ch-contacto">
+          <p>Separa tu plato</p>
+          <a href="https://wa.me/${R.whatsapp}?text=${encodeURIComponent("Hola, quisiera separar un plato de la carta de hoy.")}" target="_blank" rel="noopener">${icono("wa")} ${esc(R.telefono)}</a>
+          <span>${esc((R.direccion || "").replace(/,\s*Lima$/, ""))}</span>
+        </div>
       </div>
-      <div class="ch-interior${lado.length ? "" : " ch-solo"}">
+      <div class="ch-interior">
         <div>${c.secciones.map(seccion).join("")}</div>
-        ${lado.length ? `<div class="ch-fotos">${lado.map((x) => `<img src="${x.foto}" alt="${esc(x.nombre)}" loading="lazy" />`).join("")}</div>` : ""}
         <p class="ch-pie">Sujeto a disponibilidad del día${fotos.length ? " · Fotos referenciales" : ""}</p>
       </div>`;
   }

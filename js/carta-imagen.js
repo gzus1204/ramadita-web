@@ -56,6 +56,7 @@
     // Fondo y doblez entre la tapa y el interior
     ctx.fillStyle = "#161314"; ctx.fillRect(0, 0, W, H);
     if (cuero) ctx.drawImage(cuero, 0, 0, W, H);
+    ctx.fillStyle = "rgba(0,0,0,.42)"; ctx.fillRect(0, 0, W, H);
     const doblez = ctx.createLinearGradient(T - 46, 0, T, 0);
     doblez.addColorStop(0, "rgba(0,0,0,0)"); doblez.addColorStop(1, "rgba(0,0,0,.6)");
     ctx.fillStyle = doblez; ctx.fillRect(T - 46, 0, 46, H);

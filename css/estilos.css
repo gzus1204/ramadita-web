@@ -1279,7 +1279,7 @@ main { background: var(--crema); }
    LA CARTA DE HOY: carta de noche (negro, vino y dorado) con fotos de los platos
    ===================================================================== */
 .cartahoy { position: relative; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 370px 1fr; border-radius: 8px; overflow: hidden; color: #f4efe6; text-align: left; font-family: "Cabin", var(--fuente);
-  background: url("../img/cuero.jpg?v=2") center / cover #161314; box-shadow: 0 30px 70px rgba(0,0,0,.65), inset 0 0 0 1px rgba(217,178,90,.35); }
+  background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), url("../img/cuero.jpg?v=2") center / cover #0d0b0c; box-shadow: 0 30px 70px rgba(0,0,0,.65), inset 0 0 0 1px rgba(217,178,90,.35); }
 /* tapa: logo, frase, plato de hoy */
 .ch-tapa { position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 28px 34px; text-align: center; background: linear-gradient(90deg, transparent 88%, rgba(0,0,0,.5)); border-right: 1px solid rgba(217,178,90,.25); }
 .ch-tapa > img { width: 205px; height: auto; }
@@ -1293,31 +1293,45 @@ main { background: var(--crema); }
 .ch-pincel { position: relative; display: inline-block; margin-top: -8px; padding: 9px 34px 8px; font-family: "Sacramento", cursive; font-size: 1.9rem; line-height: 1; color: #1b1512; transform: rotate(-4deg); isolation: isolate; }
 .ch-pincel svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .ch-estrella-nombre { margin: 10px 0 0; font-size: 1.35rem; font-weight: 600; }
-.ch-nota { margin: auto 0 0; padding-top: 26px; font-size: 1rem; line-height: 1.45; color: rgba(244,239,230,.78); }
-/* interior: los platos y sus fotos al borde */
-.ch-interior { position: relative; display: grid; grid-template-columns: 1fr 230px; gap: 0 18px; padding: 40px 0 34px 40px; }
-.ch-solo { grid-template-columns: 1fr; padding-right: 40px; }
+.ch-contacto { margin-top: auto; padding-top: 28px; }
+.ch-contacto p { margin: 0; padding-top: 18px; position: relative; font-family: "Marcellus", serif; font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase; color: #dcb35c; }
+.ch-contacto p::before { content: ""; position: absolute; top: 0; left: 50%; width: 110px; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #dcb35c, transparent); }
+.ch-contacto a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 1.5rem; font-weight: 600; color: #f4efe6; text-decoration: none; white-space: nowrap; }
+.ch-contacto .ico { width: 1.05em; height: 1.05em; color: #dcb35c; }
+.ch-contacto span { display: block; font-size: 1rem; line-height: 1.35; color: rgba(244,239,230,.8); }
+/* interior: los platos */
+.ch-interior { position: relative; display: grid; padding: 44px 44px 34px 48px; align-content: center; }
 .ch-seccion + .ch-seccion { margin-top: 30px; }
-.ch-seccion h3 { display: flex; align-items: center; gap: 16px; margin: 0 0 10px; font-family: "Marcellus", serif; font-weight: 400; font-size: 1.6rem; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: #dcb35c; }
+.ch-seccion h3 { display: flex; align-items: center; gap: 16px; margin: 0 0 10px; font-family: "Marcellus", serif; font-weight: 400; font-size: 1.9rem; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; color: #dcb35c; }
 .ch-seccion h3::after { content: ""; flex: 1; max-width: 120px; height: 1px; background: linear-gradient(90deg, #dcb35c, transparent); }
 .ch-seccion ul { list-style: none; margin: 0; padding: 0; }
 .ch-larga ul { columns: 2; column-gap: 26px; }
-.ch-seccion li { break-inside: avoid; padding: 6px 0; font-size: 1.12rem; font-weight: 500; line-height: 1.3; }
-.ch-fotos { display: flex; flex-direction: column; justify-content: space-around; gap: 18px; }
-.ch-fotos img { display: block; width: 100%; height: 160px; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
-.ch-pie { grid-column: 1 / -1; margin: 26px 0 0; font-size: .88rem; color: rgba(244,239,230,.6); }
+.ch-seccion li { break-inside: avoid; padding: 7px 0; font-size: 1.36rem; font-weight: 500; line-height: 1.25; }
+.ch-pie { margin: 26px 0 0; font-size: .88rem; color: rgba(244,239,230,.6); }
+/* celular: igual que la imagen descargable, tapa angosta a la izquierda y platos a la derecha, a todo el ancho */
 @media (max-width: 860px) {
-  .cartahoy { grid-template-columns: 1fr; }
-  .ch-tapa { padding: 32px 20px 26px; background: none; border-right: 0; }
-  .ch-tapa > img { width: 170px; }
-  .ch-frase { font-size: 3.2rem; margin-top: 16px; }
-  .ch-estrella { width: calc(100% + 40px); margin: 20px -20px 0; }
-  .ch-estrella img { height: 230px; max-width: 520px; margin: 0 auto; }
-  .ch-nota { padding-top: 16px; }
-  .ch-interior { grid-template-columns: 1fr 112px; gap: 0; padding: 28px 0 28px 22px; border-top: 1px solid rgba(217,178,90,.25); }
-  .ch-solo { grid-template-columns: 1fr; padding-right: 22px; }
+  .cartahoy { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); margin: 0 calc(50% - 50vw); border-radius: 0; box-shadow: inset 0 1px 0 rgba(217,178,90,.35), inset 0 -1px 0 rgba(217,178,90,.35); }
+  .ch-tapa { padding: 26px 8px 24px; }
+  .ch-tapa > img { width: min(100%, 190px); }
+  .ch-frase { margin-top: 20px; font-size: clamp(1.2rem, 6.7vw, 3rem); white-space: nowrap; }
+  .ch-frase b { margin-left: -10px; }
+  .ch-frase span { margin-left: 8px; }
+  .ch-menu { margin-top: 20px; padding-top: 14px; font-size: clamp(.86rem, 3.7vw, 1.2rem); letter-spacing: .06em; }
+  .ch-menu::before { width: 80px; }
+  .ch-estrella { width: calc(100% + 16px); margin: 22px -8px 0; }
+  .ch-estrella img { height: clamp(200px, 58vw, 340px); }
+  .ch-pincel { padding: 7px 16px 6px; font-size: clamp(1.25rem, 5.6vw, 1.9rem); }
+  .ch-estrella-nombre { padding: 0 6px; font-size: clamp(1.02rem, 4.4vw, 1.35rem); line-height: 1.2; }
+  .ch-contacto p { font-size: clamp(.82rem, 3.5vw, 1.1rem); letter-spacing: .02em; }
+  .ch-contacto p::before { width: 80px; }
+  .ch-contacto a { gap: 5px; font-size: clamp(1rem, 4.6vw, 1.5rem); }
+  .ch-contacto span { font-size: clamp(.8rem, 3.3vw, 1rem); }
+  .ch-interior { padding: 26px 8px 22px 14px; align-content: start; }
+  .ch-seccion + .ch-seccion { margin-top: 22px; }
+  .ch-seccion h3 { gap: 10px; margin-bottom: 5px; font-size: clamp(1.3rem, 6vw, 1.9rem); letter-spacing: .03em; }
   .ch-larga ul { columns: 1; }
-  .ch-fotos img { height: 130px; }
+  .ch-seccion li { padding: 4.5px 0; font-size: clamp(1.02rem, 4.55vw, 1.4rem); line-height: 1.22; }
+  .ch-pie { margin-top: 18px; font-size: .76rem; }
 }
 
 /* =====================================================================
