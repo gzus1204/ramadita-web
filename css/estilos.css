@@ -1278,7 +1278,7 @@ main { background: var(--crema); }
 /* =====================================================================
    LA CARTA DE HOY: carta de noche (negro, vino y dorado) con fotos de los platos
    ===================================================================== */
-.cartahoy { position: relative; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 370px 1fr; border-radius: 8px; overflow: hidden; color: #f4efe6; text-align: left; font-family: "Cabin", var(--fuente);
+.cartahoy { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 370px 1fr; border-radius: 8px; overflow: hidden; color: #f4efe6; text-align: left; font-family: "Cabin", var(--fuente);
   background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), url("../img/cuero.jpg?v=2") center / cover #0d0b0c; box-shadow: 0 30px 70px rgba(0,0,0,.65), inset 0 0 0 1px rgba(217,178,90,.35); }
 /* tapa: logo, frase, plato de hoy */
 .ch-tapa { position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 28px 34px; text-align: center; background: linear-gradient(90deg, transparent 88%, rgba(0,0,0,.5)); border-right: 1px solid rgba(217,178,90,.25); }
@@ -1308,6 +1308,22 @@ main { background: var(--crema); }
 .ch-larga ul { columns: 2; column-gap: 26px; }
 .ch-seccion li { break-inside: avoid; padding: 7px 0; font-size: 1.36rem; font-weight: 500; line-height: 1.25; }
 .ch-pie { margin: 26px 0 0; font-size: .88rem; color: rgba(244,239,230,.6); }
+/* fotos de los platos al costado: solo en PC, en celular no hay espacio */
+.ch-fotos { display: none; }
+@media (min-width: 861px) {
+  .ch-con-fotos { grid-template-columns: minmax(0, 1fr) 250px; gap: 0 14px; padding-right: 0; }
+  .ch-con-fotos .ch-seccion li { font-size: 1.24rem; }
+  .ch-con-fotos .ch-larga ul { column-gap: 18px; }
+  .ch-con-fotos .ch-pie { grid-column: 1 / -1; }
+  .ch-fotos { display: flex; flex-direction: column; justify-content: space-around; gap: 16px; }
+  .ch-fotos img { display: block; width: 100%; height: 165px; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .cartahoy { grid-template-columns: 300px 1fr; }
+  .ch-frase { font-size: 2.8rem; }
+  .ch-con-fotos { grid-template-columns: minmax(0, 1fr) 200px; padding-left: 34px; }
+  .ch-con-fotos .ch-larga ul { columns: 1; }
+}
 /* celular: igual que la imagen descargable, tapa angosta a la izquierda y platos a la derecha, a todo el ancho */
 @media (max-width: 860px) {
   .cartahoy { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); margin: 0 calc(50% - 50vw); border-radius: 0; box-shadow: inset 0 1px 0 rgba(217,178,90,.35), inset 0 -1px 0 rgba(217,178,90,.35); }

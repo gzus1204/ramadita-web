@@ -555,7 +555,7 @@
         <h3>${esc(sec.titulo)}</h3>
         <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
       </section>`;
-    const estrella = fotos[0];
+    const [estrella, ...otras] = fotos, lado = otras.slice(0, 4); // las de "lado" solo se ven en PC (css)
     $("#cartahoy").innerHTML = `
       <div class="ch-tapa">
         <img src="${R.logo || "img/logo.png"}" alt="" width="960" height="640" />
@@ -572,8 +572,9 @@
           <span>${esc((R.direccion || "").replace(/,\s*Lima$/, ""))}</span>
         </div>
       </div>
-      <div class="ch-interior">
+      <div class="ch-interior${lado.length ? " ch-con-fotos" : ""}">
         <div>${c.secciones.map(seccion).join("")}</div>
+        ${lado.length ? `<div class="ch-fotos">${lado.map((x) => `<img src="${x.foto}" alt="${esc(x.nombre)}" loading="lazy" />`).join("")}</div>` : ""}
         <p class="ch-pie">Sujeto a disponibilidad del día${fotos.length ? " · Fotos referenciales" : ""}</p>
       </div>`;
   }
