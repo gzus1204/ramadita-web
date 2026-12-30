@@ -1051,8 +1051,8 @@ html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }
   }
   .menu a.activo, .barra.solida .menu a.activo { background: var(--fucsia); border-color: var(--fucsia); box-shadow: none; }
   html { scroll-padding-top: 120px; }
-  .hero-logo { top: 116px; }
-  .hero { padding-top: calc(118px + min(54vw, 245px)); }
+  .hero-logo { top: calc(146px + env(safe-area-inset-top, 0px)); }
+  .hero { padding-top: calc(154px + env(safe-area-inset-top, 0px) + min(54vw, 245px)); }
   .filtros-envoltura { top: 112px; }
 }
 
@@ -1263,8 +1263,12 @@ main { background: var(--crema); }
 }
 @media (max-width: 560px) {
   /* portada: logo algo menor y los dos botones lado a lado, libres de los flotantes */
-  .hero-logo { width: 66vw; }
-  .hero { padding-top: calc(118px + min(45vw, 205px)); }
+  /* el logo baja lo justo para no chocar con el menú (que también respeta la muesca del celular) */
+  .hero-logo { width: 66vw; top: calc(146px + env(safe-area-inset-top, 0px)); }
+  .hero { padding-top: calc(154px + env(safe-area-inset-top, 0px) + min(45vw, 205px)); }
+  .hero-textos { margin-bottom: 16px; }
+  .hero-contenido { padding-bottom: 14px; }
+  .hero-controles { padding: 14px 0 50px; }
   .hero-botones { flex-wrap: nowrap; gap: 10px; }
   .hero-botones .boton { flex: 1 1 0; padding: 0 8px; font-size: .92rem; white-space: nowrap; }
   .hero-botones .boton .ico { display: none; }
@@ -1424,3 +1428,11 @@ main { background: var(--crema); }
   .jor-turno p { flex-direction: column; }
   .tarjeta-horario .estado.estado-claro { font-size: .84rem; padding: 7px 12px; }
 }
+/* aviso de feriado (datos.js > feriados) */
+.aviso-feriado { width: fit-content; max-width: 640px; margin: 0 auto 18px; padding: 12px 20px; border: 1px solid rgba(220,179,92,.6); border-radius: 12px; background: rgba(220,179,92,.12); color: #fff; font-size: 1rem; line-height: 1.45; text-align: center; }
+.aviso-feriado b { color: #f0c96e; }
+.aviso-feriado b::after { content: " ·"; }
+.tarjeta-horario .aviso-feriado { margin: 16px 0 0; }
+/* en la portada del celular los flotantes se esconden para no tapar sus botones (arriba ya está el de WhatsApp) */
+.wa-flotante, .accesos { transition: opacity .3s, transform .3s, visibility .3s; }
+@media (max-width: 820px) { .en-portada .wa-flotante, .en-portada .accesos { opacity: 0; visibility: hidden; pointer-events: none; } }

@@ -51,18 +51,39 @@
   const aMin = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
   const hora12 = (h) => { let [a, b] = h.split(":").map(Number); const s = a >= 12 ? "p. m." : "a. m."; a = a % 12 || 12; return `${a}:${String(b).padStart(2, "0")} ${s}`; };
   const turnosDe = (d) => (R.horarios.find((h) => h.dia === d) || { turnos: [] }).turnos;
+  // Fecha de Lima dentro de n días, y sus turnos (los feriados de datos.js mandan sobre el horario normal)
+  const enDias = (n) => { const f = new Date(hoyLimaISO() + "T12:00:00Z"); f.setUTCDate(f.getUTCDate() + n); return f; };
+  const isoDe = (f) => f.toISOString().slice(0, 10);
+  const feriadoEl = (iso) => (R.feriados || []).find((x) => x.fecha === iso);
+  const turnosEn = (n) => { const f = enDias(n), fer = feriadoEl(isoDe(f)); return fer ? fer.turnos : turnosDe(f.getUTCDay()); };
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const fechaLarga = (f) => new Intl.DateTimeFormat("es-PE", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(f).replace(",", "");
+  // Aviso de feriado (desde una semana antes): sobre la carta de hoy y en "Visítanos"
+  function pintarFeriado() {
+    $$(".aviso-feriado").forEach((x) => x.remove());
+    const n = [0, 1, 2, 3, 4, 5, 6, 7].find((k) => feriadoEl(isoDe(enDias(k))));
+    if (n === undefined) return;
+    const fer = feriadoEl(isoDe(enDias(n))), t = fer.turnos;
+    const cuando = n === 0 ? "Hoy" : n === 1 ? `Mañana, ${fechaLarga(enDias(n))},` : `El ${fechaLarga(enDias(n))}`;
+    let v = n + 1; while (v < n + 8 && !turnosEn(v).length) v++;
+    const texto = t.length
+      ? `${cuando} atenderemos de ${hora12(t[0].desde)} a ${hora12(t[t.length - 1].hasta)}.`
+      : `${cuando} no habrá atención. Volvemos el ${fechaLarga(enDias(v))} desde las ${hora12(turnosEn(v)[0].desde)}`;
+    const poner = (junto, donde) => { const p = document.createElement("p"); p.className = "aviso-feriado"; p.innerHTML = `<b>${esc(cap(fer.motivo))}</b> ${esc(texto)}`; junto.insertAdjacentElement(donde, p); };
+    poner($("#carta-acciones"), "beforebegin"); poner($("#jornada"), "afterend");
+  }
   function estadoAbierto() {
-    const { dia, hhmm } = ahoraLima(); const ahora = aMin(hhmm); const hoy = turnosDe(dia);
+    const { hhmm } = ahoraLima(); const ahora = aMin(hhmm); const hoy = turnosEn(0);
     const t = hoy.find((x) => ahora >= aMin(x.desde) && ahora < aMin(x.hasta));
     if (t) return { abierto: true, texto: `Abierto ahora · ${t.nombre.toLowerCase()} hasta las ${hora12(t.hasta)}` };
     const luego = hoy.find((x) => aMin(x.desde) > ahora);
     if (luego) return { abierto: false, texto: `Cerrado · abre hoy a las ${hora12(luego.desde)}` };
-    for (let i = 1; i <= 7; i++) { const d = (dia + i) % 7; const p = turnosDe(d)[0]; if (p) return { abierto: false, texto: `Cerrado · abre ${i === 1 ? "mañana" : "el " + DIAS[d].toLowerCase()} a las ${hora12(p.desde)}` }; }
+    for (let i = 1; i <= 7; i++) { const p = turnosEn(i)[0]; if (p) return { abierto: false, texto: `Cerrado · abre ${i === 1 ? "mañana" : "el " + DIAS[enDias(i).getUTCDay()].toLowerCase()} a las ${hora12(p.desde)}` }; }
     return { abierto: false, texto: "Cerrado" };
   }
   // Línea del día en "Visítanos": los turnos de hoy y la hora actual
   function pintarJornada() {
-    const cont = $("#jornada"), { dia, hhmm } = ahoraLima(), turnos = turnosDe(dia), ahora = aMin(hhmm);
+    const cont = $("#jornada"), { hhmm } = ahoraLima(), turnos = turnosEn(0), ahora = aMin(hhmm);
     cont.hidden = !turnos.length;
     if (!turnos.length) return;
     const ini = aMin(turnos[0].desde), fin = aMin(turnos[turnos.length - 1].hasta), pct = (m) => ((m - ini) / (fin - ini)) * 100;
@@ -81,7 +102,7 @@
   function pintarEstado() {
     const e = estadoAbierto();
     ["#estado-abierto", "#estado-abierto-2"].forEach((s) => { const el = $(s); el.textContent = e.texto; el.classList.toggle("abierto", e.abierto); });
-    pintarJornada();
+    pintarJornada(); pintarFeriado();
   }
 
   /* ---------- Logo ---------- */
@@ -92,6 +113,12 @@
 
   /* ---------- Portada en carrusel ---------- */
   function iniciarPortada() {
+    // mientras se ven los botones de la portada, los flotantes se esconden en celular (css .en-portada)
+    if ("IntersectionObserver" in window) {
+      const vistos = new Set();
+      const ojo = new IntersectionObserver((es) => { es.forEach((e) => vistos[e.isIntersecting ? "add" : "delete"](e.target)); document.body.classList.toggle("en-portada", vistos.size > 0); });
+      [$(".hero-textos"), $(".hero-botones"), $(".hero-puntos")].forEach((x) => ojo.observe(x));
+    }
     const diapos = R.portada && R.portada.length ? R.portada : [{ titulo: R.nombre, texto: R.lema }];
     const dur = (R.segundosPorDiapositiva || 6) * 1000;
     const hero = $(".hero"), caja = $("#hero-diapos"), textos = $("#hero-textos"), puntos = $("#hero-puntos");

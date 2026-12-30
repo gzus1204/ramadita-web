@@ -21,6 +21,7 @@ Solo **`js/datos.js`** (ábrelo con el Bloc de notas o VS Code). Ahí están:
 | Carrusel grande del inicio (fotos y frases) | `portada` (en el título, `\|` = salto de línea) |
 | Logo | `logo` y `logoChico` |
 | Horarios | `horarios` (un renglón por día; 0 = domingo, 1 = lunes…) |
+| Feriados o días con otra hora | `feriados` (fecha, motivo y `turnos: []` si cierran); la web avisa una semana antes |
 | Platos, precios y descripciones | `platos` (`destacado: true` = sale en "Favoritos de la casa") |
 | Categorías de la carta | `categorias` |
 | Tarjetas "Un lugar para volver en familia" | `destacados` |

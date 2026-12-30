@@ -89,6 +89,11 @@ window.RESTAURANTE = {
   /* ------------------------- HORARIOS (confirmados: 7:00 a 5:00 p. m.) -------------------------
      dia: 0 = domingo, 1 = lunes ... 6 = sábado.
      turnos: lista de horarios en formato 24 h ("07:00"). Si un día cierra, deja turnos: [].   */
+  /* Días especiales: ese día manda sobre el horario normal, y la web avisa desde una semana antes.
+     turnos: [] = cerrado. Si solo cambia la hora: turnos: [{ nombre: "Almuerzo", desde: "07:00", hasta: "13:00" }] */
+  feriados: [
+    { fecha: "2027-01-01", motivo: "Año Nuevo", turnos: [] },
+  ],
   horarios: [
     { dia: 1, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
     { dia: 2, turnos: [{ nombre: "Desayuno", desde: "07:00", hasta: "11:30" }, { nombre: "Almuerzo", desde: "11:30", hasta: "17:00" }] },
