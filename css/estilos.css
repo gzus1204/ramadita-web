@@ -1436,3 +1436,15 @@ main { background: var(--crema); }
 /* en la portada del celular los flotantes se esconden para no tapar sus botones (arriba ya está el de WhatsApp) */
 .wa-flotante, .accesos { transition: opacity .3s, transform .3s, visibility .3s; }
 @media (max-width: 820px) { .en-portada .wa-flotante, .en-portada .accesos { opacity: 0; visibility: hidden; pointer-events: none; } }
+/* portada en PC: espacio fijo bajo el menú; si la pantalla es baja, el título se achica y la portada crece si hace falta */
+@media (min-width: 821px) {
+  .hero { height: auto; min-height: clamp(640px, 100svh, 860px); }
+  .hero-contenido { padding: 124px 0 104px; }
+  .hero-puntos { max-width: 260px; }
+  .hero-controles { justify-content: flex-start; gap: 28px; } /* flechas a la izquierda: a la derecha van los flotantes */
+}
+@media (min-width: 821px) and (max-height: 820px) {
+  .hero-titulo { font-size: clamp(2.2rem, 7.4vh, 3.6rem) !important; }
+  .hero-textos { margin-bottom: 22px; }
+}
+@media (min-width: 821px) and (max-width: 1000px) { .bajar { display: none; } }
