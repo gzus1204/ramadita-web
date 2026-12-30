@@ -38,13 +38,23 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          AFICHE: ${{ runner.temp }}/afiche.jpg
         run: |
           if [ -z "$FB_PAGE_TOKEN" ]; then echo "Sin token de Facebook: se usa carta-de-hoy.txt"; exit 0; fi
           node scripts/actualizar-carta.mjs
+      # Recorta las fotos del afiche "Especiales del día". Si algo falla, la carta se publica igual, sin fotos.
+      - name: Fotos del afiche
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          if [ ! -f "$RUNNER_TEMP/afiche.jpg" ] || node -e 'process.exit((require("./data/carta-hoy.json").fotos||[]).length?0:1)'; then echo "Sin fotos nuevas"; exit 0; fi
+          npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund sharp@0.33.5 tesseract.js@5.1.1
+          node scripts/fotos-afiche.mjs "$RUNNER_TEMP/afiche.jpg"
       - name: Guardar si cambió
         run: |
           git config user.name "carta-del-dia"
           git config user.email "carta-del-dia@users.noreply.github.com"
           git add data/carta-hoy.json
+          if [ -d img/carta-hoy ]; then git add -A img/carta-hoy; fi
           git diff --cached --quiet || git commit -m "Carta del día $(TZ=America/Lima date +%F)"
           git push

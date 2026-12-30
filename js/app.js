@@ -534,7 +534,7 @@
       if (r.ok) {
         const j = await r.json();
         if (j && j.secciones && j.secciones.length) {
-          c = { nota: R.cartaHoy && R.cartaHoy.nota, secciones: j.secciones };
+          c = { nota: R.cartaHoy && R.cartaHoy.nota, secciones: j.secciones, fotos: j.fotos };
           if (j.enlace) { const fb = $("#hoy-facebook"); fb.href = j.enlace; fb.hidden = false; }
           if (j.fecha && j.fecha !== hoyLimaISO()) {
             const d = new Intl.DateTimeFormat("es-PE", { weekday: "long", day: "numeric", month: "long" }).format(fechaLima(j.fecha));
@@ -545,30 +545,34 @@
     } catch { /* sin archivo: se usa datos.js */ }
     c = c || R.cartaHoy;
     if (!c || !c.secciones || !c.secciones.length) { $("#hoy").hidden = true; return; }
+    // Fotos del afiche de Facebook de ese día (las recorta scripts/fotos-afiche.mjs); la primera va grande en la tapa
+    const fotos = c.fotos || [];
     // para la imagen descargable de la carta (js/carta-imagen.js)
-    window.cartaHoyActual = { secciones: c.secciones, fechaTexto: $("#hoy-fecha").textContent };
+    window.cartaHoyActual = { secciones: c.secciones, fechaTexto: $("#hoy-fecha").textContent, fotos };
     document.dispatchEvent(new Event("carta-lista"));
-    const iconoDe = (t) => /entrada|sopa/i.test(t) ? "sopa" : /refresco|bebida/i.test(t) ? "vaso" : /extra/i.test(t) ? "brasa" : /postre/i.test(t) ? "estrella" : "olla";
-    const esPrincipal = (t) => /segundo|almuerzo|fondo/i.test(t);
     const seccion = (sec) => `
-      <section class="ch-seccion${esPrincipal(sec.titulo) ? " ch-principal" : ""}">
-        <h3><span class="ch-icono">${icono(iconoDe(sec.titulo))}</span>${esc(sec.titulo)}</h3>
+      <section class="ch-seccion${sec.platos.length > 8 ? " ch-larga" : ""}">
+        <h3>${esc(sec.titulo)}</h3>
         <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
       </section>`;
-    const lado = c.secciones.filter((x) => !esPrincipal(x.titulo)), centro = c.secciones.filter((x) => esPrincipal(x.titulo));
+    const [estrella, ...otras] = fotos, lado = otras.slice(0, 4);
     $("#cartahoy").innerHTML = `
-      <svg class="ch-palma ch-palma-1" aria-hidden="true"><use href="#i-hoja"/></svg>
-      <svg class="ch-palma ch-palma-2" aria-hidden="true"><use href="#i-hoja"/></svg>
-      <header class="ch-cabeza">
+      <div class="ch-tapa">
         <img src="${R.logo || "img/logo.png"}" alt="" width="960" height="640" />
-        <p class="ch-titulo">Menú del día</p>
+        <p class="ch-frase"><b>Sazón criolla,</b><span>sabor de casa</span></p>
+        <p class="ch-menu">Menú del día</p>
+        ${estrella ? `<div class="ch-estrella">
+          <img src="${estrella.foto}" alt="" />
+          <span class="ch-pincel"><svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#c99b45" d="M6 20C2 14 10 8 26 9L70 5l60 1 44-4c14 0 22 5 20 12l4 9c2 9-8 13-24 13l-40 5-62-1-42 3C14 43 2 40 5 33L1 27z"/></svg>Hoy tenemos</span>
+          <p class="ch-estrella-nombre">${esc(estrella.nombre)}</p>
+        </div>` : ""}
         ${c.nota ? `<p class="ch-nota">${esc(c.nota)}</p>` : ""}
-      </header>
-      <div class="ch-columnas${lado.length && centro.length ? "" : " ch-una"}">
-        ${lado.length ? `<div class="ch-lado">${lado.map(seccion).join("")}</div>` : ""}
-        ${centro.length ? `<div class="ch-centro">${centro.map(seccion).join("")}</div>` : ""}
       </div>
-      <p class="ch-pie">Sujeto a disponibilidad del día</p>`;
+      <div class="ch-interior${lado.length ? "" : " ch-solo"}">
+        <div>${c.secciones.map(seccion).join("")}</div>
+        ${lado.length ? `<div class="ch-fotos">${lado.map((x) => `<img src="${x.foto}" alt="${esc(x.nombre)}" loading="lazy" />`).join("")}</div>` : ""}
+        <p class="ch-pie">Sujeto a disponibilidad del día${fotos.length ? " · Fotos referenciales" : ""}</p>
+      </div>`;
   }
 
   /* ---------- Promociones (solo las vigentes) y recuerdos ---------- */

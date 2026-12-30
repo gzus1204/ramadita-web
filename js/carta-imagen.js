@@ -2,9 +2,7 @@
 (() => {
   const R = window.RESTAURANTE || {};
   const W = 1080, H = 1350; // formato vertical 4:5 (se ve bien en WhatsApp, Facebook e Instagram)
-  const C = { negro: "#0b0709", fucsia: "#d6127f", neon: "#ff2e9f", amarillo: "#ffd21f", crema: "#fff7ea", texto: "#2a1419", suave: "#7a5d64" };
   const WEB = "gzus1204.github.io/ramadita-web";
-  const HOJA = ["M30 22C22 12 10 12 3 18c10-2 18 0 27 4z", "M30 22c-4-10-1-17 5-21-2 9-2 14-5 21z", "M30 22c9-8 21-8 29-2-11 0-18 1-29 2z", "M30 22c7-1 15 3 19 12-6-6-12-9-19-12z", "M30 22c-8 0-15 6-17 14 5-6 11-10 17-14z"];
 
   const acciones = document.getElementById("carta-acciones");
   const btnBajar = document.getElementById("carta-descargar");
@@ -15,13 +13,6 @@
   const cargar = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   const fechaISO = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-  function palma(ctx, x, y, escala, giro, color, alfa) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(giro); ctx.scale(escala, escala); ctx.globalAlpha = alfa; ctx.fillStyle = color;
-    HOJA.forEach((d) => ctx.fill(new Path2D(d)));
-    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.stroke(new Path2D("M32 60c1-14 1-26-2-38"));
-    ctx.restore();
-  }
-
   // Parte el texto en líneas que quepan en "ancho"
   function lineas(ctx, texto, ancho) {
     const out = []; let l = "";
@@ -30,104 +21,107 @@
     return out;
   }
 
-  function redondo(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
-
+  // Icono de la página (símbolo SVG) como imagen, en el color pedido
+  function iconoImg(id, color) {
+    const sim = document.getElementById("i-" + id);
+    if (!sim) return Promise.resolve(null);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="${sim.getAttribute("viewBox")}" color="${color}" fill="${color}">${sim.innerHTML}</svg>`;
+    return cargar("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+  }
+  // Mismo estilo que la carta de la página: tapa con el plato de hoy a la izquierda, platos y fotos a la derecha
+  const PINCEL = "M6 20C2 14 10 8 26 9L70 5l60 1 44-4c14 0 22 5 20 12l4 9c2 9-8 13-24 13l-40 5-62-1-42 3C14 43 2 40 5 33L1 27z";
   async function dibujar() {
-    const carta = window.cartaHoyActual;
-    await Promise.all(["800 30px Karla", "700 30px Karla", "700 30px Nunito", "40px 'Titan One'", "40px Lobster"].map((f) => document.fonts.load(f).catch(() => {})));
-    const logo = await cargar(R.logo || "img/logo.png");
+    const carta = window.cartaHoyActual, ORO = "#dcb35c", MARFIL = "#f4efe6", T = 390; // T = ancho de la tapa
+    await Promise.all(["40px Marcellus", "40px Sacramento", "500 30px Cabin", "600 30px Cabin"].map((f) => document.fonts.load(f).catch(() => {})));
+    const [logo, cuero, wa, ...platos] = await Promise.all([cargar(R.logo || "img/logo.png"), cargar("img/cuero.jpg?v=2"), iconoImg("wa", ORO), ...(carta.fotos || []).slice(0, 5).map((x) => cargar(x.foto))]);
+    const estrella = platos[0], lado = platos.slice(1).filter(Boolean);
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
+    const texto = (t, x, y, fuente, color, alinear = "left") => { ctx.font = fuente; ctx.fillStyle = color; ctx.textAlign = alinear; ctx.fillText(t, x, y); };
+    const linea = (x, y, w, a = "rgba(220,179,92,0)", b = ORO, c = a) => { const l = ctx.createLinearGradient(x, 0, x + w, 0); l.addColorStop(0, a); l.addColorStop(.5, b); l.addColorStop(1, c); ctx.fillStyle = l; ctx.fillRect(x, y, w, 2); };
 
-    // Fondo negro con brillo fucsia y palmeras
-    ctx.fillStyle = C.negro; ctx.fillRect(0, 0, W, H);
-    let g = ctx.createRadialGradient(W / 2, 170, 40, W / 2, 170, 620);
-    g.addColorStop(0, "rgba(214,18,127,.45)"); g.addColorStop(1, "rgba(214,18,127,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    palma(ctx, -40, 40, 5.2, -0.35, C.fucsia, 0.22);
-    palma(ctx, W - 250, -30, 5.4, 0.4, C.fucsia, 0.18);
-    palma(ctx, W - 120, H - 300, 4.2, 0.9, C.amarillo, 0.08);
+    // Foto recortada al tamaño pedido y con los bordes fundidos en el fondo
+    const fundida = (im, w, h, izq, der) => {
+      const c2 = document.createElement("canvas"); c2.width = w; c2.height = h;
+      const k = c2.getContext("2d"), e = Math.max(w / im.width, h / im.height);
+      k.drawImage(im, (w - im.width * e) / 2, (h - im.height * e) / 2, im.width * e, im.height * e);
+      k.globalCompositeOperation = "destination-in";
+      const g1 = k.createLinearGradient(0, 0, w, 0); g1.addColorStop(0, "transparent"); g1.addColorStop(izq, "#000"); g1.addColorStop(1 - der, "#000"); g1.addColorStop(1, der ? "transparent" : "#000");
+      k.fillStyle = g1; k.fillRect(0, 0, w, h);
+      const g2 = k.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, "transparent"); g2.addColorStop(.16, "#000"); g2.addColorStop(.84, "#000"); g2.addColorStop(1, "transparent");
+      k.fillStyle = g2; k.fillRect(0, 0, w, h);
+      return c2;
+    };
 
-    // Logo y título
-    if (logo) { const lh = 172, lw = logo.width * (lh / logo.height); ctx.drawImage(logo, (W - lw) / 2, 24, lw, lh); }
-    ctx.textAlign = "center"; ctx.fillStyle = "#fff";
-    ctx.shadowColor = C.neon; ctx.shadowBlur = 26;
-    ctx.font = "82px Lobster"; ctx.fillText("Menú del día", W / 2, 278);
-    ctx.shadowBlur = 0;
-    ctx.font = "800 30px Karla"; ctx.fillStyle = C.amarillo;
+    // Fondo y doblez entre la tapa y el interior
+    ctx.fillStyle = "#161314"; ctx.fillRect(0, 0, W, H);
+    if (cuero) ctx.drawImage(cuero, 0, 0, W, H);
+    const doblez = ctx.createLinearGradient(T - 46, 0, T, 0);
+    doblez.addColorStop(0, "rgba(0,0,0,0)"); doblez.addColorStop(1, "rgba(0,0,0,.6)");
+    ctx.fillStyle = doblez; ctx.fillRect(T - 46, 0, 46, H);
+    ctx.fillStyle = "rgba(220,179,92,.35)"; ctx.fillRect(T, 0, 1.5, H);
+
+    // Tapa: logo, frase, menú del día y fecha
+    const cx = T / 2;
+    if (logo) { const lw = 270, lh = logo.height * (lw / logo.width); ctx.drawImage(logo, cx - lw / 2, 46, lw, lh); }
+    ctx.save(); ctx.translate(cx, 330); ctx.rotate(-.1);
+    texto("Sazón criolla,", -12, 0, "68px Sacramento", ORO, "center"); texto("sabor de casa", 14, 66, "68px Sacramento", MARFIL, "center");
+    ctx.restore();
+    linea(cx - 90, 450, 180);
+    texto("MENÚ DEL DÍA", cx, 496, "31px Marcellus", MARFIL, "center");
     const fecha = (carta.fechaTexto || "").replace(/^Hoy,\s*/i, "").replace(/^Última carta publicada:\s*/i, "");
-    ctx.fillText(fecha ? fecha.charAt(0).toUpperCase() + fecha.slice(1) : "Hoy", W / 2, 322);
+    texto(fecha ? fecha.charAt(0).toUpperCase() + fecha.slice(1) : "Hoy", cx, 536, "500 26px Cabin", ORO, "center");
+    if (estrella) {
+      ctx.drawImage(fundida(estrella, T, 320, .14, .14), 0, 580);
+      ctx.save(); ctx.translate(cx, 940); ctx.rotate(-.07);
+      ctx.save(); ctx.translate(-130, -34); ctx.scale(1.3, 1.4); ctx.fillStyle = "#c99b45"; ctx.fill(new Path2D(PINCEL)); ctx.restore();
+      texto("Hoy tenemos", 0, 12, "46px Sacramento", "#1b1512", "center"); ctx.restore();
+      ctx.font = "600 34px Cabin";
+      lineas(ctx, carta.fotos[0].nombre, T - 50).slice(0, 2).forEach((l, k) => texto(l, cx, 1024 + k * 38, "600 34px Cabin", MARFIL, "center"));
+    }
+    linea(cx - 90, 1118, 180);
+    texto("SEPARA TU PLATO", cx, 1168, "24px Marcellus", ORO, "center");
+    const tel = R.telefono || ""; ctx.font = "600 38px Cabin"; const tw = ctx.measureText(tel).width;
+    if (wa) ctx.drawImage(wa, cx - (tw + 50) / 2, 1186, 38, 38);
+    texto(tel, cx - (tw + 50) / 2 + 50, 1218, "600 38px Cabin", MARFIL);
+    texto((R.direccion || "").replace(/,\s*Lima$/, ""), cx, 1264, "500 24px Cabin", "rgba(244,239,230,.85)", "center");
+    texto(WEB, cx, 1298, "500 20px Cabin", "rgba(244,239,230,.65)", "center");
 
-    // Tarjeta crema
-    const tx = 40, ty = 350, tw = W - 80, th = H - ty - 158;
-    ctx.save(); ctx.shadowColor = "rgba(255,46,159,.55)"; ctx.shadowBlur = 40;
-    redondo(ctx, tx, ty, tw, th, 34); ctx.fillStyle = C.crema; ctx.fill(); ctx.restore();
-    redondo(ctx, tx + 12, ty + 12, tw - 24, th - 24, 26); ctx.strokeStyle = "rgba(214,18,127,.35)"; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); ctx.stroke(); ctx.setLineDash([]);
-
-    /* Distribución: arriba las secciones cortas (Entradas, Platos extra…) una al lado de otra;
-       abajo los Segundos/Almuerzos a todo el ancho, con sus platos repartidos en dos columnas.
-       Así las columnas quedan parejas y la letra sale lo más grande posible. */
-    const secs = carta.secciones;
-    const esPrincipal = (s) => /segundo|almuerzo|fondo/i.test(s.titulo);
-    const laterales = secs.filter((s) => !esPrincipal(s)), principales = secs.filter(esPrincipal);
-    const filas = [];
-    if (laterales.length) filas.push(laterales.length === 1 ? [{ sec: laterales[0], cols: 2 }] : laterales.slice(0, 3).map((sec) => ({ sec, cols: 1 })));
-    laterales.slice(3).forEach((sec) => filas.push([{ sec, cols: 2 }]));
-    principales.forEach((sec) => filas.push([{ sec, cols: 2 }]));
-    const izq = tx + 44, ancho = tw - 88, hueco = 34, arriba = ty + 40, abajo = ty + th - 34;
-
-    // Dibuja (o solo mide, si pintar es false) una sección; devuelve su alto
-    const seccion = (sec, x, w, cols, f, y0, pintar) => {
-      const colW = (w - (cols - 1) * hueco) / cols, ft = Math.round(f * 1.25);
-      let y = y0 + ft;
-      if (pintar) {
-        ctx.textAlign = "left"; ctx.fillStyle = C.fucsia; ctx.font = `${ft}px 'Titan One'`; ctx.fillText(sec.titulo, x, y);
-        ctx.fillStyle = C.amarillo; redondo(ctx, x, y + 10, Math.min(ctx.measureText(sec.titulo).width, 150), 6, 3); ctx.fill();
-      }
-      y += 16 + f * 0.35;
-      ctx.font = `700 ${f}px Nunito`;
-      const items = sec.platos.map((p) => lineas(ctx, p.nombre, colW - 30));
-      const altoItem = (ls) => ls.length * f * 1.2 + f * 0.32;
-      // reparte los platos en columnas parejas (por alto, respetando el orden)
-      const total = items.reduce((a, ls) => a + altoItem(ls), 0);
-      let c = 0, yc = y, acum = 0, maxY = y;
-      items.forEach((ls) => {
-        if (cols > 1 && c < cols - 1 && acum >= total / cols - 1) { c++; yc = y; acum = 0; }
-        const xc = x + c * (colW + hueco);
-        if (pintar) {
-          ctx.fillStyle = C.fucsia; ctx.beginPath(); ctx.arc(xc + 8, yc + f * 0.62, f * 0.19, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = C.texto; ctx.font = `700 ${f}px Nunito`;
-          ls.forEach((l, k) => ctx.fillText(l, xc + 28, yc + f * 0.92 + k * f * 1.2));
+    // Interior: secciones una debajo de otra; si hay muchos platos, las largas van en dos columnas
+    const x0 = T + 46, y0 = 60, alto = H - 60 - 74;
+    const intento = (f, aire, cols, pintar) => {
+      const ancho = cols > 1 ? W - x0 - 40 : lado.length ? 440 : W - x0 - 40; let y = y0;
+      carta.secciones.forEach((sec, i) => {
+        if (i) y += f * (.8 + aire);
+        const ft = f * 1.25, titulo = sec.titulo.toUpperCase();
+        if (pintar) { texto(titulo, x0, y + ft * .8, `${ft}px Marcellus`, ORO); const w = ctx.measureText(titulo).width; linea(x0 + w + 18, y + ft * .46, 110, ORO, "rgba(220,179,92,.5)", "rgba(220,179,92,0)"); }
+        y += ft * 1.3;
+        const n = cols > 1 && sec.platos.length > 5 ? 2 : 1, cw = ancho / n, por = Math.ceil(sec.platos.length / n); let fin = y;
+        for (let c = 0; c < n; c++) {
+          let yc = y;
+          sec.platos.slice(c * por, (c + 1) * por).forEach((p) => {
+            ctx.font = `500 ${f}px Cabin`;
+            const ls = lineas(ctx, p.nombre, cw - 14);
+            if (pintar) ls.forEach((l, k) => texto(l, x0 + c * cw, yc + f * .95 + k * f * 1.12, `500 ${f}px Cabin`, MARFIL));
+            yc += ls.length * f * 1.12 + f * (.22 + aire);
+          });
+          fin = Math.max(fin, yc);
         }
-        yc += altoItem(ls); acum += altoItem(ls); maxY = Math.max(maxY, yc);
+        y = fin;
       });
-      return maxY - y0;
+      return y - y0;
     };
-    const altoTotal = (f, pintar) => {
-      let y = arriba;
-      filas.forEach((fila, i) => {
-        if (i) {
-          y += f * 0.55;
-          if (pintar) { ctx.strokeStyle = "rgba(214,18,127,.18)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(izq, y); ctx.lineTo(izq + ancho, y); ctx.stroke(); }
-          y += f * 0.55;
-        }
-        const w = (ancho - (fila.length - 1) * hueco) / fila.length;
-        y += Math.max(...fila.map((b, k) => seccion(b.sec, izq + k * (w + hueco), w, b.cols, f, y, pintar)));
-      });
-      return y - arriba;
-    };
-    // la letra más grande con la que todo entra
-    let f = 46;
-    while (f > 18 && altoTotal(f, false) > abajo - arriba) f -= 1;
-    altoTotal(f, true);
-
-    // Pie: WhatsApp, dirección y web
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#fff"; ctx.font = "800 36px Karla";
-    ctx.fillText("Pide o separa tu plato: " + (R.telefono || ""), W / 2, H - 96);
-    ctx.fillStyle = "#e9d9df"; ctx.font = "600 26px Karla";
-    ctx.fillText((R.direccion || "").replace(/,\s*Lima$/, "") + "  ·  " + WEB, W / 2, H - 54);
-    ctx.fillStyle = C.neon; ctx.fillRect(0, H - 14, W, 14);
+    const medida = (cols) => { let f = 54; while (f > 14 && intento(f, 0, cols, false) > alto) f -= 1; return f; };
+    let cols = 1, f = medida(1);
+    if (f < 25) { const g = medida(2); if (g > f + 2) { cols = 2; f = g; } }
+    let aire = 0; while (aire < .9 && intento(f, aire + .02, cols, false) <= alto) aire += .02;
+    // fotos al borde derecho (se cortan un poco, como en una carta impresa)
+    if (cols === 1 && lado.length) {
+      const zona = (H - 80) / lado.length;
+      lado.forEach((im, k) => { const h = Math.min(250, zona - 24); ctx.drawImage(fundida(im, 270, h, .36, 0), W - 270, 40 + zona * k + (zona - h) / 2); });
+    }
+    ctx.save(); ctx.translate(0, Math.max(0, (alto - intento(f, aire, cols, false)) / 2.4)); intento(f, aire, cols, true); ctx.restore();
+    texto("Sujeto a disponibilidad del día" + (estrella ? " · Fotos referenciales" : ""), x0, H - 36, "500 20px Cabin", "rgba(244,239,230,.6)");
 
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.92));
   }
