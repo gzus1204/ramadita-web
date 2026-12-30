@@ -1341,11 +1341,13 @@ main { background: var(--crema); }
   .ch-hoy { margin-top: 12px; font-size: clamp(.88rem, 3.9vw, 1.4rem); letter-spacing: .04em; }
   .ch-hoy::before, .ch-hoy::after { display: none; }
   /* segunda foto, más chica, en el espacio que queda bajo "Hoy tenemos" */
-  .ch-estrella .ch-otra { display: block; height: clamp(120px, 34vw, 220px); margin-top: 14px; }
+  .ch-estrella { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .ch-estrella .ch-otra { display: block; flex: 1 0 clamp(120px, 34vw, 220px); height: 0; max-height: 80vw; margin-top: 14px; }
   .ch-contacto p { font-size: clamp(.82rem, 3.5vw, 1.1rem); letter-spacing: .02em; }
   .ch-contacto p::before { width: 80px; }
   .ch-contacto a { gap: 5px; font-size: clamp(1rem, 4.6vw, 1.5rem); }
-  .ch-contacto span { font-size: clamp(.8rem, 3.3vw, 1rem); }
+  .ch-contacto { padding-top: 20px; }
+  .ch-contacto span { margin: 0 -6px; font-size: clamp(.68rem, 3.1vw, 1rem); white-space: nowrap; }
   .ch-interior { padding: 26px 8px 22px; align-content: start; text-align: center; }
   .ch-seccion + .ch-seccion { margin-top: 22px; }
   .ch-seccion h3 { gap: 10px; margin-bottom: 5px; font-size: clamp(1.3rem, 6vw, 1.9rem); letter-spacing: .03em; }
