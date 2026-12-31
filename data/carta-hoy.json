@@ -23,7 +23,7 @@
         },
         {
           "nombre": "Seco de cordero con frejoles",
-          "precio": 19
+          "precio": 12
         },
         {
           "nombre": "Chuleta con papa dorada",
@@ -39,51 +39,51 @@
         },
         {
           "nombre": "Tallarín verde con milanesa",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Ají de gallina",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Pollo al horno",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Lechón al horno",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Seco de pollo",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Lorna frita",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Milanesa con papa dorada",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Bonito frito",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Hígado a la parrilla",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Tortilla de brócoli",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Olluquito con carne",
-          "precio": 12
+          "precio": 11
         },
         {
           "nombre": "Arroz a la cubana",
-          "precio": 12
+          "precio": 11
         }
       ]
     },
@@ -99,7 +99,8 @@
           "precio": 15
         },
         {
-          "nombre": "Arroz chaufa"
+          "nombre": "Arroz chaufa",
+          "precio": 15
         },
         {
           "nombre": "Tallarín saltado",
