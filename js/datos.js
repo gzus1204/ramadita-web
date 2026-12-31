@@ -36,7 +36,7 @@ window.RESTAURANTE = {
   /* ------------------------- LA CARTA DE HOY -------------------------
      Lo que se cocina hoy. Cámbialo cada mañana (igual que lo publicas en Facebook).
      [EJEMPLO] Los platos y precios de abajo son de muestra: reemplázalos por los reales.
-     nota: texto corto debajo del título (opcional). Los precios no se muestran.    */
+     nota: texto corto debajo del título (opcional). precio: opcional, ej. { nombre: "Lomo saltado", precio: 15 }.    */
   cartaHoy: {
     nota: "Entrada + segundo · pregunta también por los platos extra",
     secciones: [

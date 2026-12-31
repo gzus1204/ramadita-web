@@ -101,6 +101,8 @@
 
     // Interior: secciones una debajo de otra; si hay muchos platos, las largas van en dos columnas
     const y0 = 60, alto = H - 60 - 74;
+    const conPrecios = carta.secciones.some((s) => s.platos.some((p) => p.precio > 0));
+    const soles = (n) => "S/ " + (Number(n) % 1 ? Number(n).toFixed(2) : Number(n));
     const caja = (cols) => cols === 1 && lado.length ? [T + 14, 404] : [T + 40, W - T - 80]; // [inicio, ancho] de la columna de platos
     const intento = (f, aire, cols, pintar) => {
       const [x0, ancho] = caja(cols); let y = y0;
@@ -118,8 +120,20 @@
           let yc = y;
           sec.platos.slice(c * por, (c + 1) * por).forEach((p) => {
             ctx.font = `500 ${f}px Cabin`;
-            const ls = lineas(ctx, p.nombre, cw - 14);
-            if (pintar) ls.forEach((l, k) => texto(l, x0 + (c + .5) * cw, yc + f * .95 + k * f * 1.12, `500 ${f}px Cabin`, MARFIL, "center"));
+            const precio = p.precio > 0 ? soles(p.precio) : "", ap = precio ? ctx.measureText("S/ 00").width + f * .9 : 0;
+            const ls = lineas(ctx, p.nombre, cw - 14 - ap);
+            if (pintar && conPrecios) {
+              // nombre a la izquierda, puntitos y precio alineado a la derecha (en el último renglón del nombre)
+              const xi = x0 + c * cw + 7, xf = x0 + (c + 1) * cw - 7, base = (k) => yc + f * .95 + k * f * 1.12, u = ls.length - 1;
+              ls.forEach((l, k) => texto(l, xi, base(k), `500 ${f}px Cabin`, MARFIL));
+              if (precio) {
+                const a = xi + ctx.measureText(ls[u]).width + f * .35;
+                texto(precio, xf, base(u), `600 ${f}px Cabin`, ORO, "right");
+                const b = xf - ctx.measureText(precio).width - f * .3;
+                ctx.fillStyle = "rgba(220,179,92,.5)";
+                for (let x = b; x > a; x -= f * .3) { ctx.beginPath(); ctx.arc(x, base(u) - 2, 1.5, 0, 7); ctx.fill(); }
+              }
+            } else if (pintar) ls.forEach((l, k) => texto(l, x0 + (c + .5) * cw, yc + f * .95 + k * f * 1.12, `500 ${f}px Cabin`, MARFIL, "center"));
             yc += ls.length * f * 1.12 + f * (.22 + aire);
           });
           fin = Math.max(fin, yc);

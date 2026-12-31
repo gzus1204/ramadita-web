@@ -16,6 +16,8 @@
 
   /* ---------- Precios ---------- */
   const soles = (n) => "S/ " + Number(n).toFixed(2);
+  // En la carta de hoy: "S/ 12" o "S/ 12.50"
+  const solesCorto = (n) => "S/ " + (Number(n) % 1 ? Number(n).toFixed(2) : Number(n));
   const chipPrecio = (p) => p != null ? `<span class="precio-chip">${soles(p)}</span>` : "";
 
   /* ---------- Imagen con respaldo: si la foto aún no existe, se dibuja un fondo de color con el nombre ---------- */
@@ -586,11 +588,13 @@
       <section class="ch-seccion${sec.platos.length > 8 ? " ch-larga" : ""}${f ? " ch-con-foto" : ""}">
         <div>
           <h3>${esc(sec.titulo)}</h3>
-          <ul>${sec.platos.map((p) => `<li>${esc(p.nombre)}</li>`).join("")}</ul>
+          <ul>${sec.platos.map((p) => `<li><span>${esc(p.nombre)}</span>${p.precio > 0 ? `<i aria-hidden="true"></i><b>${solesCorto(p.precio)}</b>` : ""}</li>`).join("")}</ul>
         </div>
         ${f ? `<img class="ch-foto" src="${f.foto}" alt="${esc(f.nombre)}" loading="lazy" />` : ""}
       </section>`;
     };
+    // Con precios: nombre a la izquierda, puntitos y precio en su propia columna. Sin precios: como siempre.
+    $("#cartahoy").classList.toggle("ch-con-precios", c.secciones.some((x) => x.platos.some((p) => p.precio > 0)));
     $("#cartahoy").innerHTML = `
       <div class="ch-tapa">
         <img src="${R.logo || "img/logo.png"}" alt="" width="960" height="640" />

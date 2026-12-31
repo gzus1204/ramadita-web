@@ -1319,6 +1319,10 @@ main { background: var(--crema); }
 .ch-seccion ul { list-style: none; margin: 0; padding: 0; }
 .ch-larga ul { columns: 2; column-gap: 26px; }
 .ch-seccion li { break-inside: avoid; padding: 7px 0; font-size: 1.36rem; font-weight: 500; line-height: 1.25; }
+.ch-con-precios .ch-seccion li { display: flex; align-items: flex-end; gap: 7px; text-align: left; }
+.ch-con-precios .ch-seccion li span { min-width: 0; }
+.ch-con-precios .ch-seccion li i { flex: 1 0 12px; height: 2px; margin-bottom: .34em; background: radial-gradient(circle, rgba(220,179,92,.6) 1px, transparent 1.3px) right center / 7px 2px repeat-x; }
+.ch-con-precios .ch-seccion li b { flex: none; font-weight: 600; color: #dcb35c; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ch-pie { margin: 26px 0 0; font-size: .88rem; color: rgba(244,239,230,.6); }
 /* dos fotos completas, junto a las secciones cortas: solo en PC, en celular no hay espacio */
 .ch-foto { display: none; }
@@ -1363,6 +1367,7 @@ main { background: var(--crema); }
   .ch-seccion h3::after { transform: scaleX(-1); }
   .ch-larga ul { columns: 1; }
   .ch-seccion li { padding: 4.5px 0; font-size: clamp(1.02rem, 4.55vw, 1.4rem); line-height: 1.22; }
+  .ch-con-precios .ch-seccion li { gap: 4px; padding: 5px 2px; font-size: clamp(.94rem, 4.2vw, 1.4rem); }
   .ch-pie { margin-top: 18px; font-size: .76rem; }
 }
 

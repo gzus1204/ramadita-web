@@ -17,6 +17,14 @@ const limpiar = (t) => t
   .replace(/^[\s\-–—*·:]+|[\s\-–—*·:]+$/g, "")
   .replace(/\s{2,}/g, " ");
 
+// Precio al final del renglón: "Ají de gallina — S/ 12.00", "Lomo saltado S/.15", "Chaufa - 14", "Ceviche 20 soles"
+const PRECIO = /[\s\-–—:.·]*(?:\bS\s*\/\s*\.?\s*(\d{1,3}(?:[.,]\d{1,2})?)(?:\s*soles)?|\s(\d{1,3}(?:[.,]\d{1,2})?)\s*soles|\s[\-–—]\s*(\d{1,3}(?:[.,]\d{1,2})?))$/i;
+function separarPrecio(linea) {
+  const m = linea.match(PRECIO);
+  const precio = m ? Number((m[1] || m[2] || m[3]).replace(",", ".")) : 0;
+  return m && m.index > 0 ? { nombre: linea.slice(0, m.index).trim(), precio } : { nombre: linea, precio: 0 };
+}
+
 export function leerCarta(texto) {
   const secciones = [];
   let actual = null;
@@ -30,9 +38,10 @@ export function leerCarta(texto) {
       continue;
     }
     if (!actual) continue;
-    if (FIN.test(linea) || linea.length > 60 || /^men[uú] del d[ií]a/i.test(linea)) { actual = null; continue; }
-    const nombre = linea.charAt(0).toUpperCase() + linea.slice(1);
-    if (!actual.platos.some((p) => p.nombre.toLowerCase() === nombre.toLowerCase())) actual.platos.push({ nombre });
+    const { nombre: plato, precio } = separarPrecio(linea);
+    if (FIN.test(plato) || plato.length > 60 || /^men[uú] del d[ií]a/i.test(linea)) { actual = null; continue; }
+    const nombre = plato.charAt(0).toUpperCase() + plato.slice(1);
+    if (!actual.platos.some((p) => p.nombre.toLowerCase() === nombre.toLowerCase())) actual.platos.push(precio > 0 ? { nombre, precio } : { nombre });
   }
   return secciones.filter((s) => s.platos.length);
 }
