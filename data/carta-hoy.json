@@ -1,22 +1,16 @@
 {
-  "fecha": "2026-12-30",
-  "actualizado": "2026-12-30T19:15:35.977Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122182634144696807",
+  "fecha": "2026-12-31",
+  "actualizado": "2026-12-31T15:31:59.572Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122182741532696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
-          "nombre": "Tequeños"
-        },
-        {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sopa de casa"
-        },
-        {
-          "nombre": "Ceviche"
+          "nombre": "Sancochado"
         }
       ]
     },
@@ -27,40 +21,40 @@
           "nombre": "Pollo broaster"
         },
         {
-          "nombre": "Seco a la norteña de cordero"
+          "nombre": "Seco de cordero con frejoles"
         },
         {
           "nombre": "Chuleta con papa dorada"
         },
         {
-          "nombre": "Lorna frita"
+          "nombre": "Lomo de pollo"
         },
         {
           "nombre": "Pollo a la parrilla"
         },
         {
-          "nombre": "Tallarín con pollo"
+          "nombre": "Tallarín verde con milanesa"
         },
         {
-          "nombre": "Cau-cau"
+          "nombre": "Ají de gallina"
         },
         {
-          "nombre": "Pollo al horno con puré"
+          "nombre": "Pollo al horno"
         },
         {
-          "nombre": "Combinado"
+          "nombre": "Lechón al horno"
         },
         {
-          "nombre": "Pavita al horno"
+          "nombre": "Seco de pollo"
         },
         {
-          "nombre": "Pollo punto pato"
+          "nombre": "Lorna frita"
+        },
+        {
+          "nombre": "Milanesa con papa dorada"
         },
         {
           "nombre": "Bonito frito"
-        },
-        {
-          "nombre": "Vainita saltada"
         },
         {
           "nombre": "Hígado a la parrilla"
@@ -69,7 +63,7 @@
           "nombre": "Tortilla de brócoli"
         },
         {
-          "nombre": "Milanesa con papa dorada"
+          "nombre": "Olluquito con carne"
         },
         {
           "nombre": "Arroz a la cubana"
@@ -89,34 +83,34 @@
           "nombre": "Arroz chaufa"
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Tallarín saltado"
         },
         {
-          "nombre": "Tallarín saltado"
+          "nombre": "Lomo saltado"
         }
       ]
     }
   ],
   "fotos": [
     {
-      "nombre": "Seco a la norteña de cordero",
-      "foto": "img/carta-hoy/1.webp?v=mya5qnhb"
+      "nombre": "Seco de cordero con frejoles",
+      "foto": "img/carta-hoy/1.webp?v=mybq2gdg"
     },
     {
-      "nombre": "Cau-cau",
-      "foto": "img/carta-hoy/2.webp?v=mya5qnhb"
+      "nombre": "Lechón al horno",
+      "foto": "img/carta-hoy/2.webp?v=mybq2gdg"
     },
     {
-      "nombre": "Tallarín con pollo",
-      "foto": "img/carta-hoy/3.webp?v=mya5qnhb"
+      "nombre": "Tallarín verde con milanesa",
+      "foto": "img/carta-hoy/3.webp?v=mybq2gdg"
     },
     {
-      "nombre": "Pavita al horno",
-      "foto": "img/carta-hoy/4.webp?v=mya5qnhb"
+      "nombre": "Seco de pollo",
+      "foto": "img/carta-hoy/4.webp?v=mybq2gdg"
     },
     {
-      "nombre": "Pollo al horno con puré",
-      "foto": "img/carta-hoy/5.webp?v=mya5qnhb"
+      "nombre": "Ají de gallina",
+      "foto": "img/carta-hoy/5.webp?v=mybq2gdg"
     }
   ]
 }
