@@ -1,0 +1,45 @@
+# Recibe los precios desde el generador de cartas (Render) y los pone en la carta de la web.
+# En Facebook no aparecen: la publicación va sin precios.
+name: Precios del día
+
+on:
+  workflow_dispatch:
+    inputs:
+      precios:
+        description: "Lo envía el generador de cartas (JSON con fecha y platos)"
+        required: true
+        type: string
+
+concurrency:
+  group: precios-del-dia
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Poner los precios y guardar
+        env:
+          PRECIOS: ${{ inputs.precios }}
+        run: |
+          git config user.name "carta-del-dia"
+          git config user.email "carta-del-dia@users.noreply.github.com"
+          # si justo se está guardando la carta de Facebook, se vuelve a intentar sobre la versión nueva
+          for intento in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/precios.mjs || exit 1
+            git add data/precios-hoy.json data/carta-hoy.json
+            if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+            git commit -q -m "Precios del día $(TZ=America/Lima date +%F)"
+            git push -q && exit 0
+            sleep 4
+          done
+          exit 1

@@ -24,11 +24,11 @@ function distancia(a, b) {
   return fila[b.length];
 }
 // Plato de la carta que corresponde al nombre leído (tolera pequeños errores de lectura)
-export function buscarPlato(leido, platos) {
+export function buscarPlato(leido, platos, tolerancia = 0.22) {
   const a = simple(leido);
   if (a.length < 4) return null;
   const [mejor] = platos.map((p) => ({ p, d: distancia(a, simple(p)) / Math.max(a.length, simple(p).length) })).sort((x, y) => x.d - y.d);
-  return mejor && mejor.d <= 0.22 ? mejor.p : null;
+  return mejor && mejor.d <= tolerancia ? mejor.p : null;
 }
 
 const vino = (r, g, b) => r > 38 && r < 150 && g < 42 && b > 14 && b < 105 && r > g * 2.2 && b > g * 1.2;

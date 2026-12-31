@@ -11,6 +11,7 @@
    El token es secreto: nunca lo pongas en el código ni en la web. En GitHub va como "secret". */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { leerCarta } from "./leer-carta.mjs";
+import { ponerPrecios, preciosGuardados } from "./precios.mjs";
 
 const SALIDA = new URL("../data/carta-hoy.json", import.meta.url);
 const fechaLima = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(d);
@@ -88,6 +89,8 @@ async function main() {
     const platos = secciones.flatMap((s) => s.platos.map((p) => p.nombre));
     if (origen.enlace && antes.enlace === origen.enlace && antes.fotos) carta.fotos = antes.fotos.filter((f) => platos.includes(f.nombre));
   } catch { /* primera vez */ }
+  // los precios los manda el generador aparte (en Facebook no van)
+  ponerPrecios(carta, await preciosGuardados());
   await mkdir(new URL("../data/", import.meta.url), { recursive: true });
   await writeFile(SALIDA, JSON.stringify(carta, null, 2) + "\n", "utf8");
   console.log(`Carta del ${carta.fecha}: ` + secciones.map((s) => `${s.titulo} (${s.platos.length})`).join(", "));

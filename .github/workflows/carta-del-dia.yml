@@ -57,4 +57,5 @@ jobs:
           git add data/carta-hoy.json
           if [ -d img/carta-hoy ]; then git add -A img/carta-hoy; fi
           git diff --cached --quiet || git commit -m "Carta del día $(TZ=America/Lima date +%F)"
-          git push
+          # si mientras tanto llegaron precios del generador, se juntan y se vuelve a guardar
+          git push || { git pull -q --rebase -X theirs && node scripts/precios.mjs && git add data/carta-hoy.json && { git diff --cached --quiet || git commit -q -m "Carta del día con precios"; } && git push; }

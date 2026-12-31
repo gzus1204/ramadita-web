@@ -17,7 +17,7 @@ Solo **`js/datos.js`** (ábrelo con el Bloc de notas o VS Code). Ahí están:
 | Qué | Dónde en `datos.js` |
 |---|---|
 | WhatsApp y teléfono | `whatsapp` (con 51 delante, sin espacios) y `telefono` |
-| **La carta de hoy** (cada mañana) | `cartaHoy`: entradas y segundos, con `precio` si quieres. Normalmente llega sola de Facebook: si el generador publica `Ají de gallina — S/ 12.00`, la web muestra el precio |
+| **La carta de hoy** (cada mañana) | `cartaHoy`: entradas y segundos, con `precio` si quieres. Normalmente los platos llegan solos de Facebook (sin precios) y los precios los manda el generador de cartas directo a la web |
 | Carrusel grande del inicio (fotos y frases) | `portada` (en el título, `\|` = salto de línea) |
 | Logo | `logo` y `logoChico` |
 | Horarios | `horarios` (un renglón por día; 0 = domingo, 1 = lunes…) |
