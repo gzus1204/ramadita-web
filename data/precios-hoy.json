@@ -1,0 +1,109 @@
+{
+  "2026-12-31": [
+    {
+      "seccion": "Segundos",
+      "nombre": "Pollo broaster",
+      "precio": 14
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Seco de cordero con frejoles",
+      "precio": 19
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Chuleta con papa dorada",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Lomo de pollo",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Pollo a la parrilla",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Tallarín verde con milanesa",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Ají de gallina",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Pollo al horno",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Lechón al horno",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Seco de pollo",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Lorna frita",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Milanesa con papa dorada",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Bonito frito",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Hígado a la parrilla",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Tortilla de brócoli",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Olluquito con carne",
+      "precio": 12
+    },
+    {
+      "seccion": "Segundos",
+      "nombre": "Arroz a la cubana",
+      "precio": 12
+    },
+    {
+      "seccion": "Platos extra",
+      "nombre": "Chuleta con papas fritas",
+      "precio": 15
+    },
+    {
+      "seccion": "Platos extra",
+      "nombre": "Milanesa con papas fritas",
+      "precio": 15
+    },
+    {
+      "seccion": "Platos extra",
+      "nombre": "Tallarín saltado",
+      "precio": 22
+    },
+    {
+      "seccion": "Platos extra",
+      "nombre": "Lomo saltado",
+      "precio": 22
+    }
+  ]
+}

@@ -18,55 +18,72 @@
       "titulo": "Segundos",
       "platos": [
         {
-          "nombre": "Pollo broaster"
+          "nombre": "Pollo broaster",
+          "precio": 14
         },
         {
-          "nombre": "Seco de cordero con frejoles"
+          "nombre": "Seco de cordero con frejoles",
+          "precio": 19
         },
         {
-          "nombre": "Chuleta con papa dorada"
+          "nombre": "Chuleta con papa dorada",
+          "precio": 12
         },
         {
-          "nombre": "Lomo de pollo"
+          "nombre": "Lomo de pollo",
+          "precio": 12
         },
         {
-          "nombre": "Pollo a la parrilla"
+          "nombre": "Pollo a la parrilla",
+          "precio": 12
         },
         {
-          "nombre": "Tallarín verde con milanesa"
+          "nombre": "Tallarín verde con milanesa",
+          "precio": 12
         },
         {
-          "nombre": "Ají de gallina"
+          "nombre": "Ají de gallina",
+          "precio": 12
         },
         {
-          "nombre": "Pollo al horno"
+          "nombre": "Pollo al horno",
+          "precio": 12
         },
         {
-          "nombre": "Lechón al horno"
+          "nombre": "Lechón al horno",
+          "precio": 12
         },
         {
-          "nombre": "Seco de pollo"
+          "nombre": "Seco de pollo",
+          "precio": 12
         },
         {
-          "nombre": "Lorna frita"
+          "nombre": "Lorna frita",
+          "precio": 12
         },
         {
-          "nombre": "Milanesa con papa dorada"
+          "nombre": "Milanesa con papa dorada",
+          "precio": 12
         },
         {
-          "nombre": "Bonito frito"
+          "nombre": "Bonito frito",
+          "precio": 12
         },
         {
-          "nombre": "Hígado a la parrilla"
+          "nombre": "Hígado a la parrilla",
+          "precio": 12
         },
         {
-          "nombre": "Tortilla de brócoli"
+          "nombre": "Tortilla de brócoli",
+          "precio": 12
         },
         {
-          "nombre": "Olluquito con carne"
+          "nombre": "Olluquito con carne",
+          "precio": 12
         },
         {
-          "nombre": "Arroz a la cubana"
+          "nombre": "Arroz a la cubana",
+          "precio": 12
         }
       ]
     },
@@ -74,19 +91,23 @@
       "titulo": "Platos extra",
       "platos": [
         {
-          "nombre": "Chuleta con papas fritas"
+          "nombre": "Chuleta con papas fritas",
+          "precio": 15
         },
         {
-          "nombre": "Milanesa con papas fritas"
+          "nombre": "Milanesa con papas fritas",
+          "precio": 15
         },
         {
           "nombre": "Arroz chaufa"
         },
         {
-          "nombre": "Tallarín saltado"
+          "nombre": "Tallarín saltado",
+          "precio": 22
         },
         {
-          "nombre": "Lomo saltado"
+          "nombre": "Lomo saltado",
+          "precio": 22
         }
       ]
     }
