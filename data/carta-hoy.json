@@ -1,16 +1,19 @@
 {
-  "fecha": "2026-12-31",
-  "actualizado": "2027-01-01T19:38:15.284Z",
-  "enlace": "https://www.facebook.com/122179478108696807/posts/122182741532696807",
+  "fecha": "2027-01-02",
+  "actualizado": "2027-01-02T12:57:59.328Z",
+  "enlace": "https://www.facebook.com/122179478108696807/posts/122182941230696807",
   "secciones": [
     {
       "titulo": "Entradas",
       "platos": [
         {
+          "nombre": "Tequeños"
+        },
+        {
           "nombre": "Huancaína"
         },
         {
-          "nombre": "Sancochado"
+          "nombre": "Sopa de pollo"
         }
       ]
     },
@@ -18,15 +21,19 @@
       "titulo": "Segundos",
       "platos": [
         {
-          "nombre": "Pollo broaster",
-          "precio": 14
+          "nombre": "Pato en ají",
+          "precio": 15
         },
         {
-          "nombre": "Seco de cordero con frejoles",
-          "precio": 12
+          "nombre": "Picante de cuy",
+          "precio": 15
         },
         {
           "nombre": "Chuleta con papa dorada",
+          "precio": 12
+        },
+        {
+          "nombre": "Lorna frita",
           "precio": 12
         },
         {
@@ -42,27 +49,19 @@
           "precio": 11
         },
         {
+          "nombre": "Pollo punto pato",
+          "precio": 11
+        },
+        {
           "nombre": "Ají de gallina",
           "precio": 11
         },
         {
-          "nombre": "Pollo al horno",
+          "nombre": "Pollo al horno con rusa",
           "precio": 11
         },
         {
-          "nombre": "Lechón al horno",
-          "precio": 11
-        },
-        {
-          "nombre": "Seco de pollo",
-          "precio": 11
-        },
-        {
-          "nombre": "Lorna frita",
-          "precio": 11
-        },
-        {
-          "nombre": "Milanesa con papa dorada",
+          "nombre": "Tortilla de brócoli",
           "precio": 11
         },
         {
@@ -74,15 +73,11 @@
           "precio": 11
         },
         {
-          "nombre": "Tortilla de brócoli",
-          "precio": 11
-        },
-        {
-          "nombre": "Olluquito con carne",
-          "precio": 11
-        },
-        {
           "nombre": "Arroz a la cubana",
+          "precio": 11
+        },
+        {
+          "nombre": "Milanesa con papa dorada",
           "precio": 11
         }
       ]
@@ -115,24 +110,24 @@
   ],
   "fotos": [
     {
-      "nombre": "Seco de cordero con frejoles",
-      "foto": "img/carta-hoy/1.webp?v=mybq2gdg"
+      "nombre": "Picante de cuy",
+      "foto": "img/carta-hoy/1.webp?v=myefg4o9"
     },
     {
-      "nombre": "Lechón al horno",
-      "foto": "img/carta-hoy/2.webp?v=mybq2gdg"
+      "nombre": "Pato en ají",
+      "foto": "img/carta-hoy/2.webp?v=myefg4o9"
     },
     {
       "nombre": "Tallarín verde con milanesa",
-      "foto": "img/carta-hoy/3.webp?v=mybq2gdg"
+      "foto": "img/carta-hoy/3.webp?v=myefg4o9"
     },
     {
-      "nombre": "Seco de pollo",
-      "foto": "img/carta-hoy/4.webp?v=mybq2gdg"
+      "nombre": "Chuleta con papa dorada",
+      "foto": "img/carta-hoy/4.webp?v=myefg4o9"
     },
     {
       "nombre": "Ají de gallina",
-      "foto": "img/carta-hoy/5.webp?v=mybq2gdg"
+      "foto": "img/carta-hoy/5.webp?v=myefg4o9"
     }
   ]
 }
